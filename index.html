@@ -44,13 +44,46 @@
   .allgrid div { text-align: center; padding: 8px 2px; border-radius: 12px; cursor: pointer; font-size: 30px; }
   .allgrid div small { display: block; font-size: 11px; margin-top: 3px; color: #5b5780; line-height: 1.2; }
   .allgrid div:active { background: #ece8ff; }
+
+  /* ટોપ બાર અને ૩ ટપકાં મેનુ */
+  .topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+  .topbar .logo { font-weight: 700; font-size: 19px; color: #6d4aff; }
+  .dots { border: 0; background: none; font-size: 26px; line-height: 1; padding: 4px 10px; cursor: pointer; color: inherit; }
+  #menu { display: none; position: absolute; right: 12px; top: 50px; background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.2); min-width: 220px; overflow: hidden; z-index: 6; }
+  #menu div { padding: 14px 16px; font-size: 16px; cursor: pointer; border-bottom: 1px solid #f0edff; }
+  #menu div:last-child { border-bottom: 0; }
+  #menu div:active { background: #ece8ff; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0edff; }
+  .row:last-child { border-bottom: 0; }
+  .row input[type=text] { border: 2px solid #d9d4ff; border-radius: 10px; padding: 8px; font-size: 16px; width: 55%; background: inherit; color: inherit; }
+  .row input[type=checkbox] { width: 22px; height: 22px; }
+  .dangerbtn { background: #fff; color: #d6336c; border: 2px solid #d6336c; }
+  /* ડાર્ક મોડ */
+  body.dark { background: #15131f; color: #eceaff; }
+  body.dark .card, body.dark .topbar, body.dark #menu, body.dark #sheet, body.dark .mood, body.dark .aibox textarea, body.dark textarea.big { background: #231f33; color: #eceaff; }
+  body.dark .mood.more, body.dark #sheet .close { background: #3a3358; color: #eceaff; }
+  body.dark p.sub, body.dark .mood small, body.dark .allgrid div small, body.dark .note { color: #b8b3d9; }
+  body.dark #menu div, body.dark .row { border-color: #3a3358; }
 </style>
 </head>
 <body>
 
+<!-- ટોપ બાર -->
+<div class="topbar">
+  <span class="logo">My App</span>
+  <button class="dots" onclick="toggleMenu(event)" aria-label="મેનુ">⋮</button>
+</div>
+<div id="menu">
+  <div onclick="go('history')">🕘 મૂડ ઇતિહાસ</div>
+  <div onclick="go('settings')">⚙️ સેટિંગ્સ</div>
+  <div onclick="go('help')">🆘 મદદ અને હેલ્પલાઇન</div>
+  <div onclick="go('privacy')">🔒 ગોપનીયતા</div>
+  <div onclick="go('about')">ℹ️ એપ વિશે</div>
+</div>
+
 <!-- હોમ -->
 <div id="home" class="screen active">
-  <h1>નમસ્તે 👋</h1>
+  <h1 id="hello">નમસ્તે 👋</h1>
 
   <!-- AI: સીધું ટાઇપ કરો -->
   <div class="card">
@@ -68,10 +101,7 @@
 
   
 
-  <div class="card hist" style="margin-top:18px">
-    <b>મારો મૂડ ઇતિહાસ</b>
-    <div id="history" style="margin-top:8px">હજી કંઈ નથી</div>
-  </div>
+  
 </div>
 
 <!-- ફીડ -->
@@ -80,6 +110,55 @@
   <h1 id="feedTitle"></h1>
   <p class="sub">તમારા મૂડ પ્રમાણે પસંદ કરેલું</p>
   <div id="feedList"></div>
+</div>
+
+<!-- મૂડ ઇતિહાસ -->
+<div id="history-screen" class="screen">
+  <button class="back" onclick="show('home')">← પાછા</button>
+  <h1>🕘 મૂડ ઇતિહાસ</h1>
+  <p class="sub">તમારા છેલ્લા મૂડ</p>
+  <div class="card hist"><div id="history">હજી કંઈ નથી</div></div>
+  <button class="btn dangerbtn" onclick="clearHist()">ઇતિહાસ સાફ કરો</button>
+</div>
+
+<!-- સેટિંગ્સ -->
+<div id="settings" class="screen">
+  <button class="back" onclick="show('home')">← પાછા</button>
+  <h1>⚙️ સેટિંગ્સ</h1>
+  <div class="card">
+    <div class="row"><span>તમારું નામ</span><input type="text" id="setName" placeholder="નામ લખો" oninput="saveSettings()"></div>
+    <div class="row"><span>ડાર્ક મોડ 🌙</span><input type="checkbox" id="setDark" onchange="saveSettings()"></div>
+    <div class="row"><span>સૂચનાઓ 🔔</span><input type="checkbox" id="setNotif" onchange="saveSettings()"></div>
+    <div class="row"><span>મૂડ ઇતિહાસ સાચવો</span><input type="checkbox" id="setSaveHist" onchange="saveSettings()"></div>
+  </div>
+  <button class="btn dangerbtn" onclick="deleteAll()">મારો બધો ડેટા કાઢી નાખો</button>
+  <p class="note">આ બધું ફક્ત તમારા ફોનમાં સચવાય છે.</p>
+</div>
+
+<!-- મદદ -->
+<div id="help" class="screen">
+  <button class="back" onclick="show('home')">← પાછા</button>
+  <h1>🆘 મદદ અને હેલ્પલાઇન</h1>
+  <div class="card">જો તમને ખૂબ દુઃખ, ચિંતા કે એકલતા લાગતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો.</div>
+  <div class="card">ભારતમાં Tele-MANAS માનસિક સ્વાસ્થ્ય હેલ્પલાઇન: <b>14416</b></div>
+  <div class="card">તાત્કાલિક જોખમ હોય તો ઇમરજન્સી નંબર <b>112</b> પર ફોન કરો.</div>
+  <p class="note">આ નંબરો લોન્ચ પહેલાં ફરી ચકાસવા.</p>
+</div>
+
+<!-- ગોપનીયતા -->
+<div id="privacy" class="screen">
+  <button class="back" onclick="show('home')">← પાછા</button>
+  <h1>🔒 ગોપનીયતા</h1>
+  <div class="card">તમારી સમસ્યાઓ ખાનગી રહેશે અને જાહેરાતો માટે વપરાશે નહીં.</div>
+  <div class="card">તમે ગમે ત્યારે તમારો ડેટા સેટિંગ્સમાંથી કાઢી શકો છો.</div>
+  <p class="note">આ ટેસ્ટ વર્ઝન છે. પૂરી ગોપનીયતા નીતિ લોન્ચ પહેલાં ઉમેરાશે.</p>
+</div>
+
+<!-- એપ વિશે -->
+<div id="about" class="screen">
+  <button class="back" onclick="show('home')">← પાછા</button>
+  <h1>ℹ️ એપ વિશે</h1>
+  <div class="card">My App, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.2 (ટેસ્ટ)</div>
 </div>
 
 <!-- બધા ઇમોજી -->
@@ -139,7 +218,7 @@ function renderHist() {
 }
 
 function pickMood(emoji, name) {
-  var h = loadHist(); h.push(emoji); saveHist(h); renderHist();
+  if (loadSettings().saveHist) { var h = loadHist(); h.push(emoji); saveHist(h); renderHist(); }
   document.getElementById('feedTitle').textContent = emoji + ' ' + (name ? name + ' માટે ફીડ' : 'તમારી ફીડ');
   document.getElementById('feedList').innerHTML = (FEEDS[emoji] || DEFAULT_FEED).map(function (t) {
     return '<div class="card">' + t + '</div>';
@@ -183,6 +262,49 @@ function aiSend() {
   r.textContent = 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: ' + t;
 }
 
+
+/* મેનુ */
+function toggleMenu(ev) {
+  ev.stopPropagation();
+  var m = document.getElementById('menu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+function go(id) { document.getElementById('menu').style.display = 'none'; if (id === 'history') { renderHist(); show('history-screen'); } else show(id); }
+document.addEventListener('click', function () { document.getElementById('menu').style.display = 'none'; });
+
+/* સેટિંગ્સ */
+var DEF = { name: '', dark: false, notif: true, saveHist: true };
+function loadSettings() {
+  try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem('settings') || '{}')); } catch (e) { return Object.assign({}, DEF); }
+}
+function applySettings() {
+  var st = loadSettings();
+  document.body.classList.toggle('dark', st.dark);
+  document.getElementById('hello').textContent = st.name ? 'નમસ્તે ' + st.name + ' 👋' : 'નમસ્તે 👋';
+  document.getElementById('setName').value = st.name;
+  document.getElementById('setDark').checked = st.dark;
+  document.getElementById('setNotif').checked = st.notif;
+  document.getElementById('setSaveHist').checked = st.saveHist;
+}
+function saveSettings() {
+  var st = {
+    name: document.getElementById('setName').value.trim(),
+    dark: document.getElementById('setDark').checked,
+    notif: document.getElementById('setNotif').checked,
+    saveHist: document.getElementById('setSaveHist').checked
+  };
+  try { localStorage.setItem('settings', JSON.stringify(st)); } catch (e) {}
+  document.body.classList.toggle('dark', st.dark);
+  document.getElementById('hello').textContent = st.name ? 'નમસ્તે ' + st.name + ' 👋' : 'નમસ્તે 👋';
+}
+function clearHist() { saveHist([]); renderHist(); }
+function deleteAll() {
+  if (!confirm('બધો ડેટા કાઢી નાખવો છે?')) return;
+  try { localStorage.clear(); } catch (e) {}
+  applySettings(); renderHist(); show('home');
+}
+
+applySettings();
 renderHist();
 </script>
 </body>
