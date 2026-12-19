@@ -54,18 +54,19 @@
 
   <!-- AI: સીધું ટાઇપ કરો -->
   <div class="card">
-    <b>🤖 AI ને પૂછો</b>
+    <b>🤖 AI ને પૂછો અથવા તમારી સમસ્યા લખો</b>
     <div class="aibox" style="margin-top:8px">
-      <textarea id="aiText" placeholder="અહીં સીધું લખો..."></textarea>
+      <textarea id="aiText" placeholder="પ્રશ્ન કે મનની સમસ્યા અહીં સીધી લખો..."></textarea>
       <button class="send" onclick="aiSend()">➤</button>
     </div>
     <div class="card" id="aiReply"></div>
+    <p class="note">તમારું લખાણ ખાનગી રહેશે. ખૂબ દુઃખ કે ચિંતા થતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો. Tele-MANAS હેલ્પલાઇન: 14416.</p>
   </div>
 
   <h2>આજે તમને કેવું લાગે છે?</h2>
   <div class="moods" id="moods"></div>
 
-  <button class="btn alt" onclick="show('problem')">💭 મારી સમસ્યા લખો</button>
+  
 
   <div class="card hist" style="margin-top:18px">
     <b>મારો મૂડ ઇતિહાસ</b>
@@ -79,17 +80,6 @@
   <h1 id="feedTitle"></h1>
   <p class="sub">તમારા મૂડ પ્રમાણે પસંદ કરેલું</p>
   <div id="feedList"></div>
-</div>
-
-<!-- સમસ્યા -->
-<div id="problem" class="screen">
-  <button class="back" onclick="show('home')">← પાછા</button>
-  <h1>💭 તમારી સમસ્યા</h1>
-  <p class="sub">જે મનમાં હોય તે લખો. તે ખાનગી રહેશે.</p>
-  <textarea class="big" id="probText" placeholder="અહીં લખો..."></textarea>
-  <button class="btn" onclick="probSend()">ઉકેલ મેળવો</button>
-  <div class="card" id="probReply" style="display:none;margin-top:14px"></div>
-  <p class="note">જો તમને ખૂબ દુઃખ કે ચિંતા થતી હોય, તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો. ભારતમાં Tele-MANAS હેલ્પલાઇન: 14416.</p>
 </div>
 
 <!-- બધા ઇમોજી -->
@@ -191,11 +181,6 @@ function aiSend() {
   var r = document.getElementById('aiReply');
   r.style.display = 'block';
   r.textContent = 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: ' + t;
-}
-function probSend() {
-  var r = document.getElementById('probReply');
-  r.style.display = 'block';
-  r.textContent = 'તમારી વાત લખાઈ ગઈ. AI ઉકેલ આગળના પગલામાં ઉમેરાશે.';
 }
 
 renderHist();
