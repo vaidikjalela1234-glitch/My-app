@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,14 +14,12 @@
   p.sub { color: #5b5780; margin-bottom: 14px; }
   .card { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
 
-  /* AI ટાઇપ બોક્સ */
   .aibox { display: flex; gap: 8px; align-items: flex-end; }
-  .aibox textarea { flex: 1; height: 56px; padding: 12px; border-radius: 14px; border: 2px solid #d9d4ff; font-size: 16px; font-family: inherit; resize: none; background: #fff; }
+  .aibox textarea { flex: 1; height: 56px; padding: 12px; border-radius: 14px; border: 2px solid #d9d4ff; font-size: 16px; font-family: inherit; resize: none; background: #fff; color: inherit; }
   .aibox textarea:focus { outline: none; border-color: #6d4aff; }
   .send { width: 52px; height: 52px; border: 0; border-radius: 14px; background: #6d4aff; color: #fff; font-size: 22px; cursor: pointer; }
   #aiReply { display: none; margin-top: 10px; }
 
-  /* મૂડ */
   .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .mood { background: #fff; border: 2px solid transparent; border-radius: 16px; padding: 12px 2px; font-size: 32px; text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
   .mood small { display: block; font-size: 12px; margin-top: 4px; color: #5b5780; }
@@ -29,23 +27,20 @@
   .mood.more { background: #ece8ff; }
 
   .btn { display: block; width: 100%; padding: 14px; border: 0; border-radius: 14px; background: #6d4aff; color: #fff; font-size: 17px; margin-top: 14px; cursor: pointer; }
-  .btn.alt { background: #fff; color: #6d4aff; border: 2px solid #6d4aff; }
-  textarea.big { width: 100%; height: 120px; padding: 12px; border-radius: 12px; border: 2px solid #d9d4ff; font-size: 16px; font-family: inherit; }
+  .dangerbtn { background: #fff; color: #d6336c; border: 2px solid #d6336c; }
   .back { background: none; border: 0; color: #6d4aff; font-size: 16px; margin-top: 8px; cursor: pointer; }
   .note { font-size: 13px; color: #7a76a0; margin-top: 10px; }
   .hist span { font-size: 26px; margin-right: 6px; }
 
-  /* બધા ઇમોજી વાળી શીટ */
   #sheetBg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 10; }
   #sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 75vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 16px; }
   #sheet .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  #sheet .close { border: 0; background: #ece8ff; border-radius: 50%; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
+  #sheet .close { border: 0; background: #ece8ff; border-radius: 50%; width: 36px; height: 36px; font-size: 18px; cursor: pointer; color: inherit; }
   .allgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .allgrid div { text-align: center; padding: 8px 2px; border-radius: 12px; cursor: pointer; font-size: 30px; }
   .allgrid div small { display: block; font-size: 11px; margin-top: 3px; color: #5b5780; line-height: 1.2; }
   .allgrid div:active { background: #ece8ff; }
 
-  /* ટોપ બાર અને ૩ ટપકાં મેનુ */
   .topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
   .topbar .logo { font-weight: 700; font-size: 19px; color: #6d4aff; }
   .dots { border: 0; background: none; font-size: 26px; line-height: 1; padding: 4px 10px; cursor: pointer; color: inherit; }
@@ -53,155 +48,270 @@
   #menu div { padding: 14px 16px; font-size: 16px; cursor: pointer; border-bottom: 1px solid #f0edff; }
   #menu div:last-child { border-bottom: 0; }
   #menu div:active { background: #ece8ff; }
-  .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0edff; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0edff; gap: 10px; }
   .row:last-child { border-bottom: 0; }
-  .row input[type=text] { border: 2px solid #d9d4ff; border-radius: 10px; padding: 8px; font-size: 16px; width: 55%; background: inherit; color: inherit; }
+  .row input[type=text], .row select { border: 2px solid #d9d4ff; border-radius: 10px; padding: 8px; font-size: 16px; width: 55%; background: inherit; color: inherit; }
   .row input[type=checkbox] { width: 22px; height: 22px; }
-  .dangerbtn { background: #fff; color: #d6336c; border: 2px solid #d6336c; }
-  /* ડાર્ક મોડ */
+
   body.dark { background: #15131f; color: #eceaff; }
-  body.dark .card, body.dark .topbar, body.dark #menu, body.dark #sheet, body.dark .mood, body.dark .aibox textarea, body.dark textarea.big { background: #231f33; color: #eceaff; }
+  body.dark .card, body.dark .topbar, body.dark #menu, body.dark #sheet, body.dark .mood, body.dark .aibox textarea { background: #231f33; color: #eceaff; }
   body.dark .mood.more, body.dark #sheet .close { background: #3a3358; color: #eceaff; }
   body.dark p.sub, body.dark .mood small, body.dark .allgrid div small, body.dark .note { color: #b8b3d9; }
   body.dark #menu div, body.dark .row { border-color: #3a3358; }
+  body.dark .dangerbtn { background: #231f33; }
+  body.dark .row select option { background: #231f33; }
 </style>
 </head>
 <body>
 
-<!-- ટોપ બાર -->
 <div class="topbar">
   <span class="logo">My App</span>
-  <button class="dots" onclick="toggleMenu(event)" aria-label="મેનુ">⋮</button>
+  <button class="dots" onclick="toggleMenu(event)" aria-label="menu">⋮</button>
 </div>
 <div id="menu">
-  <div onclick="go('history')">🕘 મૂડ ઇતિહાસ</div>
-  <div onclick="go('settings')">⚙️ સેટિંગ્સ</div>
-  <div onclick="go('help')">🆘 મદદ અને હેલ્પલાઇન</div>
-  <div onclick="go('privacy')">🔒 ગોપનીયતા</div>
-  <div onclick="go('about')">ℹ️ એપ વિશે</div>
+  <div data-i18n="menuHistory" onclick="go('history')"></div>
+  <div data-i18n="menuSettings" onclick="go('settings')"></div>
+  <div data-i18n="menuHelp" onclick="go('help')"></div>
+  <div data-i18n="menuPrivacy" onclick="go('privacy')"></div>
+  <div data-i18n="menuAbout" onclick="go('about')"></div>
 </div>
 
-<!-- હોમ -->
+<!-- Home -->
 <div id="home" class="screen active">
-  <h1 id="hello">નમસ્તે 👋</h1>
-
-  <!-- AI: સીધું ટાઇપ કરો -->
+  <h1 id="hello"></h1>
   <div class="card">
-    <b>🤖 AI ને પૂછો અથવા તમારી સમસ્યા લખો</b>
+    <b data-i18n="aiTitle"></b>
     <div class="aibox" style="margin-top:8px">
-      <textarea id="aiText" placeholder="પ્રશ્ન કે મનની સમસ્યા અહીં સીધી લખો..."></textarea>
+      <textarea id="aiText" data-i18n-ph="aiPh"></textarea>
       <button class="send" onclick="aiSend()">➤</button>
     </div>
     <div class="card" id="aiReply"></div>
-    <p class="note">તમારું લખાણ ખાનગી રહેશે. ખૂબ દુઃખ કે ચિંતા થતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો. Tele-MANAS હેલ્પલાઇન: 14416.</p>
+    <p class="note" data-i18n="aiNote"></p>
   </div>
-
-  <h2>આજે તમને કેવું લાગે છે?</h2>
+  <h2 data-i18n="feelToday"></h2>
   <div class="moods" id="moods"></div>
-
-  
-
-  
 </div>
 
-<!-- ફીડ -->
+<!-- Feed -->
 <div id="feed" class="screen">
-  <button class="back" onclick="show('home')">← પાછા</button>
+  <button class="back" data-i18n="back" onclick="show('home')"></button>
   <h1 id="feedTitle"></h1>
-  <p class="sub">તમારા મૂડ પ્રમાણે પસંદ કરેલું</p>
+  <p class="sub" data-i18n="feedSub"></p>
   <div id="feedList"></div>
 </div>
 
-<!-- મૂડ ઇતિહાસ -->
+<!-- Mood history -->
 <div id="history-screen" class="screen">
-  <button class="back" onclick="show('home')">← પાછા</button>
-  <h1>🕘 મૂડ ઇતિહાસ</h1>
-  <p class="sub">તમારા છેલ્લા મૂડ</p>
-  <div class="card hist"><div id="history">હજી કંઈ નથી</div></div>
-  <button class="btn dangerbtn" onclick="clearHist()">ઇતિહાસ સાફ કરો</button>
+  <button class="back" data-i18n="back" onclick="show('home')"></button>
+  <h1 data-i18n="menuHistory"></h1>
+  <p class="sub" data-i18n="historySub"></p>
+  <div class="card hist"><div id="history"></div></div>
+  <button class="btn dangerbtn" data-i18n="clearHist" onclick="clearHist()"></button>
 </div>
 
-<!-- સેટિંગ્સ -->
+<!-- Settings -->
 <div id="settings" class="screen">
-  <button class="back" onclick="show('home')">← પાછા</button>
-  <h1>⚙️ સેટિંગ્સ</h1>
+  <button class="back" data-i18n="back" onclick="show('home')"></button>
+  <h1 data-i18n="menuSettings"></h1>
   <div class="card">
-    <div class="row"><span>તમારું નામ</span><input type="text" id="setName" placeholder="નામ લખો" oninput="saveSettings()"></div>
-    <div class="row"><span>ડાર્ક મોડ 🌙</span><input type="checkbox" id="setDark" onchange="saveSettings()"></div>
-    <div class="row"><span>સૂચનાઓ 🔔</span><input type="checkbox" id="setNotif" onchange="saveSettings()"></div>
-    <div class="row"><span>મૂડ ઇતિહાસ સાચવો</span><input type="checkbox" id="setSaveHist" onchange="saveSettings()"></div>
+    <div class="row"><span data-i18n="language"></span>
+      <select id="setLang" onchange="saveSettings()">
+        <option value="en">English</option>
+        <option value="gu">ગુજરાતી</option>
+        <option value="hi">हिन्दी</option>
+      </select></div>
+    <div class="row"><span data-i18n="name"></span><input type="text" id="setName" data-i18n-ph="namePh" oninput="saveSettings()"></div>
+    <div class="row"><span data-i18n="dark"></span><input type="checkbox" id="setDark" onchange="saveSettings()"></div>
+    <div class="row"><span data-i18n="notif"></span><input type="checkbox" id="setNotif" onchange="saveSettings()"></div>
+    <div class="row"><span data-i18n="saveHist"></span><input type="checkbox" id="setSaveHist" onchange="saveSettings()"></div>
   </div>
-  <button class="btn dangerbtn" onclick="deleteAll()">મારો બધો ડેટા કાઢી નાખો</button>
-  <p class="note">આ બધું ફક્ત તમારા ફોનમાં સચવાય છે.</p>
+  <button class="btn dangerbtn" data-i18n="deleteAll" onclick="deleteAll()"></button>
+  <p class="note" data-i18n="settingsNote"></p>
 </div>
 
-<!-- મદદ -->
+<!-- Help -->
 <div id="help" class="screen">
-  <button class="back" onclick="show('home')">← પાછા</button>
-  <h1>🆘 મદદ અને હેલ્પલાઇન</h1>
-  <div class="card">જો તમને ખૂબ દુઃખ, ચિંતા કે એકલતા લાગતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો.</div>
-  <div class="card">ભારતમાં Tele-MANAS માનસિક સ્વાસ્થ્ય હેલ્પલાઇન: <b>14416</b></div>
-  <div class="card">તાત્કાલિક જોખમ હોય તો ઇમરજન્સી નંબર <b>112</b> પર ફોન કરો.</div>
-  <p class="note">આ નંબરો લોન્ચ પહેલાં ફરી ચકાસવા.</p>
+  <button class="back" data-i18n="back" onclick="show('home')"></button>
+  <h1 data-i18n="menuHelp"></h1>
+  <div class="card" data-i18n="help1"></div>
+  <div class="card" data-i18n="help2"></div>
+  <div class="card" data-i18n="help3"></div>
+  <p class="note" data-i18n="helpNote"></p>
 </div>
 
-<!-- ગોપનીયતા -->
+<!-- Privacy -->
 <div id="privacy" class="screen">
-  <button class="back" onclick="show('home')">← પાછા</button>
-  <h1>🔒 ગોપનીયતા</h1>
-  <div class="card">તમારી સમસ્યાઓ ખાનગી રહેશે અને જાહેરાતો માટે વપરાશે નહીં.</div>
-  <div class="card">તમે ગમે ત્યારે તમારો ડેટા સેટિંગ્સમાંથી કાઢી શકો છો.</div>
-  <p class="note">આ ટેસ્ટ વર્ઝન છે. પૂરી ગોપનીયતા નીતિ લોન્ચ પહેલાં ઉમેરાશે.</p>
+  <button class="back" data-i18n="back" onclick="show('home')"></button>
+  <h1 data-i18n="menuPrivacy"></h1>
+  <div class="card" data-i18n="priv1"></div>
+  <div class="card" data-i18n="priv2"></div>
+  <p class="note" data-i18n="privNote"></p>
 </div>
 
-<!-- એપ વિશે -->
+<!-- About -->
 <div id="about" class="screen">
-  <button class="back" onclick="show('home')">← પાછા</button>
-  <h1>ℹ️ એપ વિશે</h1>
-  <div class="card">My App, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.2 (ટેસ્ટ)</div>
+  <button class="back" data-i18n="back" onclick="show('home')"></button>
+  <h1 data-i18n="menuAbout"></h1>
+  <div class="card" data-i18n="about1"></div>
 </div>
 
-<!-- બધા ઇમોજી -->
+<!-- All emojis -->
 <div id="sheetBg" onclick="closeSheet(event)">
   <div id="sheet">
-    <div class="top"><b>તમારો મૂડ પસંદ કરો</b><button class="close" onclick="closeSheet()">✕</button></div>
+    <div class="top"><b data-i18n="pickMood"></b><button class="close" onclick="closeSheet()">✕</button></div>
     <div class="allgrid" id="allgrid"></div>
   </div>
 </div>
 
 <script>
-/* મુખ્ય 7 મૂડ */
+/* ---------- UI text: en / gu / hi ---------- */
+var T = {
+  en: {
+    hello: 'Hello 👋', helloName: 'Hello {n} 👋',
+    aiTitle: '🤖 Ask AI or write your problem',
+    aiPh: 'Type your question or what is on your mind...',
+    aiNote: 'What you write stays private. If you feel very sad or anxious, talk to someone close to you. Tele-MANAS helpline: 14416.',
+    feelToday: 'How are you feeling today?', other: 'More', back: '← Back',
+    feedFor: '{m} feed', feedYour: 'Your feed', feedSub: 'Picked for your mood',
+    menuHistory: '🕘 Mood history', menuSettings: '⚙️ Settings', menuHelp: '🆘 Help and helpline',
+    menuPrivacy: '🔒 Privacy', menuAbout: 'ℹ️ About the app',
+    historySub: 'Your latest moods', none: 'Nothing yet', clearHist: 'Clear history',
+    language: 'Language', name: 'Your name', namePh: 'Enter name', dark: 'Dark mode 🌙',
+    notif: 'Notifications 🔔', saveHist: 'Save mood history', deleteAll: 'Delete all my data',
+    settingsNote: 'Everything is stored only on your phone.', confirmDelete: 'Delete all data?',
+    help1: 'If you feel very sad, anxious or lonely, talk to someone close to you.',
+    help2: 'India mental health helpline Tele-MANAS: 14416',
+    help3: 'In an emergency, call 112.',
+    helpNote: 'Please re-check these numbers before launch.',
+    priv1: 'Your problems stay private and are not used for ads.',
+    priv2: 'You can delete your data any time from Settings.',
+    privNote: 'This is a test version. The full privacy policy will be added before launch.',
+    about1: 'My App, an app that adapts to your mood. Version 0.3 (test)',
+    pickMood: 'Pick your mood',
+    aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
+  },
+  gu: {
+    hello: 'નમસ્તે 👋', helloName: 'નમસ્તે {n} 👋',
+    aiTitle: '🤖 AI ને પૂછો અથવા તમારી સમસ્યા લખો',
+    aiPh: 'પ્રશ્ન કે મનની સમસ્યા અહીં સીધી લખો...',
+    aiNote: 'તમારું લખાણ ખાનગી રહેશે. ખૂબ દુઃખ કે ચિંતા થતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો. Tele-MANAS હેલ્પલાઇન: 14416.',
+    feelToday: 'આજે તમને કેવું લાગે છે?', other: 'અન્ય', back: '← પાછા',
+    feedFor: '{m} માટે ફીડ', feedYour: 'તમારી ફીડ', feedSub: 'તમારા મૂડ પ્રમાણે પસંદ કરેલું',
+    menuHistory: '🕘 મૂડ ઇતિહાસ', menuSettings: '⚙️ સેટિંગ્સ', menuHelp: '🆘 મદદ અને હેલ્પલાઇન',
+    menuPrivacy: '🔒 ગોપનીયતા', menuAbout: 'ℹ️ એપ વિશે',
+    historySub: 'તમારા છેલ્લા મૂડ', none: 'હજી કંઈ નથી', clearHist: 'ઇતિહાસ સાફ કરો',
+    language: 'ભાષા', name: 'તમારું નામ', namePh: 'નામ લખો', dark: 'ડાર્ક મોડ 🌙',
+    notif: 'સૂચનાઓ 🔔', saveHist: 'મૂડ ઇતિહાસ સાચવો', deleteAll: 'મારો બધો ડેટા કાઢી નાખો',
+    settingsNote: 'આ બધું ફક્ત તમારા ફોનમાં સચવાય છે.', confirmDelete: 'બધો ડેટા કાઢી નાખવો છે?',
+    help1: 'જો તમને ખૂબ દુઃખ, ચિંતા કે એકલતા લાગતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો.',
+    help2: 'ભારતમાં Tele-MANAS માનસિક સ્વાસ્થ્ય હેલ્પલાઇન: 14416',
+    help3: 'તાત્કાલિક જોખમ હોય તો ઇમરજન્સી નંબર 112 પર ફોન કરો.',
+    helpNote: 'આ નંબરો લોન્ચ પહેલાં ફરી ચકાસવા.',
+    priv1: 'તમારી સમસ્યાઓ ખાનગી રહેશે અને જાહેરાતો માટે વપરાશે નહીં.',
+    priv2: 'તમે ગમે ત્યારે તમારો ડેટા સેટિંગ્સમાંથી કાઢી શકો છો.',
+    privNote: 'આ ટેસ્ટ વર્ઝન છે. પૂરી ગોપનીયતા નીતિ લોન્ચ પહેલાં ઉમેરાશે.',
+    about1: 'My App, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.3 (ટેસ્ટ)',
+    pickMood: 'તમારો મૂડ પસંદ કરો',
+    aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
+  },
+  hi: {
+    hello: 'नमस्ते 👋', helloName: 'नमस्ते {n} 👋',
+    aiTitle: '🤖 AI से पूछें या अपनी समस्या लिखें',
+    aiPh: 'अपना सवाल या मन की बात यहाँ सीधे लिखें...',
+    aiNote: 'आपका लिखा हुआ निजी रहेगा। बहुत दुख या चिंता हो तो किसी करीबी से बात करें। Tele-MANAS हेल्पलाइन: 14416.',
+    feelToday: 'आज आप कैसा महसूस कर रहे हैं?', other: 'और', back: '← वापस',
+    feedFor: '{m} के लिए फ़ीड', feedYour: 'आपकी फ़ीड', feedSub: 'आपके मूड के अनुसार चुनी गई',
+    menuHistory: '🕘 मूड इतिहास', menuSettings: '⚙️ सेटिंग्स', menuHelp: '🆘 मदद और हेल्पलाइन',
+    menuPrivacy: '🔒 गोपनीयता', menuAbout: 'ℹ️ ऐप के बारे में',
+    historySub: 'आपके पिछले मूड', none: 'अभी कुछ नहीं', clearHist: 'इतिहास साफ़ करें',
+    language: 'भाषा', name: 'आपका नाम', namePh: 'नाम लिखें', dark: 'डार्क मोड 🌙',
+    notif: 'सूचनाएँ 🔔', saveHist: 'मूड इतिहास सहेजें', deleteAll: 'मेरा सारा डेटा हटाएँ',
+    settingsNote: 'यह सब केवल आपके फ़ोन में सहेजा जाता है।', confirmDelete: 'सारा डेटा हटाना है?',
+    help1: 'अगर आपको बहुत दुख, चिंता या अकेलापन लगे तो किसी करीबी से बात करें।',
+    help2: 'भारत में Tele-MANAS मानसिक स्वास्थ्य हेल्पलाइन: 14416',
+    help3: 'आपात स्थिति में 112 पर कॉल करें।',
+    helpNote: 'लॉन्च से पहले इन नंबरों को दोबारा जाँच लें।',
+    priv1: 'आपकी समस्याएँ निजी रहेंगी और विज्ञापनों के लिए इस्तेमाल नहीं होंगी।',
+    priv2: 'आप कभी भी सेटिंग्स से अपना डेटा हटा सकते हैं।',
+    privNote: 'यह टेस्ट वर्ज़न है। पूरी गोपनीयता नीति लॉन्च से पहले जोड़ी जाएगी।',
+    about1: 'My App, आपके मूड के अनुसार चलने वाला ऐप। वर्ज़न 0.3 (टेस्ट)',
+    pickMood: 'अपना मूड चुनें',
+    aiReply: 'AI अभी जुड़ा नहीं है। अगले चरण में हम इसे जोड़ेंगे। आपने लिखा: '
+  }
+};
+
+/* ---------- Main moods: [emoji, en, gu, hi] ---------- */
 var MOODS = [
-  {e:'😄', n:'ખુશ'}, {e:'😢', n:'ઉદાસ'}, {e:'😡', n:'ગુસ્સો'},
-  {e:'😴', n:'થાકેલા'}, {e:'😰', n:'ચિંતા'}, {e:'🥰', n:'પ્રેમ'}, {e:'😎', n:'મસ્ત'}
-];
-/* "અન્ય" માં ખુલતા વધારાના ઇમોજી */
-var ALL = [
-  ['😀','ખુશ ચહેરો'],['😃','હસતો'],['😄','ખુશ'],['😁','દાંત બતાવતો'],['😆','ખડખડાટ'],['😅','પરસેવા સાથે હાસ્ય'],
-  ['😂','હસતાં રડવું'],['🤣','લોટપોટ'],['😊','શરમાળ સ્મિત'],['😇','નિર્દોષ'],['🙂','હળવું સ્મિત'],['😉','આંખ મારવી'],
-  ['😍','ફિદા'],['🥰','પ્રેમ'],['😘','ચુંબન'],['😋','સ્વાદિષ્ટ'],['😜','મસ્તી'],['🤪','પાગલ'],
-  ['😎','મસ્ત'],['🤩','વાહ'],['🥳','પાર્ટી'],['😏','ચાલાક સ્મિત'],['😒','કંટાળો'],['😞','નિરાશ'],
-  ['😔','ઉદાસ વિચાર'],['😟','ચિંતિત'],['😕','મૂંઝવણ'],['🙁','નારાજ'],['😣','મુશ્કેલી'],['😖','ગૂંચવણ'],
-  ['😫','થાકેલા'],['😩','હારેલા'],['🥺','આજીજી'],['😢','ઉદાસ'],['😭','રડવું'],['😤','ચીડ'],
-  ['😠','ગુસ્સો'],['😡','ખૂબ ગુસ્સો'],['🤬','ગાળો'],['😱','ચીસ'],['😨','ડર'],['😰','ચિંતા'],
-  ['😥','દુઃખી'],['😓','ઠંડો પરસેવો'],['🤔','વિચાર'],['🤭','મોં પર હાથ'],['🤫','ચૂપ'],['😐','સપાટ'],
-  ['😑','ભાવહીન'],['😶','મૌન'],['🙄','આંખ ફેરવવી'],['😬','અસ્વસ્થ'],['😪','ઊંઘ'],['😴','ઊંઘમાં'],
-  ['🤒','તાવ'],['🤕','ઈજા'],['🤢','ઉબકા'],['🤧','છીંક'],['🥵','ગરમી'],['🥶','ઠંડી'],
-  ['😵','ચક્કર'],['🤯','માથું ફાટે'],['🥴','બેભાન જેવું'],['😷','માસ્ક'],['🤗','ભેટ'],['🙏','પ્રાર્થના'],
-  ['👍','બરાબર'],['💪','તાકાત'],['🔥','આગ'],['💔','તૂટેલું દિલ'],['❤️','દિલ'],['✨','ચમક'],
-  ['🎉','ઉજવણી'],['😈','તોફાની'],['🤡','જોકર'],['👻','ભૂત']
+  ['😄','Happy','ખુશ','खुश'], ['😢','Sad','ઉદાસ','उदास'], ['😡','Angry','ગુસ્સો','गुस्सा'],
+  ['😴','Tired','થાકેલા','थका हुआ'], ['😰','Anxious','ચિંતા','चिंता'], ['🥰','Love','પ્રેમ','प्यार'], ['😎','Cool','મસ્ત','मस्त']
 ];
 
+/* ---------- All emojis: [emoji, en, gu, hi] ---------- */
+var ALL = [
+['😀','Happy face','ખુશ ચહેરો','खुश चेहरा'],['😃','Smiling','હસતો','मुस्कुराता'],['😄','Happy','ખુશ','खुश'],
+['😁','Grinning','દાંત બતાવતો','दाँत दिखाता'],['😆','Laughing','ખડખડાટ','ठहाका'],['😅','Nervous laugh','પરસેવા સાથે હાસ્ય','घबराई हँसी'],
+['😂','Tears of joy','હસતાં રડવું','हँसी के आँसू'],['🤣','Rolling with laughter','લોટપોટ','लोटपोट'],['😊','Blushing smile','શરમાળ સ્મિત','शर्मीली मुस्कान'],
+['😇','Innocent','નિર્દોષ','मासूम'],['🙂','Slight smile','હળવું સ્મિત','हल्की मुस्कान'],['😉','Wink','આંખ મારવી','आँख मारना'],
+['😍','Heart eyes','ફિદા','फ़िदा'],['🥰','Love','પ્રેમ','प्यार'],['😘','Kiss','ચુંબન','चुंबन'],
+['😋','Yummy','સ્વાદિષ્ટ','स्वादिष्ट'],['😜','Playful','મસ્તી','मस्ती'],['🤪','Crazy','પાગલ','पागल'],
+['😎','Cool','મસ્ત','मस्त'],['🤩','Wow','વાહ','वाह'],['🥳','Party','પાર્ટી','पार्टी'],
+['😏','Smirk','ચાલાક સ્મિત','चालाक मुस्कान'],['😒','Bored','કંટાળો','ऊबा हुआ'],['😞','Disappointed','નિરાશ','निराश'],
+['😔','Pensive','ઉદાસ વિચાર','उदास सोच'],['😟','Worried','ચિંતિત','चिंतित'],['😕','Confused','મૂંઝવણ','उलझन'],
+['🙁','Upset','નારાજ','नाराज़'],['😣','Struggling','મુશ્કેલી','परेशान'],['😖','Frustrated','ગૂંચવણ','उलझा हुआ'],
+['😫','Tired','થાકેલા','थका हुआ'],['😩','Weary','હારેલા','हारा हुआ'],['🥺','Pleading','આજીજી','विनती'],
+['😢','Sad','ઉદાસ','उदास'],['😭','Crying','રડવું','रोना'],['😤','Annoyed','ચીડ','चिढ़'],
+['😠','Angry','ગુસ્સો','गुस्सा'],['😡','Very angry','ખૂબ ગુસ્સો','बहुत गुस्सा'],['🤬','Cursing','ગાળો','गाली'],
+['😱','Screaming','ચીસ','चीख'],['😨','Fear','ડર','डर'],['😰','Anxious','ચિંતા','चिंता'],
+['😥','Sorrowful','દુઃખી','दुखी'],['😓','Cold sweat','ઠંડો પરસેવો','ठंडा पसीना'],['🤔','Thinking','વિચાર','सोच'],
+['🤭','Giggling','મોં પર હાથ','मुँह पर हाथ'],['🤫','Shh','ચૂપ','चुप'],['😐','Neutral','સપાટ','सपाट'],
+['😑','Expressionless','ભાવહીન','भावहीन'],['😶','Silent','મૌન','मौन'],['🙄','Eye roll','આંખ ફેરવવી','आँखें घुमाना'],
+['😬','Awkward','અસ્વસ્થ','असहज'],['😪','Sleepy','ઊંઘ','नींद'],['😴','Sleeping','ઊંઘમાં','सोता हुआ'],
+['🤒','Fever','તાવ','बुखार'],['🤕','Injured','ઈજા','चोट'],['🤢','Nauseous','ઉબકા','मिचली'],
+['🤧','Sneezing','છીંક','छींक'],['🥵','Hot','ગરમી','गर्मी'],['🥶','Cold','ઠંડી','ठंड'],
+['😵','Dizzy','ચક્કર','चक्कर'],['🤯','Mind blown','માથું ફાટે','दिमाग़ घूमा'],['🥴','Woozy','બેભાન જેવું','बेहोशी जैसा'],
+['😷','Mask','માસ્ક','मास्क'],['🤗','Hug','ભેટ','गले लगाना'],['🙏','Prayer','પ્રાર્થના','प्रार्थना'],
+['👍','Thumbs up','બરાબર','बढ़िया'],['💪','Strong','તાકાત','ताकत'],['🔥','Fire','આગ','आग'],
+['💔','Broken heart','તૂટેલું દિલ','टूटा दिल'],['❤️','Heart','દિલ','दिल'],['✨','Sparkle','ચમક','चमक'],
+['🎉','Celebration','ઉજવણી','जश्न'],['😈','Naughty','તોફાની','शरारती'],['🤡','Clown','જોકર','जोकर'],['👻','Ghost','ભૂત','भूत']
+];
+
+/* ---------- Feeds: emoji -> {en, gu, hi} ---------- */
 var FEEDS = {
-  '😄': ['કોમેડી રીલ્સ', 'ડાન્સ વીડિયો', 'મિત્રોની પોસ્ટ'],
-  '😢': ['મૂડ સુધારતા વીડિયો', 'શાંત સંગીત', 'પ્રેરણાદાયક વાતો'],
-  '😡': ['શાંત સંગીત', 'શ્વાસની કસરત', 'પ્રકૃતિના દૃશ્યો'],
-  '😴': ['હળવું સંગીત', 'ટૂંકી ગેમ્સ', 'સરળ રીલ્સ'],
-  '😰': ['શાંતિ આપતા વીડિયો', 'ધ્યાન', 'સકારાત્મક વિચારો'],
-  '🥰': ['રોમેન્ટિક ગીતો', 'સુંદર ફોટા', 'મિત્રો સાથે ચેટ'],
-  '😎': ['ટ્રેન્ડિંગ રીલ્સ', 'નવા ગીતો', 'ગેમ્સ']
+  '😄': {en:['Comedy reels','Dance videos',"Friends' posts"], gu:['કોમેડી રીલ્સ','ડાન્સ વીડિયો','મિત્રોની પોસ્ટ'], hi:['कॉमेडी रील्स','डांस वीडियो','दोस्तों की पोस्ट']},
+  '😢': {en:['Mood-lifting videos','Calm music','Inspiring stories'], gu:['મૂડ સુધારતા વીડિયો','શાંત સંગીત','પ્રેરણાદાયક વાતો'], hi:['मूड सुधारने वाले वीडियो','शांत संगीत','प्रेरणादायक बातें']},
+  '😡': {en:['Calm music','Breathing exercise','Nature scenes'], gu:['શાંત સંગીત','શ્વાસની કસરત','પ્રકૃતિના દૃશ્યો'], hi:['शांत संगीत','साँस की कसरत','प्रकृति के दृश्य']},
+  '😴': {en:['Light music','Short games','Easy reels'], gu:['હળવું સંગીત','ટૂંકી ગેમ્સ','સરળ રીલ્સ'], hi:['हल्का संगीत','छोटे गेम','आसान रील्स']},
+  '😰': {en:['Calming videos','Meditation','Positive thoughts'], gu:['શાંતિ આપતા વીડિયો','ધ્યાન','સકારાત્મક વિચારો'], hi:['शांति देने वाले वीडियो','ध्यान','सकारात्मक विचार']},
+  '🥰': {en:['Romantic songs','Beautiful photos','Chat with friends'], gu:['રોમેન્ટિક ગીતો','સુંદર ફોટા','મિત્રો સાથે ચેટ'], hi:['रोमांटिक गाने','सुंदर फ़ोटो','दोस्तों से चैट']},
+  '😎': {en:['Trending reels','New songs','Games'], gu:['ટ્રેન્ડિંગ રીલ્સ','નવા ગીતો','ગેમ્સ'], hi:['ट्रेंडिंग रील्स','नए गाने','गेम्स']}
 };
-var DEFAULT_FEED = ['ટ્રેન્ડિંગ રીલ્સ', 'સંગીત', 'મિત્રોની પોસ્ટ'];
+var DEFAULT_FEED = {en:['Trending reels','Music',"Friends' posts"], gu:['ટ્રેન્ડિંગ રીલ્સ','સંગીત','મિત્રોની પોસ્ટ'], hi:['ट्रेंडिंग रील्स','संगीत','दोस्तों की पोस्ट']};
+var LANGIDX = { en: 1, gu: 2, hi: 3 };
+
+/* ---------- Settings (default language: English) ---------- */
+var DEF = { lang: 'en', name: '', dark: false, notif: true, saveHist: true };
+var MEM = { settings: null, moods: null };
+function loadSettings() {
+  if (MEM.settings) return MEM.settings;
+  var v = {};
+  try { v = JSON.parse(localStorage.getItem('settings') || '{}'); } catch (e) {}
+  MEM.settings = Object.assign({}, DEF, v);
+  return MEM.settings;
+}
+function L() { var l = loadSettings().lang; return T[l] ? l : 'en'; }
+function t(k) { return T[L()][k]; }
+
+function loadHist() {
+  if (MEM.moods) return MEM.moods;
+  var v = [];
+  try { v = JSON.parse(localStorage.getItem('moods') || '[]'); } catch (e) {}
+  MEM.moods = v; return v;
+}
+function saveHist(h) { MEM.moods = h; try { localStorage.setItem('moods', JSON.stringify(h)); } catch (e) {} }
+function renderHist() {
+  var h = loadHist(), el = document.getElementById('history');
+  el.innerHTML = h.length ? h.slice(-10).map(function (m) { return '<span>' + m + '</span>'; }).join('') : t('none');
+}
 
 function show(id) {
   var s = document.querySelectorAll('.screen');
@@ -209,103 +319,101 @@ function show(id) {
   document.getElementById(id).classList.add('active');
   window.scrollTo(0, 0);
 }
-
-function loadHist() { try { return JSON.parse(localStorage.getItem('moods') || '[]'); } catch (e) { return []; } }
-function saveHist(h) { try { localStorage.setItem('moods', JSON.stringify(h)); } catch (e) {} }
-function renderHist() {
-  var h = loadHist(), el = document.getElementById('history');
-  el.innerHTML = h.length ? h.slice(-10).map(function (m) { return '<span>' + m + '</span>'; }).join('') : 'હજી કંઈ નથી';
-}
-
-function pickMood(emoji, name) {
-  if (loadSettings().saveHist) { var h = loadHist(); h.push(emoji); saveHist(h); renderHist(); }
-  document.getElementById('feedTitle').textContent = emoji + ' ' + (name ? name + ' માટે ફીડ' : 'તમારી ફીડ');
-  document.getElementById('feedList').innerHTML = (FEEDS[emoji] || DEFAULT_FEED).map(function (t) {
-    return '<div class="card">' + t + '</div>';
-  }).join('');
-  show('feed');
-}
-
-/* મુખ્ય મૂડ + "અન્ય" ટાઇલ */
-var box = document.getElementById('moods');
-MOODS.forEach(function (m) {
-  var d = document.createElement('div');
-  d.className = 'mood';
-  d.innerHTML = m.e + '<small>' + m.n + '</small>';
-  d.onclick = function () { pickMood(m.e, m.n); };
-  box.appendChild(d);
-});
-var more = document.createElement('div');
-more.className = 'mood more';
-more.innerHTML = '➕<small>અન્ય</small>';
-more.onclick = function () { document.getElementById('sheetBg').style.display = 'block'; };
-box.appendChild(more);
-
-/* બધા ઇમોજી ગ્રીડ */
-var grid = document.getElementById('allgrid');
-ALL.forEach(function (it) {
-  var d = document.createElement('div');
-  d.innerHTML = it[0] + '<small>' + it[1] + '</small>';
-  d.onclick = function () { closeSheet(); pickMood(it[0], it[1]); };
-  grid.appendChild(d);
-});
-function closeSheet(ev) {
-  if (ev && ev.target.id !== 'sheetBg') return;
-  document.getElementById('sheetBg').style.display = 'none';
-}
-
-function aiSend() {
-  var t = document.getElementById('aiText').value.trim();
-  if (!t) return;
-  var r = document.getElementById('aiReply');
-  r.style.display = 'block';
-  r.textContent = 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: ' + t;
-}
-
-
-/* મેનુ */
 function toggleMenu(ev) {
   ev.stopPropagation();
   var m = document.getElementById('menu');
   m.style.display = m.style.display === 'block' ? 'none' : 'block';
 }
-function go(id) { document.getElementById('menu').style.display = 'none'; if (id === 'history') { renderHist(); show('history-screen'); } else show(id); }
+function go(id) {
+  document.getElementById('menu').style.display = 'none';
+  if (id === 'history') { renderHist(); show('history-screen'); } else show(id);
+}
 document.addEventListener('click', function () { document.getElementById('menu').style.display = 'none'; });
 
-/* સેટિંગ્સ */
-var DEF = { name: '', dark: false, notif: true, saveHist: true };
-function loadSettings() {
-  try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem('settings') || '{}')); } catch (e) { return Object.assign({}, DEF); }
+/* ---------- Build moods and emoji grid ---------- */
+function buildMoods() {
+  var li = LANGIDX[L()];
+  var box = document.getElementById('moods'); box.innerHTML = '';
+  MOODS.forEach(function (m) {
+    var d = document.createElement('div');
+    d.className = 'mood';
+    d.innerHTML = m[0] + '<small>' + m[li] + '</small>';
+    d.onclick = function () { pickMood(m[0], m[li]); };
+    box.appendChild(d);
+  });
+  var more = document.createElement('div');
+  more.className = 'mood more';
+  more.innerHTML = '➕<small>' + t('other') + '</small>';
+  more.onclick = function () { document.getElementById('sheetBg').style.display = 'block'; };
+  box.appendChild(more);
+
+  var grid = document.getElementById('allgrid'); grid.innerHTML = '';
+  ALL.forEach(function (it) {
+    var d = document.createElement('div');
+    d.innerHTML = it[0] + '<small>' + it[li] + '</small>';
+    d.onclick = function () { closeSheet(); pickMood(it[0], it[li]); };
+    grid.appendChild(d);
+  });
 }
-function applySettings() {
-  var st = loadSettings();
+function closeSheet(ev) {
+  if (ev && ev.target.id !== 'sheetBg') return;
+  document.getElementById('sheetBg').style.display = 'none';
+}
+
+function pickMood(emoji, name) {
+  if (loadSettings().saveHist) { var h = loadHist(); h.push(emoji); saveHist(h); renderHist(); }
+  document.getElementById('feedTitle').textContent = emoji + ' ' + (name ? t('feedFor').replace('{m}', name) : t('feedYour'));
+  var f = (FEEDS[emoji] || DEFAULT_FEED)[L()];
+  document.getElementById('feedList').innerHTML = f.map(function (x) { return '<div class="card">' + x + '</div>'; }).join('');
+  show('feed');
+}
+
+/* ---------- Apply language and settings ---------- */
+function applyAll() {
+  var st = loadSettings(), lang = L();
+  document.documentElement.lang = lang;
   document.body.classList.toggle('dark', st.dark);
-  document.getElementById('hello').textContent = st.name ? 'નમસ્તે ' + st.name + ' 👋' : 'નમસ્તે 👋';
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  document.getElementById('hello').textContent = st.name ? t('helloName').replace('{n}', st.name) : t('hello');
+  document.getElementById('setLang').value = lang;
   document.getElementById('setName').value = st.name;
   document.getElementById('setDark').checked = st.dark;
   document.getElementById('setNotif').checked = st.notif;
   document.getElementById('setSaveHist').checked = st.saveHist;
+  buildMoods(); renderHist();
 }
 function saveSettings() {
   var st = {
+    lang: document.getElementById('setLang').value,
     name: document.getElementById('setName').value.trim(),
     dark: document.getElementById('setDark').checked,
     notif: document.getElementById('setNotif').checked,
     saveHist: document.getElementById('setSaveHist').checked
   };
+  MEM.settings = st;
   try { localStorage.setItem('settings', JSON.stringify(st)); } catch (e) {}
-  document.body.classList.toggle('dark', st.dark);
-  document.getElementById('hello').textContent = st.name ? 'નમસ્તે ' + st.name + ' 👋' : 'નમસ્તે 👋';
+  var typing = document.activeElement && document.activeElement.id === 'setName';
+  if (typing) {
+    document.getElementById('hello').textContent = st.name ? t('helloName').replace('{n}', st.name) : t('hello');
+  } else { applyAll(); }
 }
 function clearHist() { saveHist([]); renderHist(); }
 function deleteAll() {
-  if (!confirm('બધો ડેટા કાઢી નાખવો છે?')) return;
+  if (!confirm(t('confirmDelete'))) return;
+  MEM.settings = null; MEM.moods = null;
   try { localStorage.clear(); } catch (e) {}
-  applySettings(); renderHist(); show('home');
+  applyAll(); show('home');
+}
+function aiSend() {
+  var v = document.getElementById('aiText').value.trim();
+  if (!v) return;
+  var r = document.getElementById('aiReply');
+  r.style.display = 'block';
+  r.textContent = t('aiReply') + v;
 }
 
-applySettings();
-renderHist();
+applyAll();
 </script>
 </body>
 </html>
