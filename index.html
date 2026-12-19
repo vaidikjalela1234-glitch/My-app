@@ -40,8 +40,9 @@
   #sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 75vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 16px; }
   #sheet .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   #sheet .close { border: 0; background: #ece8ff; border-radius: 50%; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
-  .allgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-  .allgrid div { font-size: 30px; text-align: center; padding: 8px 0; border-radius: 12px; cursor: pointer; }
+  .allgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .allgrid div { text-align: center; padding: 8px 2px; border-radius: 12px; cursor: pointer; font-size: 30px; }
+  .allgrid div small { display: block; font-size: 11px; margin-top: 3px; color: #5b5780; line-height: 1.2; }
   .allgrid div:active { background: #ece8ff; }
 </style>
 </head>
@@ -106,10 +107,21 @@ var MOODS = [
   {e:'😴', n:'થાકેલા'}, {e:'😰', n:'ચિંતા'}, {e:'🥰', n:'પ્રેમ'}, {e:'😎', n:'મસ્ત'}
 ];
 /* "અન્ય" માં ખુલતા વધારાના ઇમોજી */
-var ALL = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','😉','😍','🥰','😘','😋','😜','🤪','😎','🤩',
-  '🥳','😏','😒','😞','😔','😟','😕','🙁','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','😱',
-  '😨','😰','😥','😓','🤔','🤭','🤫','😐','😑','😶','🙄','😬','😪','😴','🤒','🤕','🤢','🤧','🥵','🥶',
-  '😵','🤯','🥴','😷','🤗','🙏','👍','💪','🔥','💔','❤️','✨','🎉','😈','🤡','👻'];
+var ALL = [
+  ['😀','ખુશ ચહેરો'],['😃','હસતો'],['😄','ખુશ'],['😁','દાંત બતાવતો'],['😆','ખડખડાટ'],['😅','પરસેવા સાથે હાસ્ય'],
+  ['😂','હસતાં રડવું'],['🤣','લોટપોટ'],['😊','શરમાળ સ્મિત'],['😇','નિર્દોષ'],['🙂','હળવું સ્મિત'],['😉','આંખ મારવી'],
+  ['😍','ફિદા'],['🥰','પ્રેમ'],['😘','ચુંબન'],['😋','સ્વાદિષ્ટ'],['😜','મસ્તી'],['🤪','પાગલ'],
+  ['😎','મસ્ત'],['🤩','વાહ'],['🥳','પાર્ટી'],['😏','ચાલાક સ્મિત'],['😒','કંટાળો'],['😞','નિરાશ'],
+  ['😔','ઉદાસ વિચાર'],['😟','ચિંતિત'],['😕','મૂંઝવણ'],['🙁','નારાજ'],['😣','મુશ્કેલી'],['😖','ગૂંચવણ'],
+  ['😫','થાકેલા'],['😩','હારેલા'],['🥺','આજીજી'],['😢','ઉદાસ'],['😭','રડવું'],['😤','ચીડ'],
+  ['😠','ગુસ્સો'],['😡','ખૂબ ગુસ્સો'],['🤬','ગાળો'],['😱','ચીસ'],['😨','ડર'],['😰','ચિંતા'],
+  ['😥','દુઃખી'],['😓','ઠંડો પરસેવો'],['🤔','વિચાર'],['🤭','મોં પર હાથ'],['🤫','ચૂપ'],['😐','સપાટ'],
+  ['😑','ભાવહીન'],['😶','મૌન'],['🙄','આંખ ફેરવવી'],['😬','અસ્વસ્થ'],['😪','ઊંઘ'],['😴','ઊંઘમાં'],
+  ['🤒','તાવ'],['🤕','ઈજા'],['🤢','ઉબકા'],['🤧','છીંક'],['🥵','ગરમી'],['🥶','ઠંડી'],
+  ['😵','ચક્કર'],['🤯','માથું ફાટે'],['🥴','બેભાન જેવું'],['😷','માસ્ક'],['🤗','ભેટ'],['🙏','પ્રાર્થના'],
+  ['👍','બરાબર'],['💪','તાકાત'],['🔥','આગ'],['💔','તૂટેલું દિલ'],['❤️','દિલ'],['✨','ચમક'],
+  ['🎉','ઉજવણી'],['😈','તોફાની'],['🤡','જોકર'],['👻','ભૂત']
+];
 
 var FEEDS = {
   '😄': ['કોમેડી રીલ્સ', 'ડાન્સ વીડિયો', 'મિત્રોની પોસ્ટ'],
@@ -162,10 +174,10 @@ box.appendChild(more);
 
 /* બધા ઇમોજી ગ્રીડ */
 var grid = document.getElementById('allgrid');
-ALL.forEach(function (e) {
+ALL.forEach(function (it) {
   var d = document.createElement('div');
-  d.textContent = e;
-  d.onclick = function () { closeSheet(); pickMood(e, ''); };
+  d.innerHTML = it[0] + '<small>' + it[1] + '</small>';
+  d.onclick = function () { closeSheet(); pickMood(it[0], it[1]); };
   grid.appendChild(d);
 });
 function closeSheet(ev) {
