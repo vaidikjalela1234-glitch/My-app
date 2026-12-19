@@ -60,6 +60,35 @@
   body.dark #menu div, body.dark .row { border-color: #3a3358; }
   body.dark .dangerbtn { background: #231f33; }
   body.dark .row select option { background: #231f33; }
+
+  /* નીચેની પટ્ટી */
+  .screen { padding-bottom: 84px; }
+  #nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; display: flex; background: #fff; box-shadow: 0 -2px 10px rgba(0,0,0,.1); }
+  #nav button { flex: 1; border: 0; background: none; padding: 10px 0 8px; font-size: 22px; color: #8a86a8; cursor: pointer; }
+  #nav button small { display: block; font-size: 12px; margin-top: 2px; }
+  #nav button.on { color: #6d4aff; font-weight: 700; }
+  body.inconv #nav, body.inconv .topbar { display: none; }
+  /* ચેટ યાદી */
+  .chatrow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; border-radius: 16px; margin-bottom: 10px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; background: #ece8ff; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .chatrow .nm { font-weight: 600; }
+  .chatrow .pv { font-size: 14px; color: #7a76a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62vw; }
+  /* વાતચીત */
+  #conv { padding: 0; max-width: 480px; margin: 0 auto; }
+  #conv.active { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding-bottom: 0; }
+  .convhead { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+  .convhead .back { margin: 0; font-size: 22px; }
+  #msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .bub { max-width: 78%; padding: 10px 14px; border-radius: 18px; font-size: 16px; word-wrap: break-word; }
+  .bub.me { align-self: flex-end; background: #6d4aff; color: #fff; border-bottom-right-radius: 4px; }
+  .bub.them { align-self: flex-start; background: #fff; border-bottom-left-radius: 4px; }
+  .composer { display: flex; gap: 8px; padding: 10px 12px; background: #fff; box-shadow: 0 -1px 6px rgba(0,0,0,.08); }
+  .composer input { flex: 1; border: 2px solid #d9d4ff; border-radius: 22px; padding: 10px 16px; font-size: 16px; background: inherit; color: inherit; }
+  .composer input:focus { outline: none; border-color: #6d4aff; }
+  .composer .send { width: 46px; height: 46px; border-radius: 50%; }
+  body.dark #nav, body.dark .chatrow, body.dark .convhead, body.dark .composer, body.dark .bub.them { background: #231f33; color: #eceaff; }
+  body.dark .avatar { background: #3a3358; }
+  body.dark #nav button { color: #8d88b5; } body.dark #nav button.on { color: #a58bff; }
 </style>
 </head>
 <body>
@@ -155,6 +184,33 @@
   <div class="card" data-i18n="about1"></div>
 </div>
 
+<!-- Chat list -->
+<div id="chatlist" class="screen">
+  <h1 data-i18n="navChat"></h1>
+  <p class="note" data-i18n="chatDemoNote" style="margin-bottom:14px"></p>
+  <div id="chatrows"></div>
+</div>
+
+<!-- Conversation -->
+<div id="conv" class="screen">
+  <div class="convhead">
+    <button class="back" onclick="show('chatlist')">←</button>
+    <div class="avatar" id="convAv"></div>
+    <b id="convName"></b>
+  </div>
+  <div id="msgs"></div>
+  <div class="composer">
+    <input type="text" id="msgIn" data-i18n-ph="typeMsg" onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<!-- Bottom bar -->
+<div id="nav">
+  <button id="navHome" class="on" onclick="show('home')">🏠<small data-i18n="navHome"></small></button>
+  <button id="navChat" onclick="show('chatlist')">💬<small data-i18n="navChat"></small></button>
+</div>
+
 <!-- All emojis -->
 <div id="sheetBg" onclick="closeSheet(event)">
   <div id="sheet">
@@ -167,6 +223,7 @@
 /* ---------- UI text: en / gu / hi ---------- */
 var T = {
   en: {
+    navHome: 'Home', navChat: 'Chat', chatDemoNote: 'Demo chats. Chatting with real users will work after login is added.', typeMsg: 'Type a message...', sayHi: 'Say hi 👋',
     hello: 'Hello 👋', helloName: 'Hello {n} 👋',
     aiTitle: '🤖 Ask AI or write your problem',
     aiPh: 'Type your question or what is on your mind...',
@@ -191,6 +248,7 @@ var T = {
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
   gu: {
+    navHome: 'હોમ', navChat: 'ચેટ', chatDemoNote: 'આ ડેમો ચેટ છે. લૉગિન ઉમેર્યા પછી સાચા યુઝર્સ સાથે વાત થઈ શકશે.', typeMsg: 'સંદેશ લખો...', sayHi: 'હાય કહો 👋',
     hello: 'નમસ્તે 👋', helloName: 'નમસ્તે {n} 👋',
     aiTitle: '🤖 AI ને પૂછો અથવા તમારી સમસ્યા લખો',
     aiPh: 'પ્રશ્ન કે મનની સમસ્યા અહીં સીધી લખો...',
@@ -215,6 +273,7 @@ var T = {
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
   hi: {
+    navHome: 'होम', navChat: 'चैट', chatDemoNote: 'यह डेमो चैट है। लॉगिन जुड़ने के बाद असली यूज़र्स से बात हो सकेगी।', typeMsg: 'संदेश लिखें...', sayHi: 'हाय कहें 👋',
     hello: 'नमस्ते 👋', helloName: 'नमस्ते {n} 👋',
     aiTitle: '🤖 AI से पूछें या अपनी समस्या लिखें',
     aiPh: 'अपना सवाल या मन की बात यहाँ सीधे लिखें...',
@@ -290,7 +349,7 @@ var LANGIDX = { en: 1, gu: 2, hi: 3 };
 
 /* ---------- Settings (default language: English) ---------- */
 var DEF = { lang: 'en', name: '', dark: false, notif: true, saveHist: true };
-var MEM = { settings: null, moods: null };
+var MEM = { settings: null, moods: null, chats: null };
 function loadSettings() {
   if (MEM.settings) return MEM.settings;
   var v = {};
@@ -313,10 +372,56 @@ function renderHist() {
   el.innerHTML = h.length ? h.slice(-10).map(function (m) { return '<span>' + m + '</span>'; }).join('') : t('none');
 }
 
+
+/* ---------- Chat (demo, stored on this phone only) ---------- */
+var CONTACTS = [['riya','Riya','👩'],['aarav','Aarav','👦'],['meera','Meera','👧'],['kabir','Kabir','🧑']];
+var curChat = null;
+function loadChats() {
+  if (MEM.chats) return MEM.chats;
+  var v = {};
+  try { v = JSON.parse(localStorage.getItem('chats') || '{}'); } catch (e) {}
+  MEM.chats = v; return v;
+}
+function saveChats() { try { localStorage.setItem('chats', JSON.stringify(MEM.chats)); } catch (e) {} }
+function esc(x) { return x.replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function renderChatList() {
+  var all = loadChats(), box = document.getElementById('chatrows'); box.innerHTML = '';
+  CONTACTS.forEach(function (c) {
+    var arr = all[c[0]] || [], last = arr.length ? arr[arr.length - 1].m : t('sayHi');
+    var d = document.createElement('div');
+    d.className = 'chatrow';
+    d.innerHTML = '<div class="avatar">' + c[2] + '</div><div><div class="nm">' + c[1] + '</div><div class="pv">' + esc(last) + '</div></div>';
+    d.onclick = function () { openChat(c); };
+    box.appendChild(d);
+  });
+}
+function openChat(c) {
+  curChat = c;
+  document.getElementById('convAv').textContent = c[2];
+  document.getElementById('convName').textContent = c[1];
+  renderMsgs(); show('conv');
+}
+function renderMsgs() {
+  var arr = loadChats()[curChat[0]] || [], box = document.getElementById('msgs');
+  box.innerHTML = arr.map(function (x) { return '<div class="bub ' + (x.me ? 'me' : 'them') + '">' + esc(x.m) + '</div>'; }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function sendMsg() {
+  var inp = document.getElementById('msgIn'), v = inp.value.trim();
+  if (!v || !curChat) return;
+  var all = loadChats(); (all[curChat[0]] = all[curChat[0]] || []).push({ m: v, me: true });
+  saveChats(); inp.value = ''; renderMsgs();
+}
+
 function show(id) {
   var s = document.querySelectorAll('.screen');
   for (var i = 0; i < s.length; i++) s[i].classList.remove('active');
   document.getElementById(id).classList.add('active');
+  document.body.classList.toggle('inconv', id === 'conv');
+  var inChat = (id === 'chatlist' || id === 'conv');
+  document.getElementById('navChat').classList.toggle('on', inChat);
+  document.getElementById('navHome').classList.toggle('on', !inChat);
+  if (id === 'chatlist') renderChatList();
   window.scrollTo(0, 0);
 }
 function toggleMenu(ev) {
@@ -381,7 +486,7 @@ function applyAll() {
   document.getElementById('setDark').checked = st.dark;
   document.getElementById('setNotif').checked = st.notif;
   document.getElementById('setSaveHist').checked = st.saveHist;
-  buildMoods(); renderHist();
+  buildMoods(); renderHist(); renderChatList();
 }
 function saveSettings() {
   var st = {
@@ -401,7 +506,7 @@ function saveSettings() {
 function clearHist() { saveHist([]); renderHist(); }
 function deleteAll() {
   if (!confirm(t('confirmDelete'))) return;
-  MEM.settings = null; MEM.moods = null;
+  MEM.settings = null; MEM.moods = null; MEM.chats = null;
   try { localStorage.clear(); } catch (e) {}
   applyAll(); show('home');
 }
