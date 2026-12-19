@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My App</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #f5f3ff; color: #1f1b3a; min-height: 100vh; }
+  .screen { display: none; padding: 20px; max-width: 480px; margin: 0 auto; }
+  .screen.active { display: block; }
+  h1 { font-size: 24px; margin: 20px 0 6px; }
+  p.sub { color: #5b5780; margin-bottom: 20px; }
+  .moods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mood { background: #fff; border: 2px solid transparent; border-radius: 16px; padding: 16px 4px; font-size: 38px; text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .mood small { display: block; font-size: 13px; margin-top: 6px; color: #5b5780; }
+  .mood:active { border-color: #6d4aff; }
+  .btn { display: block; width: 100%; padding: 14px; border: 0; border-radius: 14px; background: #6d4aff; color: #fff; font-size: 17px; margin-top: 14px; cursor: pointer; }
+  .btn.alt { background: #fff; color: #6d4aff; border: 2px solid #6d4aff; }
+  textarea { width: 100%; height: 120px; padding: 12px; border-radius: 12px; border: 2px solid #d9d4ff; font-size: 16px; font-family: inherit; }
+  .card { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .back { background: none; border: 0; color: #6d4aff; font-size: 16px; margin-top: 10px; cursor: pointer; }
+  .note { font-size: 13px; color: #7a76a0; margin-top: 10px; }
+  .hist span { font-size: 26px; margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<!-- સ્ક્રીન 1: હોમ -->
+<div id="home" class="screen active">
+  <h1>નમસ્તે 👋</h1>
+  <p class="sub">આજે તમને કેવું લાગે છે?</p>
+  <div class="moods" id="moods"></div>
+  <button class="btn" onclick="show('ai')">🤖 AI સાથે વાત કરો</button>
+  <button class="btn alt" onclick="show('problem')">💭 મારી સમસ્યા લખો</button>
+  <div class="card hist" style="margin-top:20px">
+    <b>મારો મૂડ ઇતિહાસ</b>
+    <div id="history" style="margin-top:8px">હજી કંઈ નથી</div>
+  </div>
+</div>
+
+<!-- સ્ક્રીન 2: ફીડ -->
+<div id="feed" class="screen">
+  <button class="back" onclick="show('home')">← પાછા</button>
+  <h1 id="feedTitle"></h1>
+  <p class="sub">તમારા મૂડ પ્રમાણે પસંદ કરેલું</p>
+  <div id="feedList"></div>
+</div>
+
+<!-- સ્ક્રીન 3: AI -->
+<div id="ai" class="screen">
+  <button class="back" onclick="show('home')">← પાછા</button>
+  <h1>🤖 AI સહાયક</h1>
+  <p class="sub">તમારો પ્રશ્ન લખો.</p>
+  <textarea id="aiText" placeholder="અહીં લખો..."></textarea>
+  <button class="btn" onclick="aiSend()">મોકલો</button>
+  <div class="card" id="aiReply" style="display:none;margin-top:14px"></div>
+</div>
+
+<!-- સ્ક્રીન 4: સમસ્યા -->
+<div id="problem" class="screen">
+  <button class="back" onclick="show('home')">← પાછા</button>
+  <h1>💭 તમારી સમસ્યા</h1>
+  <p class="sub">જે મનમાં હોય તે લખો. તે ખાનગી રહેશે.</p>
+  <textarea id="probText" placeholder="અહીં લખો..."></textarea>
+  <button class="btn" onclick="probSend()">ઉકેલ મેળવો</button>
+  <div class="card" id="probReply" style="display:none;margin-top:14px"></div>
+  <p class="note">જો તમને ખૂબ દુઃખ કે ચિંતા થતી હોય, તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો. ભારતમાં Tele-MANAS હેલ્પલાઇન: 14416.</p>
+</div>
+
+<script>
+var MOODS = [
+  {e:'😄', n:'ખુશ'}, {e:'😢', n:'ઉદાસ'}, {e:'😡', n:'ગુસ્સો'},
+  {e:'😴', n:'થાકેલા'}, {e:'😰', n:'ચિંતા'}, {e:'🥰', n:'પ્રેમ'}
+];
+var FEEDS = {
+  '😄': ['કોમેડી રીલ્સ', 'ડાન્સ વીડિયો', 'મિત્રોની પોસ્ટ'],
+  '😢': ['મૂડ સુધારતા વીડિયો', 'શાંત સંગીત', 'પ્રેરણાદાયક વાતો'],
+  '😡': ['શાંત સંગીત', 'શ્વાસની કસરત', 'પ્રકૃતિના દૃશ્યો'],
+  '😴': ['હળવું સંગીત', 'ટૂંકી ગેમ્સ', 'સરળ રીલ્સ'],
+  '😰': ['શાંતિ આપતા વીડિયો', 'ધ્યાન', 'સકારાત્મક વિચારો'],
+  '🥰': ['રોમેન્ટિક ગીતો', 'સુંદર ફોટા', 'મિત્રો સાથે ચેટ']
+};
+
+function show(id) {
+  var s = document.querySelectorAll('.screen');
+  for (var i = 0; i < s.length; i++) s[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+}
+
+function loadHist() {
+  try { return JSON.parse(localStorage.getItem('moods') || '[]'); } catch (e) { return []; }
+}
+function saveHist(h) {
+  try { localStorage.setItem('moods', JSON.stringify(h)); } catch (e) {}
+}
+function renderHist() {
+  var h = loadHist();
+  var el = document.getElementById('history');
+  el.innerHTML = h.length ? h.slice(-10).map(function (m) { return '<span>' + m + '</span>'; }).join('') : 'હજી કંઈ નથી';
+}
+
+function pickMood(i) {
+  var m = MOODS[i];
+  var h = loadHist(); h.push(m.e); saveHist(h); renderHist();
+  document.getElementById('feedTitle').textContent = m.e + ' ' + m.n + ' માટે ફીડ';
+  document.getElementById('feedList').innerHTML = FEEDS[m.e].map(function (t) {
+    return '<div class="card">' + t + '</div>';
+  }).join('');
+  show('feed');
+}
+
+var box = document.getElementById('moods');
+MOODS.forEach(function (m, i) {
+  var d = document.createElement('div');
+  d.className = 'mood';
+  d.innerHTML = m.e + '<small>' + m.n + '</small>';
+  d.onclick = function () { pickMood(i); };
+  box.appendChild(d);
+});
+
+function aiSend() {
+  var r = document.getElementById('aiReply');
+  r.style.display = 'block';
+  r.textContent = 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું.';
+}
+function probSend() {
+  var r = document.getElementById('probReply');
+  r.style.display = 'block';
+  r.textContent = 'તમારી વાત લખાઈ ગઈ. AI ઉકેલ આગળના પગલામાં ઉમેરાશે.';
+}
+
+renderHist();
+</script>
+</body>
+</html>
