@@ -139,6 +139,16 @@
   .tick { font-size: 12px; color: rgba(255,255,255,.75); white-space: nowrap; line-height: 1.6; }
   .tick.read { color: #4fc3f7; font-weight: 700; }
   .netbar { display: none; background: #fff3cd; color: #664d03; text-align: center; padding: 6px 10px; font-size: 13px; }
+  .convhead { position: relative; }
+  #convMenu { display: none; position: absolute; right: 10px; top: 54px; background: #fff; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.2); z-index: 8; overflow: hidden; min-width: 190px; }
+  #convMenu div { padding: 13px 16px; cursor: pointer; font-size: 16px; border-bottom: 1px solid #f0edff; }
+  #convMenu div:last-child { border-bottom: 0; }
+  body.dark #convMenu { background: #231f33; color: #eceaff; }
+  .rrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 16px; }
+  .rrow input { width: 20px; height: 20px; }
+  .bl-row { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  body.dark .bl-row { background: #231f33; }
+  .smallbtn { border: 0; background: #ece8ff; color: #4a3bb0; padding: 8px 14px; border-radius: 14px; font-size: 14px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -205,6 +215,7 @@
     <div class="row"><span data-i18n="notif"></span><input type="checkbox" id="setNotif" onchange="saveSettings()"></div>
     <div class="row"><span data-i18n="saveHist"></span><input type="checkbox" id="setSaveHist" onchange="saveSettings()"></div>
   </div>
+  <button class="btn" style="background:#ece8ff;color:#4a3bb0" data-i18n="blockedUsers" onclick="window.fbBlockedOpen && fbBlockedOpen()"></button>
   <button class="btn dangerbtn" data-i18n="deleteAll" onclick="deleteAll()"></button>
   <p class="note" data-i18n="settingsNote"></p>
 </div>
@@ -277,6 +288,13 @@
     <p data-i18n="chatLoginMsg"></p>
     <button class="btn" data-i18n="signIn" onclick="fbToggleAuth()"></button>
   </div>
+  <div class="card" id="ageCard" style="display:none">
+    <b data-i18n="ageTitle"></b>
+    <p data-i18n="ageText" style="margin:8px 0"></p>
+    <input type="date" id="dob" class="sbox">
+    <button class="btn" data-i18n="ageBtn" onclick="fbAgeContinue()"></button>
+    <button class="btn dangerbtn" data-i18n="signOut" onclick="fbToggleAuth()"></button>
+  </div>
   <div id="chatMain" style="display:none">
     <b data-i18n="findPeople"></b>
     <input type="text" id="peopleQ" class="sbox" data-i18n-ph="searchPh" oninput="fbSearch()">
@@ -292,6 +310,11 @@
     <button class="back" onclick="show('chatlist')">←</button>
     <div class="avatar" id="convAv"></div>
     <b id="convName"></b>
+    <button class="dots" style="margin-left:auto" onclick="fbConvMenu(event)" aria-label="menu">⋮</button>
+    <div id="convMenu">
+      <div id="cmBlock" onclick="fbBlock()"></div>
+      <div id="cmReport" onclick="fbReportOpen()"></div>
+    </div>
   </div>
   <div class="netbar" data-i18n="waitNet"></div>
   <div id="msgs"></div>
@@ -309,6 +332,30 @@
   <button id="navChat" onclick="show('chatlist')">💬<small data-i18n="navChat"></small></button>
 </div>
 
+<!-- Blocked users -->
+<div id="blocked" class="screen">
+  <button class="back" data-i18n="back" onclick="show('settings')"></button>
+  <h1 data-i18n="blockedUsers"></h1>
+  <div id="blockedList"></div>
+</div>
+
+<!-- Report -->
+<div id="repBg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:12;align-items:center;justify-content:center">
+  <div class="card" style="width:90%;max-width:400px;margin:0">
+    <b data-i18n="reportTitle"></b>
+    <div style="margin-top:8px">
+      <label class="rrow"><input type="radio" name="rsn" value="spam"><span data-i18n="rSpam"></span></label>
+      <label class="rrow"><input type="radio" name="rsn" value="abuse"><span data-i18n="rAbuse"></span></label>
+      <label class="rrow"><input type="radio" name="rsn" value="fake"><span data-i18n="rFake"></span></label>
+      <label class="rrow"><input type="radio" name="rsn" value="inappropriate"><span data-i18n="rInapp"></span></label>
+      <label class="rrow"><input type="radio" name="rsn" value="other"><span data-i18n="rOther"></span></label>
+      <label class="rrow"><input type="checkbox" id="repInclude" checked><span data-i18n="rInclude"></span></label>
+    </div>
+    <button class="btn" data-i18n="submit" onclick="fbReportSend()"></button>
+    <button class="btn dangerbtn" data-i18n="cancel" onclick="document.getElementById('repBg').style.display='none'"></button>
+  </div>
+</div>
+
 <!-- All emojis -->
 <div id="sheetBg" onclick="closeSheet(event)">
   <div id="sheet">
@@ -321,6 +368,7 @@
 /* ---------- UI text: en / gu / hi ---------- */
 var T = {
   en: {
+    ageTitle: 'Confirm your age', ageText: 'This app is for people aged 18 and above. Enter your date of birth. We do not save it. We only save that you are 18+.', ageBtn: 'Continue', ageNo: 'Sorry, this app is only for people aged 18 and above.', block: '🚫 Block', report: '🚩 Report', blockConfirm: 'Block this person? They will not be able to message you.', blockedMsg: 'You blocked this person. Unblock them to send messages.', reportTitle: 'Report this person', rSpam: 'Spam', rAbuse: 'Abuse or harassment', rFake: 'Fake account', rInapp: 'Inappropriate content', rOther: 'Other', rInclude: 'Share the last messages with the report', submit: 'Submit', cancel: 'Cancel', reportThanks: 'Thank you. Your report was sent.', alsoBlock: 'Also block this person?', blockedUsers: '🚫 Blocked users', noBlocked: 'You have not blocked anyone.', unblock: 'Unblock', sendFail: 'Message could not be sent.', pickReason: 'Please pick a reason.', badDate: 'Please enter a valid date of birth.',
     waitNet: 'No internet. Messages will be sent when you are back online.',
     signIn: 'Sign in with Google', signOut: 'Sign out', chatLoginMsg: 'Sign in to chat with other people.', findPeople: 'Find people by name', searchPh: 'Type a name...', noPeople: 'No one found. People appear here after they sign in to this app.', yourChats: 'Your chats', noChats: 'No chats yet. Search a name above to start.', notSignedIn: 'Not signed in', signedAs: 'Signed in as', signErr: 'Sign-in failed.', startChat: 'Chat',
     navReels: 'Reels', vidDemo: 'Demo videos. Real videos will come with uploads.', playerDemo: 'Demo player. Real video playback will be added with uploads.', upNext: 'Up next', subscribe: 'Subscribe', subscribed: 'Subscribed', channel: 'Demo Channel', part: 'Part', catAll: 'All', catComedy: 'Comedy', catMusic: 'Music', catGames: 'Games', catLearn: 'Learning',
@@ -350,6 +398,7 @@ var T = {
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
   gu: {
+    ageTitle: 'તમારી ઉંમર ચકાસો', ageText: 'આ એપ 18 વર્ષ કે તેથી વધુ ઉંમરના લોકો માટે છે. તમારી જન્મતારીખ લખો. અમે તે સાચવતા નથી, ફક્ત તમે 18+ છો તેટલું જ સાચવીએ છીએ.', ageBtn: 'આગળ વધો', ageNo: 'માફ કરજો, આ એપ ફક્ત 18 વર્ષ કે તેથી વધુ ઉંમરના લોકો માટે છે.', block: '🚫 બ્લોક કરો', report: '🚩 રિપોર્ટ કરો', blockConfirm: 'આ વ્યક્તિને બ્લોક કરવી છે? તે તમને સંદેશ મોકલી શકશે નહીં.', blockedMsg: 'તમે આ વ્યક્તિને બ્લોક કરી છે. સંદેશ મોકલવા પહેલાં અનબ્લોક કરો.', reportTitle: 'આ વ્યક્તિનો રિપોર્ટ કરો', rSpam: 'સ્પામ', rAbuse: 'ગાળો કે હેરાનગતિ', rFake: 'નકલી એકાઉન્ટ', rInapp: 'અયોગ્ય સામગ્રી', rOther: 'અન્ય', rInclude: 'રિપોર્ટ સાથે છેલ્લા સંદેશ મોકલો', submit: 'મોકલો', cancel: 'રદ કરો', reportThanks: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', alsoBlock: 'આ વ્યક્તિને બ્લોક પણ કરવી છે?', blockedUsers: '🚫 બ્લોક કરેલા લોકો', noBlocked: 'તમે કોઈને બ્લોક કર્યા નથી.', unblock: 'અનબ્લોક', sendFail: 'સંદેશ મોકલી શકાયો નહીં.', pickReason: 'કૃપા કરીને કારણ પસંદ કરો.', badDate: 'કૃપા કરીને સાચી જન્મતારીખ લખો.',
     waitNet: 'ઇન્ટરનેટ નથી. ઇન્ટરનેટ આવશે ત્યારે સંદેશ મોકલાશે.',
     signIn: 'Google થી સાઇન ઇન કરો', signOut: 'સાઇન આઉટ', chatLoginMsg: 'બીજા લોકો સાથે ચેટ કરવા સાઇન ઇન કરો.', findPeople: 'નામથી લોકોને શોધો', searchPh: 'નામ લખો...', noPeople: 'કોઈ મળ્યું નહીં. લોકો આ એપમાં સાઇન ઇન કરે પછી અહીં દેખાશે.', yourChats: 'તમારી ચેટ', noChats: 'હજી કોઈ ચેટ નથી. શરૂ કરવા ઉપર નામ શોધો.', notSignedIn: 'સાઇન ઇન નથી', signedAs: 'સાઇન ઇન:', signErr: 'સાઇન ઇન થઈ શક્યું નહીં.', startChat: 'ચેટ',
     navReels: 'રીલ્સ', vidDemo: 'ડેમો વીડિયો. સાચા વીડિયો અપલોડ ઉમેર્યા પછી આવશે.', playerDemo: 'ડેમો પ્લેયર. સાચા વીડિયો અપલોડ ઉમેર્યા પછી ચાલશે.', upNext: 'હવે પછી', subscribe: 'સબ્સ્ક્રાઇબ', subscribed: 'સબ્સ્ક્રાઇબ કર્યું', channel: 'ડેમો ચેનલ', part: 'ભાગ', catAll: 'બધા', catComedy: 'કોમેડી', catMusic: 'સંગીત', catGames: 'ગેમ્સ', catLearn: 'શીખવું',
@@ -379,6 +428,7 @@ var T = {
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
   hi: {
+    ageTitle: 'अपनी उम्र की पुष्टि करें', ageText: 'यह ऐप 18 वर्ष या उससे अधिक उम्र के लोगों के लिए है। अपनी जन्मतिथि लिखें। हम इसे सहेजते नहीं, सिर्फ़ यह सहेजते हैं कि आप 18+ हैं।', ageBtn: 'आगे बढ़ें', ageNo: 'क्षमा करें, यह ऐप सिर्फ़ 18 वर्ष या उससे अधिक उम्र के लोगों के लिए है।', block: '🚫 ब्लॉक करें', report: '🚩 रिपोर्ट करें', blockConfirm: 'इस व्यक्ति को ब्लॉक करें? वह आपको संदेश नहीं भेज पाएगा।', blockedMsg: 'आपने इस व्यक्ति को ब्लॉक किया है। संदेश भेजने के लिए अनब्लॉक करें।', reportTitle: 'इस व्यक्ति की रिपोर्ट करें', rSpam: 'स्पैम', rAbuse: 'गाली-गलौज या परेशान करना', rFake: 'नकली अकाउंट', rInapp: 'अनुचित सामग्री', rOther: 'अन्य', rInclude: 'रिपोर्ट के साथ आख़िरी संदेश भेजें', submit: 'भेजें', cancel: 'रद्द करें', reportThanks: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', alsoBlock: 'क्या इस व्यक्ति को ब्लॉक भी करना है?', blockedUsers: '🚫 ब्लॉक किए गए लोग', noBlocked: 'आपने किसी को ब्लॉक नहीं किया है।', unblock: 'अनब्लॉक', sendFail: 'संदेश भेजा नहीं जा सका।', pickReason: 'कृपया कारण चुनें।', badDate: 'कृपया सही जन्मतिथि लिखें।',
     waitNet: 'इंटरनेट नहीं है। इंटरनेट आने पर संदेश भेजे जाएँगे।',
     signIn: 'Google से साइन इन करें', signOut: 'साइन आउट', chatLoginMsg: 'दूसरों से चैट करने के लिए साइन इन करें।', findPeople: 'नाम से लोगों को खोजें', searchPh: 'नाम लिखें...', noPeople: 'कोई नहीं मिला। लोग इस ऐप में साइन इन करने के बाद यहाँ दिखेंगे।', yourChats: 'आपकी चैट', noChats: 'अभी कोई चैट नहीं। शुरू करने के लिए ऊपर नाम खोजें।', notSignedIn: 'साइन इन नहीं है', signedAs: 'साइन इन:', signErr: 'साइन इन नहीं हो सका।', startChat: 'चैट',
     navReels: 'रील्स', vidDemo: 'डेमो वीडियो। असली वीडियो अपलोड जुड़ने के बाद आएँगे।', playerDemo: 'डेमो प्लेयर। असली वीडियो अपलोड जुड़ने के बाद चलेंगे।', upNext: 'आगे', subscribe: 'सब्सक्राइब', subscribed: 'सब्सक्राइब किया', channel: 'डेमो चैनल', part: 'भाग', catAll: 'सभी', catComedy: 'कॉमेडी', catMusic: 'संगीत', catGames: 'गेम्स', catLearn: 'सीखना',
@@ -716,7 +766,7 @@ applyAll();
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, collection, query, where, orderBy, limit, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, addDoc, deleteDoc, collection, query, where, orderBy, limit, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCuJlKL9fPX9pN5drNimeOKks8onv12NNg",
@@ -728,12 +778,12 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-/* Saves data on the phone: chat opens fast and unsent messages wait until internet returns */
 let db;
 try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
 catch (e) { db = getFirestore(app); }
 
-let me = null, unsubChats = null, unsubMsgs = null, chats = [], cur = null, serverMsgs = [], localMsgs = [], searchTimer = null;
+let me = null, adultOk, unsubChats = null, unsubMsgs = null, unsubBlocked = null;
+let chats = [], blocked = {}, cur = null, serverMsgs = [], localMsgs = [], searchTimer = null;
 const dlvSent = {}, rdSent = {};
 const $ = (id) => document.getElementById(id);
 const initial = (n) => (n || '?').trim().charAt(0).toUpperCase();
@@ -747,6 +797,7 @@ function netUpdate() {
 window.addEventListener('online', netUpdate);
 window.addEventListener('offline', netUpdate);
 document.addEventListener('visibilitychange', function () { markSeen(); });
+document.addEventListener('click', function () { $('convMenu').style.display = 'none'; });
 
 /* ---- Sign in / out ---- */
 window.fbToggleAuth = async function () {
@@ -755,26 +806,113 @@ window.fbToggleAuth = async function () {
   catch (e) { alert(t('signErr') + ' (' + (e.code || e.message) + ')'); }
 };
 
-onAuthStateChanged(auth, async function (u) {
-  me = u;
+onAuthStateChanged(auth, function (u) {
+  me = u; adultOk = undefined;
   if (u) {
     const name = u.displayName || 'User';
     setDoc(doc(db, 'users', u.uid), { uid: u.uid, name: name, nameLower: name.toLowerCase(), photo: u.photoURL || '' }, { merge: true }).catch(function () {});
-    listenChats();
+    getDoc(doc(db, 'users', u.uid)).then(function (sn) {
+      adultOk = !!(sn.exists() && sn.data().adult === true);
+      window.fbRender();
+    }).catch(function () { /* offline: do not block; the server still checks */ });
+    listenBlocked(); listenChats();
   } else {
-    if (unsubChats) { unsubChats(); unsubChats = null; }
-    if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
-    chats = []; cur = null; serverMsgs = []; localMsgs = [];
+    [unsubChats, unsubMsgs, unsubBlocked].forEach(function (f) { if (f) f(); });
+    unsubChats = unsubMsgs = unsubBlocked = null;
+    chats = []; blocked = {}; cur = null; serverMsgs = []; localMsgs = [];
   }
   window.fbRender();
 });
 
 window.fbRender = function () {
+  const needAge = !!me && adultOk === false;
   $('acctTxt').textContent = me ? t('signedAs') + ' ' + (me.displayName || '') : t('notSignedIn');
   $('acctBtn').textContent = me ? t('signOut') : t('signIn');
   $('chatLogin').style.display = me ? 'none' : 'block';
-  $('chatMain').style.display = me ? 'block' : 'none';
-  renderChats(); netUpdate();
+  $('ageCard').style.display = needAge ? 'block' : 'none';
+  $('chatMain').style.display = (me && !needAge) ? 'block' : 'none';
+  $('cmBlock').textContent = t('block');
+  $('cmReport').textContent = t('report');
+  renderChats(); renderBlockedList(); netUpdate();
+};
+
+/* ---- 18+ check (date of birth is NOT saved, only adult: true) ---- */
+window.fbAgeContinue = function () {
+  const v = $('dob').value;
+  const d = new Date(v), now = new Date();
+  if (!v || isNaN(d) || d > now) { alert(t('badDate')); return; }
+  let age = now.getFullYear() - d.getFullYear();
+  const m = now.getMonth() - d.getMonth();
+  if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+  if (age > 120) { alert(t('badDate')); return; }
+  if (age < 18) { alert(t('ageNo')); signOut(auth); show('home'); return; }
+  adultOk = true; window.fbRender();
+  setDoc(doc(db, 'users', me.uid), { adult: true }, { merge: true }).catch(function () { adultOk = false; window.fbRender(); });
+};
+
+/* ---- Blocked users ---- */
+function listenBlocked() {
+  if (unsubBlocked) unsubBlocked();
+  unsubBlocked = onSnapshot(collection(db, 'users', me.uid, 'blocked'), function (snap) {
+    blocked = {};
+    snap.docs.forEach(function (d) { blocked[d.id] = (d.data() && d.data().name) || 'User'; });
+    renderChats(); renderBlockedList();
+  }, function (e) { console.log(e); });
+}
+function renderBlockedList() {
+  const box = $('blockedList'); if (!box) return;
+  const ids = Object.keys(blocked);
+  if (!ids.length) { box.innerHTML = '<p class="note">' + esc(t('noBlocked')) + '</p>'; return; }
+  box.innerHTML = '';
+  ids.forEach(function (id) {
+    const row = document.createElement('div');
+    row.className = 'bl-row';
+    row.innerHTML = '<span>' + esc(blocked[id]) + '</span>';
+    const b = document.createElement('button');
+    b.className = 'smallbtn'; b.textContent = t('unblock');
+    b.onclick = function () { deleteDoc(doc(db, 'users', me.uid, 'blocked', id)).catch(function () {}); };
+    row.appendChild(b); box.appendChild(row);
+  });
+}
+window.fbBlockedOpen = function () { renderBlockedList(); show('blocked'); };
+
+window.fbConvMenu = function (ev) {
+  ev.stopPropagation();
+  const m = $('convMenu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+};
+function blockCur() {
+  setDoc(doc(db, 'users', me.uid, 'blocked', cur.otherUid), { uid: cur.otherUid, name: cur.otherName, at: serverTimestamp() }).catch(function () {});
+  show('chatlist');
+}
+window.fbBlock = function () {
+  $('convMenu').style.display = 'none';
+  if (!me || !cur) return;
+  if (confirm(t('blockConfirm'))) blockCur();
+};
+
+/* ---- Report ---- */
+window.fbReportOpen = function () {
+  $('convMenu').style.display = 'none';
+  document.querySelectorAll('input[name=rsn]').forEach(function (r) { r.checked = false; });
+  $('repBg').style.display = 'flex';
+};
+window.fbReportSend = function () {
+  const sel = document.querySelector('input[name=rsn]:checked');
+  if (!sel) { alert(t('pickReason')); return; }
+  if (!me || !cur) return;
+  const include = $('repInclude').checked;
+  const last = include ? serverMsgs.concat(localMsgs).slice(-10).map(function (m) {
+    return { by: m.from === me.uid ? 'reporter' : 'reported', text: String(m.text || '').slice(0, 500) };
+  }) : [];
+  $('repBg').style.display = 'none';
+  addDoc(collection(db, 'reports'), {
+    reporter: me.uid, reportedUid: cur.otherUid, reportedName: cur.otherName,
+    chatId: cur.id, reason: sel.value, messages: last, at: serverTimestamp()
+  }).then(function () {
+    alert(t('reportThanks'));
+    if (!blocked[cur.otherUid] && confirm(t('alsoBlock'))) blockCur();
+  }).catch(function (e) { alert(t('sendFail') + ' (' + (e.code || e.message) + ')'); });
 };
 
 /* ---- Chat list (live) ---- */
@@ -791,8 +929,9 @@ function otherOf(c) { return c.members.filter(function (x) { return x !== me.uid
 function renderChats() {
   const box = $('chatrows'); box.innerHTML = '';
   if (!me) return;
-  if (!chats.length) { box.innerHTML = '<p class="note">' + esc(t('noChats')) + '</p>'; return; }
-  chats.slice().sort(function (a, b) { return (tm(b.lastAt) || Date.now()) - (tm(a.lastAt) || Date.now()); }).forEach(function (c) {
+  const list = chats.filter(function (c) { return !blocked[otherOf(c)]; });
+  if (!list.length) { box.innerHTML = '<p class="note">' + esc(t('noChats')) + '</p>'; return; }
+  list.sort(function (a, b) { return (tm(b.lastAt) || Date.now()) - (tm(a.lastAt) || Date.now()); }).forEach(function (c) {
     const oid = otherOf(c), name = (c.names && c.names[oid]) || 'User';
     const d = document.createElement('div');
     d.className = 'chatrow';
@@ -802,15 +941,15 @@ function renderChats() {
   });
 }
 
-/* ---- Find people ---- */
+/* ---- Find people (only 18+ and not blocked) ---- */
 window.fbSearch = function () {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(async function () {
     const q = $('peopleQ').value.trim().toLowerCase(), res = $('peopleRes');
-    if (!q || !me) { res.innerHTML = ''; return; }
+    if (!q || !me || adultOk === false) { res.innerHTML = ''; return; }
     try {
       const snap = await getDocs(query(collection(db, 'users'), where('nameLower', '>=', q), where('nameLower', '<=', q + '\uf8ff'), limit(10)));
-      const people = snap.docs.map(function (d) { return d.data(); }).filter(function (u) { return u.uid !== me.uid; });
+      const people = snap.docs.map(function (d) { return d.data(); }).filter(function (u) { return u.uid !== me.uid && u.adult === true && !blocked[u.uid]; });
       res.innerHTML = '';
       if (!people.length) { res.innerHTML = '<p class="note">' + esc(t('noPeople')) + '</p>'; return; }
       people.forEach(function (u) {
@@ -846,17 +985,17 @@ function subscribeMsgs() {
       localMsgs = localMsgs.filter(function (l) { return !serverMsgs.some(function (m) { return m.id === l.id; }); });
       renderMsgs(); markSeen();
     },
-    function () { unsubMsgs = null; /* chat not created on server yet; retried after it is */ });
+    function () { unsubMsgs = null; });
 }
 function tickFor(m, chatDoc) {
   if (!me || m.from !== me.uid) return '';
   if (m.failed) return '<span class="tick">⚠️</span>';
-  if (m.local || m.pending || !m.at) return '<span class="tick">🕓</span>';   /* waiting for internet */
+  if (m.local || m.pending || !m.at) return '<span class="tick">🕓</span>';
   const at = tm(m.at), o = cur.otherUid;
   const dlv = tm(chatDoc && chatDoc.dlv && chatDoc.dlv[o]), rd = tm(chatDoc && chatDoc.rd && chatDoc.rd[o]);
-  if (rd >= at) return '<span class="tick read">✓✓</span>';                    /* read: blue */
-  if (dlv >= at) return '<span class="tick">✓✓</span>';                        /* delivered */
-  return '<span class="tick">✓</span>';                                        /* sent */
+  if (rd >= at) return '<span class="tick read">✓✓</span>';
+  if (dlv >= at) return '<span class="tick">✓✓</span>';
+  return '<span class="tick">✓</span>';
 }
 function renderMsgs() {
   if (!cur) return;
@@ -868,7 +1007,6 @@ function renderMsgs() {
   box.scrollTop = box.scrollHeight;
 }
 
-/* Tell the sender: delivered (app has it) and read (chat is open) */
 function markSeen() {
   if (!me) return;
   const open = cur && $('conv').classList.contains('active') && !document.hidden;
@@ -884,10 +1022,11 @@ function markSeen() {
   });
 }
 
-/* ---- Send (works offline: waits with a clock until internet returns) ---- */
+/* ---- Send ---- */
 window.fbSend = function () {
   const inp = $('msgIn'), text = inp.value.trim();
   if (!text || !me || !cur) return;
+  if (blocked[cur.otherUid]) { alert(t('blockedMsg')); return; }
   inp.value = '';
   const chatId = cur.id, otherUid = cur.otherUid, otherName = cur.otherName;
   const msgRef = doc(collection(db, 'chats', chatId, 'messages'));
@@ -897,7 +1036,7 @@ window.fbSend = function () {
   const p1 = setDoc(doc(db, 'chats', chatId), { members: [me.uid, otherUid].sort(), names: names, lastMessage: text.slice(0, 100), lastFrom: me.uid, lastAt: serverTimestamp() }, { merge: true });
   const p2 = setDoc(msgRef, { from: me.uid, text: text, at: serverTimestamp() });
   Promise.all([p1, p2]).then(function () { ensureMsgSub(); }).catch(function (e) {
-    entry.failed = true; renderMsgs(); alert('Error: ' + (e.code || e.message));
+    entry.failed = true; renderMsgs(); alert(t('sendFail') + ' (' + (e.code || e.message) + ')');
   });
 };
 
