@@ -103,6 +103,26 @@
   #reelBar { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 3; display: flex; justify-content: space-between; align-items: center; }
   #moodChip { border: 0; border-radius: 20px; background: rgba(0,0,0,.4); color: #fff; padding: 8px 14px; font-size: 16px; cursor: pointer; }
   #reelDemo { font-size: 12px; color: #fff; background: rgba(0,0,0,.3); padding: 4px 10px; border-radius: 12px; }
+
+  /* Videos (long) */
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; }
+  .chip { flex-shrink: 0; border: 0; background: #ece8ff; color: #4a3bb0; padding: 8px 16px; border-radius: 18px; font-size: 15px; cursor: pointer; }
+  .chip.on { background: #6d4aff; color: #fff; }
+  .vcard { margin-bottom: 18px; cursor: pointer; }
+  .thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 56px; color: #fff; overflow: hidden; }
+  .dur { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.75); color: #fff; font-size: 12px; padding: 2px 6px; border-radius: 6px; }
+  .vmeta { display: flex; gap: 10px; margin-top: 8px; }
+  .vmeta .avatar { width: 38px; height: 38px; font-size: 18px; }
+  .vmeta .vt { font-weight: 600; line-height: 1.3; }
+  .vmeta .vc { font-size: 13px; color: #7a76a0; }
+  .pbar { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
+  .pbar button { border: 0; background: #ece8ff; color: #4a3bb0; padding: 9px 16px; border-radius: 18px; font-size: 15px; cursor: pointer; }
+  .pbar button.sub { background: #1f1b3a; color: #fff; margin-left: auto; }
+  .pbar button.sub.on { background: #ece8ff; color: #4a3bb0; }
+  body.dark .chip, body.dark .pbar button { background: #3a3358; color: #eceaff; }
+  body.dark .chip.on { background: #6d4aff; color: #fff; }
+  body.dark .pbar button.sub { background: #eceaff; color: #1f1b3a; }
+  body.dark .vmeta .vc { color: #b8b3d9; }
 </style>
 </head>
 <body>
@@ -198,6 +218,31 @@
   <div class="card" data-i18n="about1"></div>
 </div>
 
+<!-- Videos (long) -->
+<div id="videos" class="screen">
+  <h1 data-i18n="navVideo"></h1>
+  <p class="note" data-i18n="vidDemo" style="margin-bottom:10px"></p>
+  <div class="chips" id="vchips"></div>
+  <div id="vlist"></div>
+</div>
+
+<!-- Player -->
+<div id="player" class="screen">
+  <button class="back" data-i18n="back" onclick="show('videos')"></button>
+  <div class="thumb" id="pThumb" style="margin-top:8px"></div>
+  <h1 id="pTitle" style="font-size:19px"></h1>
+  <div class="vc" id="pChan" style="color:#7a76a0;font-size:14px"></div>
+  <div class="pbar">
+    <button onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'👍 ✓':'👍'">👍</button>
+    <button onclick="this.textContent=this.textContent==='👎'?'👎 ✓':'👎'">👎</button>
+    <button onclick="shareVid()" data-i18n="reelShare"></button>
+    <button class="sub" id="subBtn" onclick="toggleSub(this)"></button>
+  </div>
+  <p class="note" data-i18n="playerDemo"></p>
+  <h2 data-i18n="upNext"></h2>
+  <div id="upnext"></div>
+</div>
+
 <!-- Reels -->
 <div id="reels" class="screen">
   <div id="reelBar">
@@ -231,7 +276,8 @@
 <!-- Bottom bar -->
 <div id="nav">
   <button id="navHome" class="on" onclick="show('home')">🏠<small data-i18n="navHome"></small></button>
-  <button id="navVideo" onclick="openReels()">🎬<small data-i18n="navVideo"></small></button>
+  <button id="navVideo" onclick="show('videos')">▶️<small data-i18n="navVideo"></small></button>
+  <button id="navReels" onclick="openReels()">🎞️<small data-i18n="navReels"></small></button>
   <button id="navChat" onclick="show('chatlist')">💬<small data-i18n="navChat"></small></button>
 </div>
 
@@ -247,6 +293,7 @@
 /* ---------- UI text: en / gu / hi ---------- */
 var T = {
   en: {
+    navReels: 'Reels', vidDemo: 'Demo videos. Real videos will come with uploads.', playerDemo: 'Demo player. Real video playback will be added with uploads.', upNext: 'Up next', subscribe: 'Subscribe', subscribed: 'Subscribed', channel: 'Demo Channel', part: 'Part', catAll: 'All', catComedy: 'Comedy', catMusic: 'Music', catGames: 'Games', catLearn: 'Learning',
     navVideo: 'Video', reelsDemo: 'Demo reels', reelShare: 'Share',
     navHome: 'Home', navChat: 'Chat', chatDemoNote: 'Demo chats. Chatting with real users will work after login is added.', typeMsg: 'Type a message...', sayHi: 'Say hi 👋',
     hello: 'Hello 👋', helloName: 'Hello {n} 👋',
@@ -273,6 +320,7 @@ var T = {
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
   gu: {
+    navReels: 'રીલ્સ', vidDemo: 'ડેમો વીડિયો. સાચા વીડિયો અપલોડ ઉમેર્યા પછી આવશે.', playerDemo: 'ડેમો પ્લેયર. સાચા વીડિયો અપલોડ ઉમેર્યા પછી ચાલશે.', upNext: 'હવે પછી', subscribe: 'સબ્સ્ક્રાઇબ', subscribed: 'સબ્સ્ક્રાઇબ કર્યું', channel: 'ડેમો ચેનલ', part: 'ભાગ', catAll: 'બધા', catComedy: 'કોમેડી', catMusic: 'સંગીત', catGames: 'ગેમ્સ', catLearn: 'શીખવું',
     navVideo: 'વીડિયો', reelsDemo: 'ડેમો રીલ્સ', reelShare: 'શેર કરો',
     navHome: 'હોમ', navChat: 'ચેટ', chatDemoNote: 'આ ડેમો ચેટ છે. લૉગિન ઉમેર્યા પછી સાચા યુઝર્સ સાથે વાત થઈ શકશે.', typeMsg: 'સંદેશ લખો...', sayHi: 'હાય કહો 👋',
     hello: 'નમસ્તે 👋', helloName: 'નમસ્તે {n} 👋',
@@ -299,6 +347,7 @@ var T = {
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
   hi: {
+    navReels: 'रील्स', vidDemo: 'डेमो वीडियो। असली वीडियो अपलोड जुड़ने के बाद आएँगे।', playerDemo: 'डेमो प्लेयर। असली वीडियो अपलोड जुड़ने के बाद चलेंगे।', upNext: 'आगे', subscribe: 'सब्सक्राइब', subscribed: 'सब्सक्राइब किया', channel: 'डेमो चैनल', part: 'भाग', catAll: 'सभी', catComedy: 'कॉमेडी', catMusic: 'संगीत', catGames: 'गेम्स', catLearn: 'सीखना',
     navVideo: 'वीडियो', reelsDemo: 'डेमो रील्स', reelShare: 'शेयर करें',
     navHome: 'होम', navChat: 'चैट', chatDemoNote: 'यह डेमो चैट है। लॉगिन जुड़ने के बाद असली यूज़र्स से बात हो सकेगी।', typeMsg: 'संदेश लिखें...', sayHi: 'हाय कहें 👋',
     hello: 'नमस्ते 👋', helloName: 'नमस्ते {n} 👋',
@@ -446,9 +495,9 @@ function show(id) {
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('inconv', id === 'conv');
   document.body.classList.toggle('inreels', id === 'reels');
-  document.getElementById('navChat').classList.toggle('on', id === 'chatlist' || id === 'conv');
-  document.getElementById('navVideo').classList.toggle('on', id === 'reels');
-  document.getElementById('navHome').classList.toggle('on', !(id === 'chatlist' || id === 'conv' || id === 'reels'));
+  var grp = (id === 'chatlist' || id === 'conv') ? 'Chat' : (id === 'reels') ? 'Reels' : (id === 'videos' || id === 'player') ? 'Video' : 'Home';
+  ['Home','Video','Reels','Chat'].forEach(function (n) { document.getElementById('nav' + n).classList.toggle('on', n === grp); });
+  if (id === 'videos' && !vCount) startVideos();
   if (id === 'chatlist') renderChatList();
   window.scrollTo(0, 0);
 }
@@ -546,6 +595,75 @@ function shareReel(b) {
   try { if (navigator.share) navigator.share({ title: 'My App', text: txt }); } catch (e) {}
 }
 
+
+/* ---------- Long videos (demo) ---------- */
+var VT = {
+  comedy: { en:['Funny moments of the week','Prank gone wrong','Stand-up special'], gu:['અઠવાડિયાની મજેદાર પળો','ઊંધો પડેલો પ્રેન્ક','સ્ટેન્ડ-અપ કોમેડી'], hi:['हफ़्ते के मज़ेदार पल','उलटा पड़ा प्रैंक','स्टैंड-अप कॉमेडी'] },
+  music:  { en:['Relaxing songs mix','Top hits playlist','Acoustic evening'], gu:['શાંત ગીતોનો મિક્સ','ટોચના હિટ ગીતો','સાંજનું એકોસ્ટિક સંગીત'], hi:['सुकून भरे गानों का मिक्स','टॉप हिट गाने','शाम का एकोस्टिक संगीत'] },
+  games:  { en:['Full match gameplay','Beginner tips and tricks','Best moments'], gu:['આખી મેચનું ગેમપ્લે','નવા ખેલાડીઓ માટે ટિપ્સ','શ્રેષ્ઠ પળો'], hi:['पूरे मैच का गेमप्ले','नए खिलाड़ियों के लिए टिप्स','बेहतरीन पल'] },
+  learn:  { en:['Learn something new in 20 minutes','How to start a small business','Daily habits that help'], gu:['૨૦ મિનિટમાં કંઈક નવું શીખો','નાનો વ્યવસાય કેવી રીતે શરૂ કરવો','રોજની મદદરૂપ ટેવો'], hi:['20 मिनट में कुछ नया सीखें','छोटा बिज़नेस कैसे शुरू करें','रोज़ की मददगार आदतें'] }
+};
+var VCATS = [['all','catAll'],['comedy','catComedy'],['music','catMusic'],['games','catGames'],['learn','catLearn']];
+var curVCat = 'all', vCount = 0, vObs = null, curVid = null;
+
+function vidPool() {
+  var l = L(), keys = curVCat === 'all' ? ['comedy','music','games','learn'] : [curVCat], out = [];
+  keys.forEach(function (k) { VT[k][l].forEach(function (x) { out.push(x); }); });
+  return out;
+}
+function makeVid(k) {
+  var pool = vidPool(), g = GRADS[k % GRADS.length], mins = (k * 7) % 50 + 4, secs = (k * 13) % 60;
+  return {
+    title: pool[k % pool.length] + ' – ' + t('part') + ' ' + (k + 1),
+    chan: t('channel') + ' ' + (k % 5 + 1),
+    dur: mins + ':' + (secs < 10 ? '0' : '') + secs, g: g,
+    emoji: ['😂','🎵','🎮','📚'][k % 4]
+  };
+}
+function vidCardHTML(v, idx) {
+  return '<div class="vcard" onclick="openVideo(' + idx + ')"><div class="thumb" style="background:linear-gradient(160deg,' + v.g[0] + ',' + v.g[1] + ')">' + v.emoji +
+    '<span class="dur">' + v.dur + '</span></div><div class="vmeta"><div class="avatar">👤</div><div><div class="vt">' + esc(v.title) + '</div><div class="vc">' + esc(v.chan) + '</div></div></div></div>';
+}
+function buildChips() {
+  var box = document.getElementById('vchips'); box.innerHTML = '';
+  VCATS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (curVCat === c[0] ? ' on' : '');
+    b.textContent = t(c[1]);
+    b.onclick = function () { curVCat = c[0]; startVideos(); };
+    box.appendChild(b);
+  });
+}
+function startVideos() {
+  buildChips();
+  document.getElementById('vlist').innerHTML = ''; vCount = 0;
+  addVideos(6);
+}
+function addVideos(n) {
+  var box = document.getElementById('vlist'), html = '';
+  for (var i = 0; i < n; i++) { var v = makeVid(vCount); html += vidCardHTML(v, vCount); vCount++; }
+  box.insertAdjacentHTML('beforeend', html);
+  /* અનંત સ્ક્રોલ */
+  var trigger = box.children[box.children.length - 2];
+  if (vObs) vObs.disconnect();
+  vObs = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { vObs.disconnect(); addVideos(6); } });
+  if (trigger) vObs.observe(trigger);
+}
+function openVideo(idx) {
+  var v = makeVid(idx); curVid = v;
+  var th = document.getElementById('pThumb');
+  th.style.background = 'linear-gradient(160deg,' + v.g[0] + ',' + v.g[1] + ')';
+  th.innerHTML = '<span style="font-size:64px">▶️</span>';
+  document.getElementById('pTitle').textContent = v.title;
+  document.getElementById('pChan').textContent = v.chan;
+  var sb = document.getElementById('subBtn'); sb.classList.remove('on'); sb.textContent = t('subscribe');
+  var un = document.getElementById('upnext'); un.innerHTML = '';
+  for (var i = 1; i <= 4; i++) un.insertAdjacentHTML('beforeend', vidCardHTML(makeVid(idx + i), idx + i));
+  show('player');
+}
+function toggleSub(b) { b.classList.toggle('on'); b.textContent = b.classList.contains('on') ? t('subscribed') : t('subscribe'); }
+function shareVid() { try { if (navigator.share && curVid) navigator.share({ title: 'My App', text: curVid.title }); } catch (e) {} }
+
 /* ---------- Apply language and settings ---------- */
 function applyAll() {
   var st = loadSettings(), lang = L();
@@ -560,6 +678,7 @@ function applyAll() {
   document.getElementById('setNotif').checked = st.notif;
   document.getElementById('setSaveHist').checked = st.saveHist;
   buildMoods(); renderHist(); renderChatList();
+  if (vCount) startVideos();
   if (curMood) document.getElementById('moodChip').textContent = curMood + ' ' + moodName(curMood) + ' ▾';
 }
 function saveSettings() {
