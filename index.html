@@ -127,6 +127,10 @@
   .sbox:focus { outline: none; border-color: #6d4aff; }
   body.dark .sbox { background: #231f33; }
   .chatrow .chatgo { margin-left: auto; font-size: 13px; color: #6d4aff; }
+  .bub.me { display: flex; align-items: flex-end; gap: 6px; }
+  .tick { font-size: 12px; color: rgba(255,255,255,.75); white-space: nowrap; line-height: 1.6; }
+  .tick.read { color: #4fc3f7; font-weight: 700; }
+  .netbar { display: none; background: #fff3cd; color: #664d03; text-align: center; padding: 6px 10px; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -259,6 +263,7 @@
 
 <!-- Chat list -->
 <div id="chatlist" class="screen">
+  <div class="netbar" data-i18n="waitNet"></div>
   <h1 data-i18n="navChat"></h1>
   <div class="card" id="chatLogin">
     <p data-i18n="chatLoginMsg"></p>
@@ -280,6 +285,7 @@
     <div class="avatar" id="convAv"></div>
     <b id="convName"></b>
   </div>
+  <div class="netbar" data-i18n="waitNet"></div>
   <div id="msgs"></div>
   <div class="composer">
     <input type="text" id="msgIn" maxlength="1000" data-i18n-ph="typeMsg" onkeydown="if(event.key==='Enter')sendMsg()">
@@ -307,6 +313,7 @@
 /* ---------- UI text: en / gu / hi ---------- */
 var T = {
   en: {
+    waitNet: 'No internet. Messages will be sent when you are back online.',
     signIn: 'Sign in with Google', signOut: 'Sign out', chatLoginMsg: 'Sign in to chat with other people.', findPeople: 'Find people by name', searchPh: 'Type a name...', noPeople: 'No one found. People appear here after they sign in to this app.', yourChats: 'Your chats', noChats: 'No chats yet. Search a name above to start.', notSignedIn: 'Not signed in', signedAs: 'Signed in as', signErr: 'Sign-in failed.', startChat: 'Chat',
     navReels: 'Reels', vidDemo: 'Demo videos. Real videos will come with uploads.', playerDemo: 'Demo player. Real video playback will be added with uploads.', upNext: 'Up next', subscribe: 'Subscribe', subscribed: 'Subscribed', channel: 'Demo Channel', part: 'Part', catAll: 'All', catComedy: 'Comedy', catMusic: 'Music', catGames: 'Games', catLearn: 'Learning',
     navVideo: 'Video', reelsDemo: 'Demo reels', reelShare: 'Share',
@@ -335,6 +342,7 @@ var T = {
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
   gu: {
+    waitNet: 'ઇન્ટરનેટ નથી. ઇન્ટરનેટ આવશે ત્યારે સંદેશ મોકલાશે.',
     signIn: 'Google થી સાઇન ઇન કરો', signOut: 'સાઇન આઉટ', chatLoginMsg: 'બીજા લોકો સાથે ચેટ કરવા સાઇન ઇન કરો.', findPeople: 'નામથી લોકોને શોધો', searchPh: 'નામ લખો...', noPeople: 'કોઈ મળ્યું નહીં. લોકો આ એપમાં સાઇન ઇન કરે પછી અહીં દેખાશે.', yourChats: 'તમારી ચેટ', noChats: 'હજી કોઈ ચેટ નથી. શરૂ કરવા ઉપર નામ શોધો.', notSignedIn: 'સાઇન ઇન નથી', signedAs: 'સાઇન ઇન:', signErr: 'સાઇન ઇન થઈ શક્યું નહીં.', startChat: 'ચેટ',
     navReels: 'રીલ્સ', vidDemo: 'ડેમો વીડિયો. સાચા વીડિયો અપલોડ ઉમેર્યા પછી આવશે.', playerDemo: 'ડેમો પ્લેયર. સાચા વીડિયો અપલોડ ઉમેર્યા પછી ચાલશે.', upNext: 'હવે પછી', subscribe: 'સબ્સ્ક્રાઇબ', subscribed: 'સબ્સ્ક્રાઇબ કર્યું', channel: 'ડેમો ચેનલ', part: 'ભાગ', catAll: 'બધા', catComedy: 'કોમેડી', catMusic: 'સંગીત', catGames: 'ગેમ્સ', catLearn: 'શીખવું',
     navVideo: 'વીડિયો', reelsDemo: 'ડેમો રીલ્સ', reelShare: 'શેર કરો',
@@ -363,6 +371,7 @@ var T = {
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
   hi: {
+    waitNet: 'इंटरनेट नहीं है। इंटरनेट आने पर संदेश भेजे जाएँगे।',
     signIn: 'Google से साइन इन करें', signOut: 'साइन आउट', chatLoginMsg: 'दूसरों से चैट करने के लिए साइन इन करें।', findPeople: 'नाम से लोगों को खोजें', searchPh: 'नाम लिखें...', noPeople: 'कोई नहीं मिला। लोग इस ऐप में साइन इन करने के बाद यहाँ दिखेंगे।', yourChats: 'आपकी चैट', noChats: 'अभी कोई चैट नहीं। शुरू करने के लिए ऊपर नाम खोजें।', notSignedIn: 'साइन इन नहीं है', signedAs: 'साइन इन:', signErr: 'साइन इन नहीं हो सका।', startChat: 'चैट',
     navReels: 'रील्स', vidDemo: 'डेमो वीडियो। असली वीडियो अपलोड जुड़ने के बाद आएँगे।', playerDemo: 'डेमो प्लेयर। असली वीडियो अपलोड जुड़ने के बाद चलेंगे।', upNext: 'आगे', subscribe: 'सब्सक्राइब', subscribed: 'सब्सक्राइब किया', channel: 'डेमो चैनल', part: 'भाग', catAll: 'सभी', catComedy: 'कॉमेडी', catMusic: 'संगीत', catGames: 'गेम्स', catLearn: 'सीखना',
     navVideo: 'वीडियो', reelsDemo: 'डेमो रील्स', reelShare: 'शेयर करें',
@@ -699,7 +708,7 @@ applyAll();
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, addDoc, collection, query, where, orderBy, limit, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, collection, query, where, orderBy, limit, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCuJlKL9fPX9pN5drNimeOKks8onv12NNg",
@@ -711,11 +720,25 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+/* Saves data on the phone: chat opens fast and unsent messages wait until internet returns */
+let db;
+try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+catch (e) { db = getFirestore(app); }
 
-let me = null, unsubChats = null, unsubMsgs = null, chats = [], cur = null, msgs = [], searchTimer = null;
+let me = null, unsubChats = null, unsubMsgs = null, chats = [], cur = null, serverMsgs = [], localMsgs = [], searchTimer = null;
+const dlvSent = {}, rdSent = {};
 const $ = (id) => document.getElementById(id);
 const initial = (n) => (n || '?').trim().charAt(0).toUpperCase();
+const tm = (x) => (x && x.toMillis ? x.toMillis() : 0);
+
+/* ---- Internet status ---- */
+function netUpdate() {
+  const off = !navigator.onLine;
+  document.querySelectorAll('.netbar').forEach(function (e) { e.style.display = off ? 'block' : 'none'; });
+}
+window.addEventListener('online', netUpdate);
+window.addEventListener('offline', netUpdate);
+document.addEventListener('visibilitychange', function () { markSeen(); });
 
 /* ---- Sign in / out ---- */
 window.fbToggleAuth = async function () {
@@ -728,39 +751,40 @@ onAuthStateChanged(auth, async function (u) {
   me = u;
   if (u) {
     const name = u.displayName || 'User';
-    try { await setDoc(doc(db, 'users', u.uid), { uid: u.uid, name: name, nameLower: name.toLowerCase(), photo: u.photoURL || '' }, { merge: true }); } catch (e) {}
+    setDoc(doc(db, 'users', u.uid), { uid: u.uid, name: name, nameLower: name.toLowerCase(), photo: u.photoURL || '' }, { merge: true }).catch(function () {});
     listenChats();
   } else {
     if (unsubChats) { unsubChats(); unsubChats = null; }
     if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
-    chats = []; cur = null;
+    chats = []; cur = null; serverMsgs = []; localMsgs = [];
   }
   window.fbRender();
 });
 
-/* ---- Screen refresh (also called on language change) ---- */
 window.fbRender = function () {
   $('acctTxt').textContent = me ? t('signedAs') + ' ' + (me.displayName || '') : t('notSignedIn');
   $('acctBtn').textContent = me ? t('signOut') : t('signIn');
   $('chatLogin').style.display = me ? 'none' : 'block';
   $('chatMain').style.display = me ? 'block' : 'none';
-  renderChats();
+  renderChats(); netUpdate();
 };
 
 /* ---- Chat list (live) ---- */
 function listenChats() {
   if (unsubChats) unsubChats();
-  unsubChats = onSnapshot(query(collection(db, 'chats'), where('members', 'array-contains', me.uid)),
-    function (snap) { chats = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); renderChats(); },
+  unsubChats = onSnapshot(query(collection(db, 'chats'), where('members', 'array-contains', me.uid)), { includeMetadataChanges: true },
+    function (snap) {
+      chats = snap.docs.map(function (d) { return Object.assign({ id: d.id, pendingW: d.metadata.hasPendingWrites }, d.data()); });
+      renderChats(); ensureMsgSub(); renderMsgs(); markSeen();
+    },
     function (err) { console.log(err); });
 }
 function otherOf(c) { return c.members.filter(function (x) { return x !== me.uid; })[0]; }
-function ms(x) { return x && x.toMillis ? x.toMillis() : Date.now(); }
 function renderChats() {
   const box = $('chatrows'); box.innerHTML = '';
   if (!me) return;
   if (!chats.length) { box.innerHTML = '<p class="note">' + esc(t('noChats')) + '</p>'; return; }
-  chats.slice().sort(function (a, b) { return ms(b.lastAt) - ms(a.lastAt); }).forEach(function (c) {
+  chats.slice().sort(function (a, b) { return (tm(b.lastAt) || Date.now()) - (tm(a.lastAt) || Date.now()); }).forEach(function (c) {
     const oid = otherOf(c), name = (c.names && c.names[oid]) || 'User';
     const d = document.createElement('div');
     d.className = 'chatrow';
@@ -792,39 +816,81 @@ window.fbSearch = function () {
   }, 300);
 };
 
-/* ---- Conversation (live) ---- */
+/* ---- Conversation (live, with ticks) ---- */
 function openChat(otherUid, otherName) {
-  cur = { id: [me.uid, otherUid].sort().join('_'), otherUid: otherUid, otherName: otherName };
+  const id = [me.uid, otherUid].sort().join('_');
+  if (!cur || cur.id !== id) { serverMsgs = []; localMsgs = []; if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; } }
+  cur = { id: id, otherUid: otherUid, otherName: otherName };
   $('convAv').textContent = initial(otherName);
   $('convName').textContent = otherName;
-  subscribeMsgs();
+  ensureMsgSub(); renderMsgs();
   show('conv');
+  markSeen();
+}
+function ensureMsgSub() {
+  if (cur && !unsubMsgs && chats.some(function (c) { return c.id === cur.id; })) subscribeMsgs();
 }
 function subscribeMsgs() {
-  if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
-  msgs = []; renderMsgs();
-  unsubMsgs = onSnapshot(query(collection(db, 'chats', cur.id, 'messages'), orderBy('at')),
-    function (snap) { msgs = snap.docs.map(function (d) { return d.data(); }); renderMsgs(); },
-    function () { unsubMsgs = null; /* chat not created yet */ });
+  if (unsubMsgs) unsubMsgs();
+  unsubMsgs = onSnapshot(query(collection(db, 'chats', cur.id, 'messages'), orderBy('at')), { includeMetadataChanges: true },
+    function (snap) {
+      serverMsgs = snap.docs.map(function (d) { return Object.assign({ id: d.id, pending: d.metadata.hasPendingWrites }, d.data()); });
+      localMsgs = localMsgs.filter(function (l) { return !serverMsgs.some(function (m) { return m.id === l.id; }); });
+      renderMsgs(); markSeen();
+    },
+    function () { unsubMsgs = null; /* chat not created on server yet; retried after it is */ });
+}
+function tickFor(m, chatDoc) {
+  if (!me || m.from !== me.uid) return '';
+  if (m.failed) return '<span class="tick">⚠️</span>';
+  if (m.local || m.pending || !m.at) return '<span class="tick">🕓</span>';   /* waiting for internet */
+  const at = tm(m.at), o = cur.otherUid;
+  const dlv = tm(chatDoc && chatDoc.dlv && chatDoc.dlv[o]), rd = tm(chatDoc && chatDoc.rd && chatDoc.rd[o]);
+  if (rd >= at) return '<span class="tick read">✓✓</span>';                    /* read: blue */
+  if (dlv >= at) return '<span class="tick">✓✓</span>';                        /* delivered */
+  return '<span class="tick">✓</span>';                                        /* sent */
 }
 function renderMsgs() {
-  const box = $('msgs');
-  box.innerHTML = msgs.map(function (x) {
-    return '<div class="bub ' + (me && x.from === me.uid ? 'me' : 'them') + '">' + esc(x.text) + '</div>';
+  if (!cur) return;
+  const box = $('msgs'), chatDoc = chats.filter(function (c) { return c.id === cur.id; })[0];
+  box.innerHTML = serverMsgs.concat(localMsgs).map(function (x) {
+    const mine = me && x.from === me.uid;
+    return '<div class="bub ' + (mine ? 'me' : 'them') + '"><span>' + esc(x.text) + '</span>' + tickFor(x, chatDoc) + '</div>';
   }).join('');
   box.scrollTop = box.scrollHeight;
 }
-window.fbSend = async function () {
+
+/* Tell the sender: delivered (app has it) and read (chat is open) */
+function markSeen() {
+  if (!me) return;
+  const open = cur && $('conv').classList.contains('active') && !document.hidden;
+  chats.forEach(function (c) {
+    if (c.pendingW || !c.lastAt || !c.lastFrom || c.lastFrom === me.uid) return;
+    const la = tm(c.lastAt), upd = {};
+    if (la > tm(c.dlv && c.dlv[me.uid]) && (dlvSent[c.id] || 0) < la) { upd.dlv = {}; upd.dlv[me.uid] = serverTimestamp(); dlvSent[c.id] = la; }
+    if (open && cur.id === c.id && la > tm(c.rd && c.rd[me.uid]) && (rdSent[c.id] || 0) < la) {
+      upd.rd = {}; upd.rd[me.uid] = serverTimestamp(); rdSent[c.id] = la;
+      if (!upd.dlv) { upd.dlv = {}; upd.dlv[me.uid] = serverTimestamp(); }
+    }
+    if (upd.dlv || upd.rd) setDoc(doc(db, 'chats', c.id), upd, { merge: true }).catch(function () {});
+  });
+}
+
+/* ---- Send (works offline: waits with a clock until internet returns) ---- */
+window.fbSend = function () {
   const inp = $('msgIn'), text = inp.value.trim();
   if (!text || !me || !cur) return;
   inp.value = '';
-  const members = [me.uid, cur.otherUid].sort(), names = {};
-  names[me.uid] = me.displayName || 'User'; names[cur.otherUid] = cur.otherName;
-  try {
-    await setDoc(doc(db, 'chats', cur.id), { members: members, names: names, lastMessage: text.slice(0, 100), lastAt: serverTimestamp() }, { merge: true });
-    await addDoc(collection(db, 'chats', cur.id, 'messages'), { from: me.uid, text: text, at: serverTimestamp() });
-    if (!unsubMsgs) subscribeMsgs();
-  } catch (e) { inp.value = text; alert('Error: ' + (e.code || e.message)); }
+  const chatId = cur.id, otherUid = cur.otherUid, otherName = cur.otherName;
+  const msgRef = doc(collection(db, 'chats', chatId, 'messages'));
+  const entry = { id: msgRef.id, from: me.uid, text: text, local: true };
+  localMsgs.push(entry); renderMsgs();
+  const names = {}; names[me.uid] = me.displayName || 'User'; names[otherUid] = otherName;
+  const p1 = setDoc(doc(db, 'chats', chatId), { members: [me.uid, otherUid].sort(), names: names, lastMessage: text.slice(0, 100), lastFrom: me.uid, lastAt: serverTimestamp() }, { merge: true });
+  const p2 = setDoc(msgRef, { from: me.uid, text: text, at: serverTimestamp() });
+  Promise.all([p1, p2]).then(function () { ensureMsgSub(); }).catch(function (e) {
+    entry.failed = true; renderMsgs(); alert('Error: ' + (e.code || e.message));
+  });
 };
 
 window.fbRender();
