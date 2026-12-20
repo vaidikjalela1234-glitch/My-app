@@ -89,6 +89,20 @@
   body.dark #nav, body.dark .chatrow, body.dark .convhead, body.dark .composer, body.dark .bub.them { background: #231f33; color: #eceaff; }
   body.dark .avatar { background: #3a3358; }
   body.dark #nav button { color: #8d88b5; } body.dark #nav button.on { color: #a58bff; }
+
+  /* Reels */
+  body.inreels .topbar { display: none; }
+  #reels.screen { padding: 0; }
+  #reels.active { display: block; position: fixed; left: 0; right: 0; top: 0; bottom: 62px; max-width: 480px; margin: 0 auto; }
+  #reelScroll { height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; overscroll-behavior: contain; }
+  .reel { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .reelemoji { font-size: 120px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }
+  .reelinfo { position: absolute; left: 16px; bottom: 28px; right: 90px; text-shadow: 0 1px 4px rgba(0,0,0,.5); font-size: 17px; }
+  .reelbtns { position: absolute; right: 12px; bottom: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .reelbtns button { width: 50px; height: 50px; border-radius: 50%; border: 0; background: rgba(0,0,0,.3); font-size: 24px; cursor: pointer; }
+  #reelBar { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 3; display: flex; justify-content: space-between; align-items: center; }
+  #moodChip { border: 0; border-radius: 20px; background: rgba(0,0,0,.4); color: #fff; padding: 8px 14px; font-size: 16px; cursor: pointer; }
+  #reelDemo { font-size: 12px; color: #fff; background: rgba(0,0,0,.3); padding: 4px 10px; border-radius: 12px; }
 </style>
 </head>
 <body>
@@ -184,6 +198,15 @@
   <div class="card" data-i18n="about1"></div>
 </div>
 
+<!-- Reels -->
+<div id="reels" class="screen">
+  <div id="reelBar">
+    <button id="moodChip" onclick="document.getElementById('sheetBg').style.display='block'"></button>
+    <span id="reelDemo" data-i18n="reelsDemo"></span>
+  </div>
+  <div id="reelScroll"></div>
+</div>
+
 <!-- Chat list -->
 <div id="chatlist" class="screen">
   <h1 data-i18n="navChat"></h1>
@@ -208,6 +231,7 @@
 <!-- Bottom bar -->
 <div id="nav">
   <button id="navHome" class="on" onclick="show('home')">🏠<small data-i18n="navHome"></small></button>
+  <button id="navVideo" onclick="openReels()">🎬<small data-i18n="navVideo"></small></button>
   <button id="navChat" onclick="show('chatlist')">💬<small data-i18n="navChat"></small></button>
 </div>
 
@@ -223,6 +247,7 @@
 /* ---------- UI text: en / gu / hi ---------- */
 var T = {
   en: {
+    navVideo: 'Video', reelsDemo: 'Demo reels', reelShare: 'Share',
     navHome: 'Home', navChat: 'Chat', chatDemoNote: 'Demo chats. Chatting with real users will work after login is added.', typeMsg: 'Type a message...', sayHi: 'Say hi 👋',
     hello: 'Hello 👋', helloName: 'Hello {n} 👋',
     aiTitle: '🤖 Ask AI or write your problem',
@@ -248,6 +273,7 @@ var T = {
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
   gu: {
+    navVideo: 'વીડિયો', reelsDemo: 'ડેમો રીલ્સ', reelShare: 'શેર કરો',
     navHome: 'હોમ', navChat: 'ચેટ', chatDemoNote: 'આ ડેમો ચેટ છે. લૉગિન ઉમેર્યા પછી સાચા યુઝર્સ સાથે વાત થઈ શકશે.', typeMsg: 'સંદેશ લખો...', sayHi: 'હાય કહો 👋',
     hello: 'નમસ્તે 👋', helloName: 'નમસ્તે {n} 👋',
     aiTitle: '🤖 AI ને પૂછો અથવા તમારી સમસ્યા લખો',
@@ -273,6 +299,7 @@ var T = {
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
   hi: {
+    navVideo: 'वीडियो', reelsDemo: 'डेमो रील्स', reelShare: 'शेयर करें',
     navHome: 'होम', navChat: 'चैट', chatDemoNote: 'यह डेमो चैट है। लॉगिन जुड़ने के बाद असली यूज़र्स से बात हो सकेगी।', typeMsg: 'संदेश लिखें...', sayHi: 'हाय कहें 👋',
     hello: 'नमस्ते 👋', helloName: 'नमस्ते {n} 👋',
     aiTitle: '🤖 AI से पूछें या अपनी समस्या लिखें',
@@ -418,9 +445,10 @@ function show(id) {
   for (var i = 0; i < s.length; i++) s[i].classList.remove('active');
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('inconv', id === 'conv');
-  var inChat = (id === 'chatlist' || id === 'conv');
-  document.getElementById('navChat').classList.toggle('on', inChat);
-  document.getElementById('navHome').classList.toggle('on', !inChat);
+  document.body.classList.toggle('inreels', id === 'reels');
+  document.getElementById('navChat').classList.toggle('on', id === 'chatlist' || id === 'conv');
+  document.getElementById('navVideo').classList.toggle('on', id === 'reels');
+  document.getElementById('navHome').classList.toggle('on', !(id === 'chatlist' || id === 'conv' || id === 'reels'));
   if (id === 'chatlist') renderChatList();
   window.scrollTo(0, 0);
 }
@@ -465,12 +493,57 @@ function closeSheet(ev) {
   document.getElementById('sheetBg').style.display = 'none';
 }
 
-function pickMood(emoji, name) {
+var curMood = null;
+var GRADS = [['#ff9a9e','#fad0c4'],['#a18cd1','#fbc2eb'],['#84fab0','#8fd3f4'],['#f6d365','#fda085'],['#667eea','#764ba2'],['#43e97b','#38f9d7']];
+var reelCount = 0, reelObs = null;
+
+function moodName(e) {
+  var li = LANGIDX[L()];
+  for (var i = 0; i < ALL.length; i++) if (ALL[i][0] === e) return ALL[i][li];
+  return '';
+}
+function pickMood(emoji) {
   if (loadSettings().saveHist) { var h = loadHist(); h.push(emoji); saveHist(h); renderHist(); }
-  document.getElementById('feedTitle').textContent = emoji + ' ' + (name ? t('feedFor').replace('{m}', name) : t('feedYour'));
-  var f = (FEEDS[emoji] || DEFAULT_FEED)[L()];
-  document.getElementById('feedList').innerHTML = f.map(function (x) { return '<div class="card">' + x + '</div>'; }).join('');
-  show('feed');
+  curMood = emoji;
+  show('reels');
+  startReels();
+}
+function openReels() {
+  if (!curMood) { var h = loadHist(); curMood = h.length ? h[h.length - 1] : '😎'; startReels(); }
+  show('reels');
+}
+function startReels() {
+  var box = document.getElementById('reelScroll');
+  box.innerHTML = ''; box.scrollTop = 0; reelCount = 0;
+  document.getElementById('moodChip').textContent = curMood + ' ' + moodName(curMood) + ' ▾';
+  addReels(5);
+}
+function addReels(n) {
+  var box = document.getElementById('reelScroll');
+  var cats = (FEEDS[curMood] || DEFAULT_FEED)[L()];
+  var last = null;
+  for (var i = 0; i < n; i++) {
+    var k = reelCount++, g = GRADS[k % GRADS.length];
+    var d = document.createElement('div');
+    d.className = 'reel';
+    d.style.background = 'linear-gradient(160deg,' + g[0] + ',' + g[1] + ')';
+    d.innerHTML = '<div class="reelemoji">' + curMood + '</div>' +
+      '<div class="reelinfo"><b>@demo_' + (k + 1) + '</b><div>' + cats[k % cats.length] + ' #' + (k + 1) + '</div></div>' +
+      '<div class="reelbtns"><button onclick="likeReel(this)">🤍</button><button onclick="shareReel(this)">↗️</button></div>';
+    box.appendChild(d); last = d;
+  }
+  /* જ્યારે ત્રીજી-છેલ્લી રીલ દેખાય ત્યારે વધુ રીલ ઉમેરો (અનંત) */
+  var trigger = box.children[box.children.length - 3] || last;
+  if (reelObs) reelObs.disconnect();
+  reelObs = new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { reelObs.disconnect(); addReels(5); }
+  }, { root: box, threshold: 0.6 });
+  reelObs.observe(trigger);
+}
+function likeReel(b) { b.textContent = b.textContent === '🤍' ? '❤️' : '🤍'; }
+function shareReel(b) {
+  var txt = b.parentNode.previousSibling.textContent;
+  try { if (navigator.share) navigator.share({ title: 'My App', text: txt }); } catch (e) {}
 }
 
 /* ---------- Apply language and settings ---------- */
@@ -487,6 +560,7 @@ function applyAll() {
   document.getElementById('setNotif').checked = st.notif;
   document.getElementById('setSaveHist').checked = st.saveHist;
   buildMoods(); renderHist(); renderChatList();
+  if (curMood) document.getElementById('moodChip').textContent = curMood + ' ' + moodName(curMood) + ' ▾';
 }
 function saveSettings() {
   var st = {
