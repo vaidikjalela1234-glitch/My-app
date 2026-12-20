@@ -123,6 +123,10 @@
   body.dark .chip.on { background: #6d4aff; color: #fff; }
   body.dark .pbar button.sub { background: #eceaff; color: #1f1b3a; }
   body.dark .vmeta .vc { color: #b8b3d9; }
+  .sbox { width: 100%; margin-top: 8px; border: 2px solid #d9d4ff; border-radius: 12px; padding: 10px 14px; font-size: 16px; background: #fff; color: inherit; }
+  .sbox:focus { outline: none; border-color: #6d4aff; }
+  body.dark .sbox { background: #231f33; }
+  .chatrow .chatgo { margin-left: auto; font-size: 13px; color: #6d4aff; }
 </style>
 </head>
 <body>
@@ -177,6 +181,7 @@
   <button class="back" data-i18n="back" onclick="show('home')"></button>
   <h1 data-i18n="menuSettings"></h1>
   <div class="card">
+    <div class="row"><span id="acctTxt"></span><button class="chip" id="acctBtn" onclick="fbToggleAuth()"></button></div>
     <div class="row"><span data-i18n="language"></span>
       <select id="setLang" onchange="saveSettings()">
         <option value="en">English</option>
@@ -255,8 +260,17 @@
 <!-- Chat list -->
 <div id="chatlist" class="screen">
   <h1 data-i18n="navChat"></h1>
-  <p class="note" data-i18n="chatDemoNote" style="margin-bottom:14px"></p>
-  <div id="chatrows"></div>
+  <div class="card" id="chatLogin">
+    <p data-i18n="chatLoginMsg"></p>
+    <button class="btn" data-i18n="signIn" onclick="fbToggleAuth()"></button>
+  </div>
+  <div id="chatMain" style="display:none">
+    <b data-i18n="findPeople"></b>
+    <input type="text" id="peopleQ" class="sbox" data-i18n-ph="searchPh" oninput="fbSearch()">
+    <div id="peopleRes"></div>
+    <h2 data-i18n="yourChats"></h2>
+    <div id="chatrows"></div>
+  </div>
 </div>
 
 <!-- Conversation -->
@@ -268,7 +282,7 @@
   </div>
   <div id="msgs"></div>
   <div class="composer">
-    <input type="text" id="msgIn" data-i18n-ph="typeMsg" onkeydown="if(event.key==='Enter')sendMsg()">
+    <input type="text" id="msgIn" maxlength="1000" data-i18n-ph="typeMsg" onkeydown="if(event.key==='Enter')sendMsg()">
     <button class="send" onclick="sendMsg()">➤</button>
   </div>
 </div>
@@ -293,6 +307,7 @@
 /* ---------- UI text: en / gu / hi ---------- */
 var T = {
   en: {
+    signIn: 'Sign in with Google', signOut: 'Sign out', chatLoginMsg: 'Sign in to chat with other people.', findPeople: 'Find people by name', searchPh: 'Type a name...', noPeople: 'No one found. People appear here after they sign in to this app.', yourChats: 'Your chats', noChats: 'No chats yet. Search a name above to start.', notSignedIn: 'Not signed in', signedAs: 'Signed in as', signErr: 'Sign-in failed.', startChat: 'Chat',
     navReels: 'Reels', vidDemo: 'Demo videos. Real videos will come with uploads.', playerDemo: 'Demo player. Real video playback will be added with uploads.', upNext: 'Up next', subscribe: 'Subscribe', subscribed: 'Subscribed', channel: 'Demo Channel', part: 'Part', catAll: 'All', catComedy: 'Comedy', catMusic: 'Music', catGames: 'Games', catLearn: 'Learning',
     navVideo: 'Video', reelsDemo: 'Demo reels', reelShare: 'Share',
     navHome: 'Home', navChat: 'Chat', chatDemoNote: 'Demo chats. Chatting with real users will work after login is added.', typeMsg: 'Type a message...', sayHi: 'Say hi 👋',
@@ -320,6 +335,7 @@ var T = {
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
   gu: {
+    signIn: 'Google થી સાઇન ઇન કરો', signOut: 'સાઇન આઉટ', chatLoginMsg: 'બીજા લોકો સાથે ચેટ કરવા સાઇન ઇન કરો.', findPeople: 'નામથી લોકોને શોધો', searchPh: 'નામ લખો...', noPeople: 'કોઈ મળ્યું નહીં. લોકો આ એપમાં સાઇન ઇન કરે પછી અહીં દેખાશે.', yourChats: 'તમારી ચેટ', noChats: 'હજી કોઈ ચેટ નથી. શરૂ કરવા ઉપર નામ શોધો.', notSignedIn: 'સાઇન ઇન નથી', signedAs: 'સાઇન ઇન:', signErr: 'સાઇન ઇન થઈ શક્યું નહીં.', startChat: 'ચેટ',
     navReels: 'રીલ્સ', vidDemo: 'ડેમો વીડિયો. સાચા વીડિયો અપલોડ ઉમેર્યા પછી આવશે.', playerDemo: 'ડેમો પ્લેયર. સાચા વીડિયો અપલોડ ઉમેર્યા પછી ચાલશે.', upNext: 'હવે પછી', subscribe: 'સબ્સ્ક્રાઇબ', subscribed: 'સબ્સ્ક્રાઇબ કર્યું', channel: 'ડેમો ચેનલ', part: 'ભાગ', catAll: 'બધા', catComedy: 'કોમેડી', catMusic: 'સંગીત', catGames: 'ગેમ્સ', catLearn: 'શીખવું',
     navVideo: 'વીડિયો', reelsDemo: 'ડેમો રીલ્સ', reelShare: 'શેર કરો',
     navHome: 'હોમ', navChat: 'ચેટ', chatDemoNote: 'આ ડેમો ચેટ છે. લૉગિન ઉમેર્યા પછી સાચા યુઝર્સ સાથે વાત થઈ શકશે.', typeMsg: 'સંદેશ લખો...', sayHi: 'હાય કહો 👋',
@@ -347,6 +363,7 @@ var T = {
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
   hi: {
+    signIn: 'Google से साइन इन करें', signOut: 'साइन आउट', chatLoginMsg: 'दूसरों से चैट करने के लिए साइन इन करें।', findPeople: 'नाम से लोगों को खोजें', searchPh: 'नाम लिखें...', noPeople: 'कोई नहीं मिला। लोग इस ऐप में साइन इन करने के बाद यहाँ दिखेंगे।', yourChats: 'आपकी चैट', noChats: 'अभी कोई चैट नहीं। शुरू करने के लिए ऊपर नाम खोजें।', notSignedIn: 'साइन इन नहीं है', signedAs: 'साइन इन:', signErr: 'साइन इन नहीं हो सका।', startChat: 'चैट',
     navReels: 'रील्स', vidDemo: 'डेमो वीडियो। असली वीडियो अपलोड जुड़ने के बाद आएँगे।', playerDemo: 'डेमो प्लेयर। असली वीडियो अपलोड जुड़ने के बाद चलेंगे।', upNext: 'आगे', subscribe: 'सब्सक्राइब', subscribed: 'सब्सक्राइब किया', channel: 'डेमो चैनल', part: 'भाग', catAll: 'सभी', catComedy: 'कॉमेडी', catMusic: 'संगीत', catGames: 'गेम्स', catLearn: 'सीखना',
     navVideo: 'वीडियो', reelsDemo: 'डेमो रील्स', reelShare: 'शेयर करें',
     navHome: 'होम', navChat: 'चैट', chatDemoNote: 'यह डेमो चैट है। लॉगिन जुड़ने के बाद असली यूज़र्स से बात हो सकेगी।', typeMsg: 'संदेश लिखें...', sayHi: 'हाय कहें 👋',
@@ -449,45 +466,10 @@ function renderHist() {
 }
 
 
-/* ---------- Chat (demo, stored on this phone only) ---------- */
-var CONTACTS = [['riya','Riya','👩'],['aarav','Aarav','👦'],['meera','Meera','👧'],['kabir','Kabir','🧑']];
-var curChat = null;
-function loadChats() {
-  if (MEM.chats) return MEM.chats;
-  var v = {};
-  try { v = JSON.parse(localStorage.getItem('chats') || '{}'); } catch (e) {}
-  MEM.chats = v; return v;
-}
-function saveChats() { try { localStorage.setItem('chats', JSON.stringify(MEM.chats)); } catch (e) {} }
-function esc(x) { return x.replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function renderChatList() {
-  var all = loadChats(), box = document.getElementById('chatrows'); box.innerHTML = '';
-  CONTACTS.forEach(function (c) {
-    var arr = all[c[0]] || [], last = arr.length ? arr[arr.length - 1].m : t('sayHi');
-    var d = document.createElement('div');
-    d.className = 'chatrow';
-    d.innerHTML = '<div class="avatar">' + c[2] + '</div><div><div class="nm">' + c[1] + '</div><div class="pv">' + esc(last) + '</div></div>';
-    d.onclick = function () { openChat(c); };
-    box.appendChild(d);
-  });
-}
-function openChat(c) {
-  curChat = c;
-  document.getElementById('convAv').textContent = c[2];
-  document.getElementById('convName').textContent = c[1];
-  renderMsgs(); show('conv');
-}
-function renderMsgs() {
-  var arr = loadChats()[curChat[0]] || [], box = document.getElementById('msgs');
-  box.innerHTML = arr.map(function (x) { return '<div class="bub ' + (x.me ? 'me' : 'them') + '">' + esc(x.m) + '</div>'; }).join('');
-  box.scrollTop = box.scrollHeight;
-}
-function sendMsg() {
-  var inp = document.getElementById('msgIn'), v = inp.value.trim();
-  if (!v || !curChat) return;
-  var all = loadChats(); (all[curChat[0]] = all[curChat[0]] || []).push({ m: v, me: true });
-  saveChats(); inp.value = ''; renderMsgs();
-}
+/* ---------- Chat: real chat lives in the Firebase module script below ---------- */
+function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function renderChatList() { if (window.fbRender) window.fbRender(); }
+function sendMsg() { if (window.fbSend) window.fbSend(); }
 
 function show(id) {
   var s = document.querySelectorAll('.screen');
@@ -712,6 +694,140 @@ function aiSend() {
 }
 
 applyAll();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, addDoc, collection, query, where, orderBy, limit, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCuJlKL9fPX9pN5drNimeOKks8onv12NNg",
+  authDomain: "my-app-e9a18.firebaseapp.com",
+  projectId: "my-app-e9a18",
+  storageBucket: "my-app-e9a18.firebasestorage.app",
+  messagingSenderId: "683789226248",
+  appId: "1:683789226248:web:c86a4af1336b95be7fdcbd"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let me = null, unsubChats = null, unsubMsgs = null, chats = [], cur = null, msgs = [], searchTimer = null;
+const $ = (id) => document.getElementById(id);
+const initial = (n) => (n || '?').trim().charAt(0).toUpperCase();
+
+/* ---- Sign in / out ---- */
+window.fbToggleAuth = async function () {
+  if (me) { await signOut(auth); return; }
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { alert(t('signErr') + ' (' + (e.code || e.message) + ')'); }
+};
+
+onAuthStateChanged(auth, async function (u) {
+  me = u;
+  if (u) {
+    const name = u.displayName || 'User';
+    try { await setDoc(doc(db, 'users', u.uid), { uid: u.uid, name: name, nameLower: name.toLowerCase(), photo: u.photoURL || '' }, { merge: true }); } catch (e) {}
+    listenChats();
+  } else {
+    if (unsubChats) { unsubChats(); unsubChats = null; }
+    if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
+    chats = []; cur = null;
+  }
+  window.fbRender();
+});
+
+/* ---- Screen refresh (also called on language change) ---- */
+window.fbRender = function () {
+  $('acctTxt').textContent = me ? t('signedAs') + ' ' + (me.displayName || '') : t('notSignedIn');
+  $('acctBtn').textContent = me ? t('signOut') : t('signIn');
+  $('chatLogin').style.display = me ? 'none' : 'block';
+  $('chatMain').style.display = me ? 'block' : 'none';
+  renderChats();
+};
+
+/* ---- Chat list (live) ---- */
+function listenChats() {
+  if (unsubChats) unsubChats();
+  unsubChats = onSnapshot(query(collection(db, 'chats'), where('members', 'array-contains', me.uid)),
+    function (snap) { chats = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); renderChats(); },
+    function (err) { console.log(err); });
+}
+function otherOf(c) { return c.members.filter(function (x) { return x !== me.uid; })[0]; }
+function ms(x) { return x && x.toMillis ? x.toMillis() : Date.now(); }
+function renderChats() {
+  const box = $('chatrows'); box.innerHTML = '';
+  if (!me) return;
+  if (!chats.length) { box.innerHTML = '<p class="note">' + esc(t('noChats')) + '</p>'; return; }
+  chats.slice().sort(function (a, b) { return ms(b.lastAt) - ms(a.lastAt); }).forEach(function (c) {
+    const oid = otherOf(c), name = (c.names && c.names[oid]) || 'User';
+    const d = document.createElement('div');
+    d.className = 'chatrow';
+    d.innerHTML = '<div class="avatar">' + esc(initial(name)) + '</div><div><div class="nm">' + esc(name) + '</div><div class="pv">' + esc(c.lastMessage || '') + '</div></div>';
+    d.onclick = function () { openChat(oid, name); };
+    box.appendChild(d);
+  });
+}
+
+/* ---- Find people ---- */
+window.fbSearch = function () {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(async function () {
+    const q = $('peopleQ').value.trim().toLowerCase(), res = $('peopleRes');
+    if (!q || !me) { res.innerHTML = ''; return; }
+    try {
+      const snap = await getDocs(query(collection(db, 'users'), where('nameLower', '>=', q), where('nameLower', '<=', q + '\uf8ff'), limit(10)));
+      const people = snap.docs.map(function (d) { return d.data(); }).filter(function (u) { return u.uid !== me.uid; });
+      res.innerHTML = '';
+      if (!people.length) { res.innerHTML = '<p class="note">' + esc(t('noPeople')) + '</p>'; return; }
+      people.forEach(function (u) {
+        const d = document.createElement('div');
+        d.className = 'chatrow';
+        d.innerHTML = '<div class="avatar">' + esc(initial(u.name)) + '</div><div class="nm">' + esc(u.name) + '</div><span class="chatgo">' + esc(t('startChat')) + '</span>';
+        d.onclick = function () { $('peopleQ').value = ''; res.innerHTML = ''; openChat(u.uid, u.name); };
+        res.appendChild(d);
+      });
+    } catch (e) { console.log(e); }
+  }, 300);
+};
+
+/* ---- Conversation (live) ---- */
+function openChat(otherUid, otherName) {
+  cur = { id: [me.uid, otherUid].sort().join('_'), otherUid: otherUid, otherName: otherName };
+  $('convAv').textContent = initial(otherName);
+  $('convName').textContent = otherName;
+  subscribeMsgs();
+  show('conv');
+}
+function subscribeMsgs() {
+  if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
+  msgs = []; renderMsgs();
+  unsubMsgs = onSnapshot(query(collection(db, 'chats', cur.id, 'messages'), orderBy('at')),
+    function (snap) { msgs = snap.docs.map(function (d) { return d.data(); }); renderMsgs(); },
+    function () { unsubMsgs = null; /* chat not created yet */ });
+}
+function renderMsgs() {
+  const box = $('msgs');
+  box.innerHTML = msgs.map(function (x) {
+    return '<div class="bub ' + (me && x.from === me.uid ? 'me' : 'them') + '">' + esc(x.text) + '</div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+window.fbSend = async function () {
+  const inp = $('msgIn'), text = inp.value.trim();
+  if (!text || !me || !cur) return;
+  inp.value = '';
+  const members = [me.uid, cur.otherUid].sort(), names = {};
+  names[me.uid] = me.displayName || 'User'; names[cur.otherUid] = cur.otherName;
+  try {
+    await setDoc(doc(db, 'chats', cur.id), { members: members, names: names, lastMessage: text.slice(0, 100), lastAt: serverTimestamp() }, { merge: true });
+    await addDoc(collection(db, 'chats', cur.id, 'messages'), { from: me.uid, text: text, at: serverTimestamp() });
+    if (!unsubMsgs) subscribeMsgs();
+  } catch (e) { inp.value = text; alert('Error: ' + (e.code || e.message)); }
+};
+
+window.fbRender();
 </script>
 </body>
 </html>
