@@ -782,6 +782,8 @@ let db;
 try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
 catch (e) { db = getFirestore(app); }
 
+/* DEMO MODE: false = no age check, anyone can chat with anyone. Set to true (and publish firestore.rules.strict) before a public launch. */
+const AGE_RULES = false;
 let me = null, adultOk, myAdult = false, unsubChats = null, unsubMsgs = null, unsubBlocked = null;
 let chats = [], blocked = {}, cur = null, serverMsgs = [], localMsgs = [], searchTimer = null;
 const dlvSent = {}, rdSent = {};
@@ -814,7 +816,7 @@ onAuthStateChanged(auth, function (u) {
     getDoc(doc(db, 'users', u.uid)).then(function (sn) {
       const dd = sn.exists() ? sn.data() : {};
       myAdult = dd.adult === true;
-      adultOk = dd.ageOk === true || dd.adult === true;
+      adultOk = !AGE_RULES || dd.ageOk === true || dd.adult === true;
       window.fbRender();
     }).catch(function () { /* offline: do not block; the server still checks */ });
     listenBlocked(); listenChats();
@@ -951,7 +953,7 @@ window.fbSearch = function () {
     if (!q || !me || adultOk === false) { res.innerHTML = ''; return; }
     try {
       const snap = await getDocs(query(collection(db, 'users'), where('nameLower', '>=', q), where('nameLower', '<=', q + '\uf8ff'), limit(10)));
-      const people = snap.docs.map(function (d) { return d.data(); }).filter(function (u) { return u.uid !== me.uid && (u.ageOk === true || u.adult === true) && (u.adult === true) === myAdult && !blocked[u.uid]; });
+      const people = snap.docs.map(function (d) { return d.data(); }).filter(function (u) { return u.uid !== me.uid && (!AGE_RULES || ((u.ageOk === true || u.adult === true) && (u.adult === true) === myAdult)) && !blocked[u.uid]; });
       res.innerHTML = '';
       if (!people.length) { res.innerHTML = '<p class="note">' + esc(t('noPeople')) + '</p>'; return; }
       people.forEach(function (u) {
