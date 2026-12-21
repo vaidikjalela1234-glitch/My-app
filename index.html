@@ -1217,7 +1217,7 @@ async function smallImg(file, max, q) {
 }
 
 let feed = [], pendingImg = '', feedUid = null, npBack = 'posts', npMode = 'post';
-let stories = [], savedIds = {}, unsubSaved = null, sv = { list: [], i: 0, timer: null };
+let storyErr = '', stories = [], savedIds = {}, unsubSaved = null, sv = { list: [], i: 0, timer: null };
 window.fbPosts = function () {
   if (me) { feedUid = me.uid; loadStories(); }
   $('postLogin').style.display = me ? 'none' : 'block';
@@ -1243,7 +1243,8 @@ async function loadStories() {
   try {
     const snap = await getDocs(query(collection(db, 'stories'), where('at', '>', new Date(Date.now() - 864e5)), orderBy('at', 'desc'), limit(80)));
     stories = snap.docs.map(function (d) { const o = d.data(); o.id = d.id; return o; });
-  } catch (e) { console.log(e); stories = []; }
+    storyErr = '';
+  } catch (e) { console.log(e); stories = []; storyErr = e.code || e.message || 'error'; }
   renderRail();
 }
 function renderMine() {
@@ -1255,7 +1256,7 @@ function renderMine() {
   if (me) setAv(av, myName(), myProfile); else { av.style.backgroundImage = ''; av.textContent = '👤'; }
   el.querySelector('.nm').textContent = t('myStory');
   el.querySelector('.plus').onclick = function (ev) { ev.stopPropagation(); if (!me) { show('posts'); return; } window.fbNewPostOpen('home', 'story'); };
-  el.onclick = function () { if (!me) { show('posts'); return; } if (has) openStories(me.uid); else window.fbNewPostOpen('home', 'story'); };
+  el.onclick = function () { if (!me) { show('posts'); return; } if (!has && storyErr) { alert(t('loadFail') + ' (' + storyErr + ')'); return; } if (has) openStories(me.uid); else window.fbNewPostOpen('home', 'story'); };
 }
 window.fbMine = renderMine;
 function renderRail() {
