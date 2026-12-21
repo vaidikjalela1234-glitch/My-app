@@ -421,6 +421,13 @@
   </div>
 </div>
 
+<!-- One person's posts (opened from the story rail) -->
+<div id="userposts" class="screen">
+  <button class="back" data-i18n="back" onclick="show('home')"></button>
+  <div style="display:flex;align-items:center;gap:10px;margin:6px 0 12px"><div class="avatar" id="upAv"></div><h2 id="upName" style="margin:0"></h2></div>
+  <div id="upList"></div>
+</div>
+
 <!-- Profile -->
 <div id="profile" class="screen">
   <button class="back" data-i18n="back" onclick="show('posts')"></button>
@@ -1197,17 +1204,17 @@ function renderRail() {
     const av = d.querySelector('.avatar'), nm = d.querySelector('.nm');
     nm.textContent = (p.name || 'User').split(' ')[0]; setAv(av, p.name, null);
     getUser(p.uid).then(function (u) { if (u && u.name) nm.textContent = u.name.split(' ')[0]; setAv(av, (u && u.name) || p.name, u); });
-    d.onclick = function () { openProfile(p.uid); };
+    d.onclick = function () { openUserPosts(p.uid); };
     box.appendChild(d);
   });
 }
-function renderList(box, list) {
+function renderList(box, list, minimal) {
   box.innerHTML = '';
   const shown = list.filter(function (p) { return !blocked[p.uid]; });
   if (!shown.length) { box.innerHTML = '<p class="note">' + esc(t('noPosts')) + '</p>'; return; }
-  shown.forEach(function (p) { box.appendChild(postCard(p)); });
+  shown.forEach(function (p) { box.appendChild(postCard(p, minimal)); });
 }
-function postCard(p) {
+function postCard(p, minimal) {
   const mine = me && p.uid === me.uid;
   const card = document.createElement('div'); card.className = 'card post';
   card.innerHTML = '<div class="phead"><div class="avatar"></div><div><b class="pn"></b><small class="pt"></small></div></div>' +
@@ -1246,7 +1253,9 @@ function postCard(p) {
   };
   // delete (own) / report (others)
   const bx = card.querySelector('.bx');
-  if (mine) {
+  if (minimal) {
+    bx.remove(); card.querySelector('.phead').onclick = null; card.querySelector('.phead').style.cursor = 'default';
+  } else if (mine) {
     bx.textContent = t('deletePost');
     bx.onclick = function () {
       if (!confirm(t('delPostQ'))) return;
@@ -1318,6 +1327,18 @@ window.fbPostSend = async function () {
 };
 
 /* ---- Profile ---- */
+async function openUserPosts(uid) {
+  const u = (me && uid === me.uid) ? myProfile : await getUser(uid);
+  const name = (u && u.name) || 'User';
+  setAv($('upAv'), name, u); $('upName').textContent = name;
+  $('upList').innerHTML = '';
+  show('userposts');
+  try {
+    const snap = await getDocs(query(collection(db, 'posts'), where('uid', '==', uid), limit(30)));
+    const list = snap.docs.map(function (d) { const o = d.data(); o.id = d.id; return o; }).sort(function (a, b) { return tm(b.at) - tm(a.at); });
+    renderList($('upList'), list, true);
+  } catch (e) { console.log(e); $('upList').innerHTML = '<p class="note">' + esc(t('loadFail')) + '</p>'; }
+}
 window.fbProfileMe = function () { if (!me) { show('posts'); return; } openProfile(me.uid); };
 async function openProfile(uid) {
   const own = !!(me && uid === me.uid);
