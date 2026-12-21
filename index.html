@@ -52,9 +52,27 @@
   .topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
   .topbar .logo { font-weight: 700; font-size: 19px; color: #6d4aff; }
   .dots { border: 0; background: none; font-size: 26px; line-height: 1; padding: 4px 10px; cursor: pointer; color: inherit; }
-  #menu { display: none; position: absolute; right: 12px; top: 50px; background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.2); min-width: 220px; overflow: hidden; z-index: 6; }
-  #menu div { padding: 14px 16px; font-size: 16px; cursor: pointer; border-bottom: 1px solid #f0edff; }
-  #menu div:last-child { border-bottom: 0; }
+  #menu, #langMenu { display: none; position: absolute; right: 12px; top: 50px; background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.2); min-width: 220px; overflow: hidden; z-index: 6; }
+  #menu div, #langMenu div { padding: 14px 16px; font-size: 16px; cursor: pointer; border-bottom: 1px solid #f0edff; }
+  #menu div:last-child, #langMenu div:last-child { border-bottom: 0; }
+  #langMenu { min-width: 150px; right: 56px; }
+  .topbar .tb { display: flex; align-items: center; }
+  .topbar .ib { border: 0; background: none; font-size: 21px; line-height: 1; padding: 6px 8px; cursor: pointer; color: inherit; }
+  .homewrap { display: flex; gap: 10px; align-items: flex-start; }
+  .homemain { flex: 1; min-width: 0; }
+  .homemain .moods { gap: 6px; }
+  .homemain .mood { font-size: 28px; padding: 10px 0; }
+  .homemain .mood small { font-size: 11px; }
+  .homemain h1 { margin-top: 12px; }
+  #storyRail { width: 76px; flex-shrink: 0; background: #fff; border-radius: 22px; padding: 10px 4px; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; align-items: center; gap: 12px; position: sticky; top: 64px; max-height: calc(100vh - 160px); overflow-y: auto; margin-top: 12px; }
+  .st { text-align: center; font-size: 12px; width: 68px; cursor: pointer; }
+  .st .ring { width: 58px; height: 58px; border-radius: 50%; padding: 2px; background: linear-gradient(45deg,#f9a03c,#e1306c,#833ab4); margin: 0 auto 3px; box-sizing: border-box; }
+  .st .ring .avatar { width: 100%; height: 100%; border: 2px solid #fff; box-sizing: border-box; font-size: 22px; }
+  .st.add .ring { background: #ece8ff; }
+  .st.add .avatar { color: #6d4aff; font-size: 30px; font-weight: 700; }
+  .st .nm { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.dark #storyRail, body.dark #langMenu { background: #231f33; color: #eceaff; }
+  body.dark .st .ring .avatar { border-color: #231f33; }
   #menu div:active { background: #ece8ff; }
   .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0edff; gap: 10px; }
   .row:last-child { border-bottom: 0; }
@@ -172,7 +190,16 @@
 
 <div class="topbar">
   <span class="logo">My App</span>
-  <button class="dots" onclick="toggleMenu(event)" aria-label="menu">⋮</button>
+  <span class="tb">
+    <button class="ib" onclick="shareApp()" aria-label="share">📤</button>
+    <button class="ib" onclick="toggleLang(event)" aria-label="language">🌐</button>
+    <button class="dots" onclick="toggleMenu(event)" aria-label="menu">⋮</button>
+  </span>
+</div>
+<div id="langMenu">
+  <div onclick="pickLang('en')">English</div>
+  <div onclick="pickLang('gu')">ગુજરાતી</div>
+  <div onclick="pickLang('hi')">हिन्दी</div>
 </div>
 <div id="menu">
   <div data-i18n="menuProfile" onclick="document.getElementById('menu').style.display='none';window.fbProfileMe&&fbProfileMe()"></div>
@@ -185,6 +212,12 @@
 
 <!-- Home -->
 <div id="home" class="screen active">
+ <div class="homewrap">
+  <div id="storyRail">
+    <div class="st add" onclick="fbNewPostOpen('home')"><div class="ring"><div class="avatar">＋</div></div><span class="nm" data-i18n="addPost"></span></div>
+    <div id="railList" style="display:contents"></div>
+  </div>
+  <div class="homemain">
   <h1 id="hello"></h1>
   <div class="card">
     <b data-i18n="aiTitle"></b>
@@ -197,6 +230,15 @@
   </div>
   <h2 data-i18n="feelToday"></h2>
   <div class="moods" id="moods"></div>
+  <h2 data-i18n="navPosts"></h2>
+  <div class="card" id="homeLogin" style="display:none">
+    <p data-i18n="postLoginMsg"></p>
+    <button class="btn" data-i18n="signIn" onclick="fbToggleAuth()"></button>
+  </div>
+  <button class="back" data-i18n="refresh" onclick="fbRefreshFeed()" style="margin:0 0 6px"></button>
+  <div id="homeFeed"></div>
+  </div>
+ </div>
 </div>
 
 <!-- Feed -->
@@ -368,7 +410,7 @@
 
 <!-- New post -->
 <div id="newpost" class="screen">
-  <button class="back" data-i18n="back" onclick="show('posts')"></button>
+  <button class="back" data-i18n="back" onclick="fbNpBack()"></button>
   <h1 data-i18n="newPostTitle"></h1>
   <div class="card">
     <input type="file" id="npFile" accept="image/*" style="display:none" onchange="fbPickPhoto(this)">
@@ -466,7 +508,7 @@ var T = {
     priv2: 'You can delete your data any time from Settings.',
     privNote: 'This is a test version. The full privacy policy will be added before launch.',
     about1: 'My App, an app that adapts to your mood. Version 0.3 (test)',
-    navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
+    addPost: 'Add post', linkCopied: 'App link copied.', navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
     pickMood: 'Pick your mood',
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
@@ -497,7 +539,7 @@ var T = {
     priv2: 'તમે ગમે ત્યારે તમારો ડેટા સેટિંગ્સમાંથી કાઢી શકો છો.',
     privNote: 'આ ટેસ્ટ વર્ઝન છે. પૂરી ગોપનીયતા નીતિ લોન્ચ પહેલાં ઉમેરાશે.',
     about1: 'My App, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.3 (ટેસ્ટ)',
-    navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
+    addPost: 'પોસ્ટ ઉમેરો', linkCopied: 'એપની લિંક કૉપી થઈ.', navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
     pickMood: 'તમારો મૂડ પસંદ કરો',
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
@@ -528,7 +570,7 @@ var T = {
     priv2: 'आप कभी भी सेटिंग्स से अपना डेटा हटा सकते हैं।',
     privNote: 'यह टेस्ट वर्ज़न है। पूरी गोपनीयता नीति लॉन्च से पहले जोड़ी जाएगी।',
     about1: 'My App, आपके मूड के अनुसार चलने वाला ऐप। वर्ज़न 0.3 (टेस्ट)',
-    navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
+    addPost: 'पोस्ट जोड़ें', linkCopied: 'ऐप का लिंक कॉपी हुआ।', navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
     pickMood: 'अपना मूड चुनें',
     aiReply: 'AI अभी जुड़ा नहीं है। अगले चरण में हम इसे जोड़ेंगे। आपने लिखा: '
   }
@@ -626,7 +668,24 @@ function show(id) {
   if (id === 'posts' && window.fbPosts) window.fbPosts();
   window.scrollTo(0, 0);
 }
+function shareApp() {
+  var url = location.href.split('#')[0];
+  if (navigator.share) { navigator.share({ title: 'My App', url: url }).catch(function () {}); return; }
+  try { navigator.clipboard.writeText(url).then(function () { alert(t('linkCopied')); }); } catch (e) { prompt('', url); }
+}
+function toggleLang(ev) {
+  ev.stopPropagation();
+  var m = document.getElementById('langMenu');
+  document.getElementById('menu').style.display = 'none';
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+function pickLang(l) {
+  document.getElementById('langMenu').style.display = 'none';
+  document.getElementById('setLang').value = l;
+  saveSettings();
+}
 function toggleMenu(ev) {
+  document.getElementById('langMenu').style.display = 'none';
   ev.stopPropagation();
   var m = document.getElementById('menu');
   m.style.display = m.style.display === 'block' ? 'none' : 'block';
@@ -635,7 +694,7 @@ function go(id) {
   document.getElementById('menu').style.display = 'none';
   if (id === 'history') { renderHist(); show('history-screen'); } else show(id);
 }
-document.addEventListener('click', function () { document.getElementById('menu').style.display = 'none'; });
+document.addEventListener('click', function () { document.getElementById('menu').style.display = 'none'; document.getElementById('langMenu').style.display = 'none'; });
 
 /* ---------- Build moods and emoji grid ---------- */
 function buildMoods() {
@@ -921,8 +980,9 @@ window.fbRender = function () {
   if ($('posts')) {
     $('postLogin').style.display = me ? 'none' : 'block';
     $('postMain').style.display = me ? 'block' : 'none';
-    if (!me) feedUid = null;
-    else if ($('posts').classList.contains('active') && feedUid !== me.uid) { feedUid = me.uid; loadFeed(); }
+    $('homeLogin').style.display = me ? 'none' : 'block';
+    if (!me) { feedUid = null; feed = []; $('homeFeed').innerHTML = ''; $('feedList').innerHTML = ''; $('railList').innerHTML = ''; }
+    else if (feedUid !== me.uid) { feedUid = me.uid; loadFeed(); }
   }
 };
 
@@ -1109,7 +1169,7 @@ async function smallImg(file, max, q) {
   return out;
 }
 
-let feed = [], pendingImg = '', feedUid = null;
+let feed = [], pendingImg = '', feedUid = null, npBack = 'posts';
 window.fbPosts = function () {
   if (me) feedUid = me.uid;
   $('postLogin').style.display = me ? 'none' : 'block';
@@ -1121,8 +1181,25 @@ async function loadFeed() {
   try {
     const snap = await getDocs(query(collection(db, 'posts'), orderBy('at', 'desc'), limit(30)));
     feed = snap.docs.map(function (d) { const o = d.data(); o.id = d.id; return o; });
-    renderList(box, feed);
-  } catch (e) { console.log(e); if (!feed.length) box.innerHTML = '<p class="note">' + esc(t('loadFail')) + '</p>'; }
+    renderList(box, feed); renderList($('homeFeed'), feed); renderRail();
+  } catch (e) { console.log(e); if (!feed.length) { box.innerHTML = '<p class="note">' + esc(t('loadFail')) + '</p>'; $('homeFeed').innerHTML = box.innerHTML; } }
+}
+window.fbRefreshFeed = function () { if (me) loadFeed(); };
+function renderRail() {
+  const box = $('railList'); if (!box) return;
+  box.innerHTML = '';
+  const seen = {}; let n = 0;
+  feed.forEach(function (p) {
+    if (seen[p.uid] || blocked[p.uid] || n >= 12) return;
+    seen[p.uid] = 1; n++;
+    const d = document.createElement('div'); d.className = 'st';
+    d.innerHTML = '<div class="ring"><div class="avatar"></div></div><span class="nm"></span>';
+    const av = d.querySelector('.avatar'), nm = d.querySelector('.nm');
+    nm.textContent = (p.name || 'User').split(' ')[0]; setAv(av, p.name, null);
+    getUser(p.uid).then(function (u) { if (u && u.name) nm.textContent = u.name.split(' ')[0]; setAv(av, (u && u.name) || p.name, u); });
+    d.onclick = function () { openProfile(p.uid); };
+    box.appendChild(d);
+  });
 }
 function renderList(box, list) {
   box.innerHTML = '';
@@ -1216,7 +1293,9 @@ async function loadComments(p, box) {
 }
 
 /* ---- New post ---- */
-window.fbNewPostOpen = function () {
+window.fbNpBack = function () { show(npBack); };
+window.fbNewPostOpen = function (from) {
+  npBack = from === 'home' ? 'home' : 'posts';
   if (!me) { show('posts'); return; }
   pendingImg = ''; $('npPrev').style.display = 'none'; $('npCap').value = ''; $('npFile').value = '';
   show('newpost');
@@ -1232,7 +1311,8 @@ window.fbPostSend = async function () {
   const btn = $('npBtn'); btn.disabled = true;
   try {
     await addDoc(collection(db, 'posts'), { uid: me.uid, name: myName(), img: pendingImg, caption: $('npCap').value.trim().slice(0, 500), likedBy: [], at: serverTimestamp() });
-    pendingImg = ''; show('posts');
+    pendingImg = ''; show(npBack);
+    loadFeed();
   } catch (e) { alert(t('postFail') + ' (' + (e.code || e.message) + ')'); }
   btn.disabled = false;
 };
