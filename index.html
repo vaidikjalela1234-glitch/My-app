@@ -78,6 +78,23 @@
   body.inconv #nav, body.inconv .topbar { display: none; }
   /* ચેટ યાદી */
   .chatrow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; border-radius: 16px; margin-bottom: 10px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .avatar { background-size: cover; background-position: center; }
+  .avatar.big { width: 90px; height: 90px; font-size: 36px; margin: 8px auto; }
+  .post { padding: 0; overflow: hidden; }
+  .phead { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; }
+  .phead .avatar { width: 38px; height: 38px; font-size: 18px; }
+  .phead small { color: #8a86a8; display: block; }
+  .pimg { width: 100%; display: block; background: #eee; }
+  .pact { display: flex; gap: 6px; padding: 8px 10px; flex-wrap: wrap; }
+  .pact button { border: 0; background: #ece8ff; color: #4a3bb0; border-radius: 16px; padding: 6px 12px; font-size: 15px; cursor: pointer; }
+  .pact button.on { background: #ffd9e0; color: #c0153b; }
+  .pcap { padding: 0 12px 10px; font-size: 15px; word-wrap: break-word; }
+  .pcom { padding: 0 12px 12px; font-size: 14px; }
+  .crow { margin: 5px 0; word-wrap: break-word; }
+  .crow a { color: #c0153b; margin-left: 6px; cursor: pointer; font-size: 12px; }
+  .cin { display: flex; gap: 6px; margin-top: 8px; }
+  .cin input { flex: 1; }
+  body.dark .pact button { background: #3a3358; color: #d6ccff; }
   .avatar { width: 48px; height: 48px; border-radius: 50%; background: #ece8ff; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
   .chatrow .nm { font-weight: 600; }
   .chatrow .pv { font-size: 14px; color: #7a76a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62vw; }
@@ -158,6 +175,7 @@
   <button class="dots" onclick="toggleMenu(event)" aria-label="menu">⋮</button>
 </div>
 <div id="menu">
+  <div data-i18n="menuProfile" onclick="document.getElementById('menu').style.display='none';window.fbProfileMe&&fbProfileMe()"></div>
   <div data-i18n="menuHistory" onclick="go('history')"></div>
   <div data-i18n="menuSettings" onclick="go('settings')"></div>
   <div data-i18n="menuHelp" onclick="go('help')"></div>
@@ -330,7 +348,60 @@
   <button id="navHome" class="on" onclick="show('home')">🏠<small data-i18n="navHome"></small></button>
   <button id="navVideo" onclick="show('videos')">▶️<small data-i18n="navVideo"></small></button>
   <button id="navReels" onclick="openReels()">🎞️<small data-i18n="navReels"></small></button>
+  <button id="navPosts" onclick="show('posts')">📷<small data-i18n="navPosts"></small></button>
   <button id="navChat" onclick="show('chatlist')">💬<small data-i18n="navChat"></small></button>
+</div>
+
+<!-- Posts feed -->
+<div id="posts" class="screen">
+  <h1 data-i18n="navPosts"></h1>
+  <div class="card" id="postLogin">
+    <p data-i18n="postLoginMsg"></p>
+    <button class="btn" data-i18n="signIn" onclick="fbToggleAuth()"></button>
+  </div>
+  <div id="postMain" style="display:none">
+    <button class="btn" style="margin-top:0" data-i18n="newPost" onclick="fbNewPostOpen()"></button>
+    <button class="back" data-i18n="refresh" onclick="fbPosts()"></button>
+    <div id="feedList"></div>
+  </div>
+</div>
+
+<!-- New post -->
+<div id="newpost" class="screen">
+  <button class="back" data-i18n="back" onclick="show('posts')"></button>
+  <h1 data-i18n="newPostTitle"></h1>
+  <div class="card">
+    <input type="file" id="npFile" accept="image/*" style="display:none" onchange="fbPickPhoto(this)">
+    <button class="btn" style="margin-top:0;background:#ece8ff;color:#4a3bb0" data-i18n="choosePhoto" onclick="document.getElementById('npFile').click()"></button>
+    <img id="npPrev" class="pimg" style="display:none;margin-top:10px;border-radius:12px">
+    <textarea id="npCap" class="sbox" rows="3" maxlength="500" data-i18n-ph="captionPh" style="margin-top:10px"></textarea>
+    <button class="btn" id="npBtn" data-i18n="postBtn" onclick="fbPostSend()"></button>
+  </div>
+</div>
+
+<!-- Profile -->
+<div id="profile" class="screen">
+  <button class="back" data-i18n="back" onclick="show('posts')"></button>
+  <div style="text-align:center">
+    <div id="pfAv" class="avatar big"></div>
+    <input type="file" id="pfFile" accept="image/*" style="display:none" onchange="fbPfPhoto(this)">
+    <button class="back" id="pfChange" data-i18n="pfChange" onclick="document.getElementById('pfFile').click()"></button>
+  </div>
+  <div id="pfOwn" class="card">
+    <b data-i18n="pfName"></b>
+    <input type="text" id="pfName" class="sbox" maxlength="40">
+    <b data-i18n="pfBio" style="display:block;margin-top:10px"></b>
+    <textarea id="pfBio" class="sbox" rows="3" maxlength="200"></textarea>
+    <button class="btn" data-i18n="pfSave" onclick="fbPfSave()"></button>
+    <button class="btn" style="background:#ece8ff;color:#4a3bb0" data-i18n="newPost" onclick="fbNewPostOpen()"></button>
+  </div>
+  <div id="pfOther" class="card" style="display:none;text-align:center">
+    <h2 id="pfNameView" style="margin:0"></h2>
+    <p id="pfBioView" class="note"></p>
+    <button class="btn" id="pfChat" data-i18n="pfChat"></button>
+  </div>
+  <h2 data-i18n="pfPosts"></h2>
+  <div id="pfPosts"></div>
 </div>
 
 <!-- Blocked users -->
@@ -395,6 +466,7 @@ var T = {
     priv2: 'You can delete your data any time from Settings.',
     privNote: 'This is a test version. The full privacy policy will be added before launch.',
     about1: 'My App, an app that adapts to your mood. Version 0.3 (test)',
+    navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
     pickMood: 'Pick your mood',
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
@@ -425,6 +497,7 @@ var T = {
     priv2: 'તમે ગમે ત્યારે તમારો ડેટા સેટિંગ્સમાંથી કાઢી શકો છો.',
     privNote: 'આ ટેસ્ટ વર્ઝન છે. પૂરી ગોપનીયતા નીતિ લોન્ચ પહેલાં ઉમેરાશે.',
     about1: 'My App, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.3 (ટેસ્ટ)',
+    navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
     pickMood: 'તમારો મૂડ પસંદ કરો',
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
@@ -455,6 +528,7 @@ var T = {
     priv2: 'आप कभी भी सेटिंग्स से अपना डेटा हटा सकते हैं।',
     privNote: 'यह टेस्ट वर्ज़न है। पूरी गोपनीयता नीति लॉन्च से पहले जोड़ी जाएगी।',
     about1: 'My App, आपके मूड के अनुसार चलने वाला ऐप। वर्ज़न 0.3 (टेस्ट)',
+    navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
     pickMood: 'अपना मूड चुनें',
     aiReply: 'AI अभी जुड़ा नहीं है। अगले चरण में हम इसे जोड़ेंगे। आपने लिखा: '
   }
@@ -545,10 +619,11 @@ function show(id) {
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('inconv', id === 'conv');
   document.body.classList.toggle('inreels', id === 'reels');
-  var grp = (id === 'chatlist' || id === 'conv') ? 'Chat' : (id === 'reels') ? 'Reels' : (id === 'videos' || id === 'player') ? 'Video' : 'Home';
-  ['Home','Video','Reels','Chat'].forEach(function (n) { document.getElementById('nav' + n).classList.toggle('on', n === grp); });
+  var grp = (id === 'chatlist' || id === 'conv') ? 'Chat' : (id === 'reels') ? 'Reels' : (id === 'videos' || id === 'player') ? 'Video' : (id === 'posts' || id === 'newpost' || id === 'profile') ? 'Posts' : 'Home';
+  ['Home','Video','Reels','Posts','Chat'].forEach(function (n) { document.getElementById('nav' + n).classList.toggle('on', n === grp); });
   if (id === 'videos' && !vCount) startVideos();
   if (id === 'chatlist') renderChatList();
+  if (id === 'posts' && window.fbPosts) window.fbPosts();
   window.scrollTo(0, 0);
 }
 function toggleMenu(ev) {
@@ -767,7 +842,7 @@ applyAll();
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, addDoc, deleteDoc, collection, query, where, orderBy, limit, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, arrayUnion, arrayRemove, collection, query, where, orderBy, limit, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCuJlKL9fPX9pN5drNimeOKks8onv12NNg",
@@ -785,6 +860,7 @@ catch (e) { db = getFirestore(app); }
 
 /* DEMO MODE: false = no age check, anyone can chat with anyone. Set to true (and publish firestore.rules.strict) before a public launch. */
 const AGE_RULES = false;
+let myProfile = {};
 let me = null, adultOk, myAdult = false, unsubChats = null, unsubMsgs = null, unsubBlocked = null;
 let chats = [], blocked = {}, cur = null, serverMsgs = [], localMsgs = [], searchTimer = null;
 const dlvSent = {}, rdSent = {};
@@ -810,12 +886,15 @@ window.fbToggleAuth = async function () {
 };
 
 onAuthStateChanged(auth, function (u) {
-  me = u; adultOk = undefined; myAdult = false;
+  me = u; adultOk = undefined; myAdult = false; myProfile = {};
   if (u) {
     const name = u.displayName || 'User';
-    setDoc(doc(db, 'users', u.uid), { uid: u.uid, name: name, nameLower: name.toLowerCase(), photo: u.photoURL || '' }, { merge: true }).catch(function () {});
     getDoc(doc(db, 'users', u.uid)).then(function (sn) {
       const dd = sn.exists() ? sn.data() : {};
+      const base = { uid: u.uid, photo: u.photoURL || '' };
+      if (!dd.name) { base.name = name; base.nameLower = name.toLowerCase(); }
+      setDoc(doc(db, 'users', u.uid), base, { merge: true }).catch(function () {});
+      myProfile = Object.assign({}, dd, base);
       myAdult = dd.adult === true;
       adultOk = !AGE_RULES || dd.ageOk === true || dd.adult === true;
       window.fbRender();
@@ -839,6 +918,12 @@ window.fbRender = function () {
   updateBlockUi();
   $('cmReport').textContent = t('report');
   renderChats(); renderBlockedList(); netUpdate();
+  if ($('posts')) {
+    $('postLogin').style.display = me ? 'none' : 'block';
+    $('postMain').style.display = me ? 'block' : 'none';
+    if (!me) feedUid = null;
+    else if ($('posts').classList.contains('active') && feedUid !== me.uid) { feedUid = me.uid; loadFeed(); }
+  }
 };
 
 /* ---- Age check (date of birth is NOT saved; only ageOk and adult flags). 13+ can use; under-18 chat only with under-18, adults only with adults ---- */
@@ -976,6 +1061,224 @@ window.fbSearch = function () {
   }, 300);
 };
 
+
+/* ================= Profile + Posts ================= */
+function myName() { return (myProfile && myProfile.name) || (me && me.displayName) || 'User'; }
+const userCache = {};
+function getUser(uid) {
+  if (userCache[uid]) return userCache[uid];
+  userCache[uid] = getDoc(doc(db, 'users', uid)).then(function (sn) { return sn.exists() ? sn.data() : {}; }).catch(function () { delete userCache[uid]; return {}; });
+  return userCache[uid];
+}
+function setAv(el, name, u) {
+  const src = u && (u.avatar || u.photo);
+  if (src) { el.style.backgroundImage = 'url("' + String(src).replace(/"/g, '') + '")'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; el.textContent = ''; }
+  else { el.style.backgroundImage = ''; el.textContent = initial(name); }
+}
+function timeAgo(ts) {
+  const ms = ts && ts.toMillis ? ts.toMillis() : (ts || 0);
+  if (!ms) return t('justNow');
+  const m = Math.floor((Date.now() - ms) / 60000);
+  if (m < 1) return t('justNow');
+  if (m < 60) return m + ' m';
+  if (m < 1440) return Math.floor(m / 60) + ' h';
+  return Math.floor(m / 1440) + ' d';
+}
+function resizeImg(file, max, q) {
+  return new Promise(function (res, rej) {
+    const fr = new FileReader();
+    fr.onerror = rej;
+    fr.onload = function () {
+      const im = new Image();
+      im.onerror = rej;
+      im.onload = function () {
+        const k = Math.min(1, max / Math.max(im.width, im.height));
+        const w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        res(c.toDataURL('image/jpeg', q));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+async function smallImg(file, max, q) {
+  let out = await resizeImg(file, max, q);
+  if (out.length > 600000) out = await resizeImg(file, Math.round(max * 0.7), 0.5);
+  return out;
+}
+
+let feed = [], pendingImg = '', feedUid = null;
+window.fbPosts = function () {
+  if (me) feedUid = me.uid;
+  $('postLogin').style.display = me ? 'none' : 'block';
+  $('postMain').style.display = me ? 'block' : 'none';
+  if (me) loadFeed();
+};
+async function loadFeed() {
+  const box = $('feedList');
+  try {
+    const snap = await getDocs(query(collection(db, 'posts'), orderBy('at', 'desc'), limit(30)));
+    feed = snap.docs.map(function (d) { const o = d.data(); o.id = d.id; return o; });
+    renderList(box, feed);
+  } catch (e) { console.log(e); if (!feed.length) box.innerHTML = '<p class="note">' + esc(t('loadFail')) + '</p>'; }
+}
+function renderList(box, list) {
+  box.innerHTML = '';
+  const shown = list.filter(function (p) { return !blocked[p.uid]; });
+  if (!shown.length) { box.innerHTML = '<p class="note">' + esc(t('noPosts')) + '</p>'; return; }
+  shown.forEach(function (p) { box.appendChild(postCard(p)); });
+}
+function postCard(p) {
+  const mine = me && p.uid === me.uid;
+  const card = document.createElement('div'); card.className = 'card post';
+  card.innerHTML = '<div class="phead"><div class="avatar"></div><div><b class="pn"></b><small class="pt"></small></div></div>' +
+    '<img class="pimg"><div class="pact"><button class="bl"></button><button class="bc"></button><button class="bx"></button></div>' +
+    '<div class="pcap"><b class="pn2"></b> <span class="ptxt"></span></div><div class="pcom" style="display:none"></div>';
+  const nm = card.querySelector('.pn'); nm.textContent = p.name || 'User';
+  card.querySelector('.pn2').textContent = p.name || 'User';
+  card.querySelector('.pt').textContent = timeAgo(p.at);
+  card.querySelector('.ptxt').textContent = p.caption || '';
+  card.querySelector('.pimg').src = p.img;
+  const av = card.querySelector('.avatar'); setAv(av, p.name, null);
+  getUser(p.uid).then(function (u) { if (u && u.name) { nm.textContent = u.name; card.querySelector('.pn2').textContent = u.name; } setAv(av, (u && u.name) || p.name, u); });
+  card.querySelector('.phead').onclick = function () { openProfile(p.uid); };
+  // like
+  const bl = card.querySelector('.bl');
+  function paintLike() {
+    const arr = p.likedBy || [], on = !!(me && arr.indexOf(me.uid) >= 0);
+    bl.textContent = (on ? '❤️ ' : '🤍 ') + arr.length; bl.className = 'bl' + (on ? ' on' : '');
+  }
+  paintLike();
+  bl.onclick = function () {
+    if (!me) return;
+    const arr = p.likedBy || (p.likedBy = []), i = arr.indexOf(me.uid), had = i >= 0;
+    if (had) arr.splice(i, 1); else arr.push(me.uid);
+    paintLike();
+    updateDoc(doc(db, 'posts', p.id), { likedBy: had ? arrayRemove(me.uid) : arrayUnion(me.uid) }).catch(function () {
+      const j = arr.indexOf(me.uid); if (had) { if (j < 0) arr.push(me.uid); } else if (j >= 0) arr.splice(j, 1); paintLike();
+    });
+  };
+  // comments
+  const bc = card.querySelector('.bc'), cbox = card.querySelector('.pcom');
+  bc.textContent = t('commentsBtn');
+  bc.onclick = function () {
+    if (cbox.style.display === 'block') { cbox.style.display = 'none'; return; }
+    cbox.style.display = 'block'; loadComments(p, cbox);
+  };
+  // delete (own) / report (others)
+  const bx = card.querySelector('.bx');
+  if (mine) {
+    bx.textContent = t('deletePost');
+    bx.onclick = function () {
+      if (!confirm(t('delPostQ'))) return;
+      deleteDoc(doc(db, 'posts', p.id)).then(function () { feed = feed.filter(function (x) { return x.id !== p.id; }); card.remove(); }).catch(function () {});
+    };
+  } else {
+    bx.textContent = t('reportPost');
+    bx.onclick = function () {
+      if (!me || !confirm(t('reportPostQ'))) return;
+      addDoc(collection(db, 'reports'), { reporter: me.uid, reportedUid: p.uid, reportedName: p.name || '', postId: p.id, reason: 'post', at: serverTimestamp() })
+        .then(function () { alert(t('postReported')); }).catch(function () {});
+    };
+  }
+  return card;
+}
+async function loadComments(p, box) {
+  box.innerHTML = '';
+  const list = document.createElement('div'); box.appendChild(list);
+  function row(c) {
+    const r = document.createElement('div'); r.className = 'crow';
+    const b = document.createElement('b'); b.textContent = c.name || 'User';
+    r.appendChild(b); r.appendChild(document.createTextNode(' ' + c.text));
+    if (me && c.uid === me.uid && c.id) {
+      const a = document.createElement('a'); a.textContent = t('delComment');
+      a.onclick = function () { deleteDoc(doc(db, 'posts', p.id, 'comments', c.id)).then(function () { r.remove(); }).catch(function () {}); };
+      r.appendChild(a);
+    }
+    list.appendChild(r);
+  }
+  try {
+    const snap = await getDocs(query(collection(db, 'posts', p.id, 'comments'), orderBy('at', 'asc'), limit(50)));
+    snap.docs.forEach(function (d) { const o = d.data(); o.id = d.id; if (!blocked[o.uid]) row(o); });
+  } catch (e) { console.log(e); }
+  const f = document.createElement('div'); f.className = 'cin';
+  const inp = document.createElement('input'); inp.className = 'sbox'; inp.maxLength = 500; inp.placeholder = t('commentPh');
+  const btn = document.createElement('button'); btn.className = 'smallbtn'; btn.textContent = t('sendBtn');
+  function send() {
+    const text = inp.value.trim(); if (!text || !me) return; inp.value = '';
+    addDoc(collection(db, 'posts', p.id, 'comments'), { uid: me.uid, name: myName(), text: text, at: serverTimestamp() })
+      .then(function (ref) { row({ id: ref.id, uid: me.uid, name: myName(), text: text }); }).catch(function () { alert(t('postFail')); });
+  }
+  btn.onclick = send; inp.onkeydown = function (e) { if (e.key === 'Enter') send(); };
+  f.appendChild(inp); f.appendChild(btn); box.appendChild(f);
+}
+
+/* ---- New post ---- */
+window.fbNewPostOpen = function () {
+  if (!me) { show('posts'); return; }
+  pendingImg = ''; $('npPrev').style.display = 'none'; $('npCap').value = ''; $('npFile').value = '';
+  show('newpost');
+};
+window.fbPickPhoto = async function (inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  try { pendingImg = await smallImg(f, 900, 0.7); $('npPrev').src = pendingImg; $('npPrev').style.display = 'block'; }
+  catch (e) { pendingImg = ''; alert(t('imgFail')); }
+};
+window.fbPostSend = async function () {
+  if (!me) return;
+  if (!pendingImg) { alert(t('needPhoto')); return; }
+  const btn = $('npBtn'); btn.disabled = true;
+  try {
+    await addDoc(collection(db, 'posts'), { uid: me.uid, name: myName(), img: pendingImg, caption: $('npCap').value.trim().slice(0, 500), likedBy: [], at: serverTimestamp() });
+    pendingImg = ''; show('posts');
+  } catch (e) { alert(t('postFail') + ' (' + (e.code || e.message) + ')'); }
+  btn.disabled = false;
+};
+
+/* ---- Profile ---- */
+window.fbProfileMe = function () { if (!me) { show('posts'); return; } openProfile(me.uid); };
+async function openProfile(uid) {
+  const own = !!(me && uid === me.uid);
+  const u = own ? myProfile : await getUser(uid);
+  const name = (u && u.name) || (own ? myName() : 'User');
+  setAv($('pfAv'), name, u);
+  $('pfOwn').style.display = own ? 'block' : 'none';
+  $('pfOther').style.display = own ? 'none' : 'block';
+  $('pfChange').style.display = own ? 'inline-block' : 'none';
+  if (own) { $('pfName').value = name; $('pfBio').value = (u && u.bio) || ''; }
+  else {
+    $('pfNameView').textContent = name; $('pfBioView').textContent = (u && u.bio) || '';
+    $('pfChat').onclick = function () { openChat(uid, name); };
+  }
+  $('pfPosts').innerHTML = '';
+  show('profile');
+  try {
+    const snap = await getDocs(query(collection(db, 'posts'), where('uid', '==', uid), limit(30)));
+    const list = snap.docs.map(function (d) { const o = d.data(); o.id = d.id; return o; }).sort(function (a, b) { return tm(b.at) - tm(a.at); });
+    renderList($('pfPosts'), list);
+  } catch (e) { console.log(e); $('pfPosts').innerHTML = '<p class="note">' + esc(t('loadFail')) + '</p>'; }
+}
+window.fbPfSave = async function () {
+  if (!me) return;
+  const name = $('pfName').value.trim().slice(0, 40) || myName();
+  const bio = $('pfBio').value.trim().slice(0, 200);
+  try {
+    await setDoc(doc(db, 'users', me.uid), { name: name, nameLower: name.toLowerCase(), bio: bio }, { merge: true });
+    myProfile.name = name; myProfile.bio = bio; delete userCache[me.uid];
+    alert(t('pfSaved'));
+  } catch (e) { alert(t('postFail')); }
+};
+window.fbPfPhoto = async function (inp) {
+  const f = inp.files && inp.files[0]; if (!f || !me) return;
+  try {
+    const img = await smallImg(f, 240, 0.8);
+    await setDoc(doc(db, 'users', me.uid), { avatar: img }, { merge: true });
+    myProfile.avatar = img; delete userCache[me.uid]; setAv($('pfAv'), myName(), myProfile);
+  } catch (e) { alert(t('imgFail')); }
+};
+
 /* ---- Conversation (live, with ticks) ---- */
 function openChat(otherUid, otherName) {
   const id = [me.uid, otherUid].sort().join('_');
@@ -1044,7 +1347,7 @@ window.fbSend = function () {
   const msgRef = doc(collection(db, 'chats', chatId, 'messages'));
   const entry = { id: msgRef.id, from: me.uid, text: text, local: true };
   localMsgs.push(entry); renderMsgs();
-  const names = {}; names[me.uid] = me.displayName || 'User'; names[otherUid] = otherName;
+  const names = {}; names[me.uid] = myName(); names[otherUid] = otherName;
   const p1 = setDoc(doc(db, 'chats', chatId), { members: [me.uid, otherUid].sort(), names: names, lastMessage: text.slice(0, 100), lastFrom: me.uid, lastAt: serverTimestamp() }, { merge: true });
   const p2 = setDoc(msgRef, { from: me.uid, text: text, at: serverTimestamp() });
   Promise.all([p1, p2]).then(function () { ensureMsgSub(); }).catch(function (e) {
