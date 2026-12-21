@@ -72,6 +72,7 @@
   .svhead small { opacity: .8; }
   .svhead button { border: 0; background: none; color: #fff; font-size: 20px; cursor: pointer; }
   #svDel { margin-left: auto; }
+  #svAdd { border: 2px solid #fff !important; border-radius: 50%; width: 30px; height: 30px; padding: 0 !important; font-size: 22px !important; line-height: 24px; }
   #svTap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
   #svImg { max-width: 100%; max-height: 100%; }
   #svCap { position: absolute; bottom: 24px; left: 16px; right: 16px; color: #fff; text-align: center; font-size: 17px; text-shadow: 0 1px 4px #000; z-index: 2; }
@@ -85,7 +86,7 @@
   .st .ring .avatar { width: 100%; height: 100%; border: 2px solid #fff; box-sizing: border-box; font-size: 22px; }
   .st.add .ring { background: #d9d5ee; position: relative; }
   .st.add.has .ring { background: linear-gradient(45deg,#f9a03c,#e1306c,#833ab4); }
-  .st .plus { position: absolute; right: -3px; bottom: -3px; width: 21px; height: 21px; border-radius: 50%; background: #6d4aff; color: #fff; border: 2px solid #fff; font-size: 15px; line-height: 17px; text-align: center; font-weight: 700; box-sizing: border-box; }
+  .st .plus { position: absolute; right: -4px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%; background: #6d4aff; color: #fff; border: 2px solid #fff; font-size: 17px; line-height: 20px; text-align: center; font-weight: 700; box-sizing: border-box; }
   body.dark .st .plus { border-color: #231f33; }
   .st .nm { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   body.dark #storyRail, body.dark #langMenu { background: #231f33; color: #eceaff; }
@@ -457,7 +458,7 @@
 <!-- Story viewer -->
 <div id="storyView" style="display:none;position:fixed;inset:0;background:#000;z-index:30">
   <div id="svBars"></div>
-  <div class="svhead"><div class="avatar" id="svAv"></div><b id="svName" style="cursor:pointer"></b><small id="svTime"></small><button id="svDel">🗑</button><button onclick="fbStoryClose()">✕</button></div>
+  <div class="svhead"><div class="avatar" id="svAv"></div><b id="svName" style="cursor:pointer"></b><small id="svTime"></small><button id="svDel">🗑</button><button id="svAdd" aria-label="add">+</button><button onclick="fbStoryClose()">✕</button></div>
   <div id="svTap" onclick="fbStoryTap(event)"><img id="svImg"></div>
   <div id="svCap"></div>
 </div>
@@ -1489,6 +1490,8 @@ function showStory() {
   $('svName').onclick = function () { window.fbStoryClose(); openUserPosts(x.uid); };
   const mine = !!(me && x.uid === me.uid);
   $('svDel').style.display = mine ? 'inline-block' : 'none';
+  $('svAdd').style.display = mine ? 'inline-block' : 'none';
+  $('svAdd').onclick = function () { window.fbStoryClose(); window.fbNewPostOpen('home', 'story'); };
   $('svDel').onclick = function () {
     clearTimeout(sv.timer);
     if (!confirm(t('delPostQ'))) { showStory(); return; }
