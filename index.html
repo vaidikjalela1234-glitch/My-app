@@ -72,12 +72,15 @@
   .svhead small { opacity: .8; }
   .svhead button { border: 0; background: none; color: #fff; font-size: 20px; cursor: pointer; }
   #svDel { margin-left: auto; }
-  #svAct { position: absolute; right: 10px; bottom: 96px; display: flex; flex-direction: column; gap: 14px; z-index: 3; }
-  #svAct button { border: 0; background: rgba(0,0,0,.5); color: #fff; border-radius: 26px; padding: 10px 12px; font-size: 20px; min-width: 50px; cursor: pointer; }
+  #svAct { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 12px 8px 18px; background: linear-gradient(transparent, rgba(0,0,0,.65)); z-index: 3; }
+  #svAct button { border: 0; background: rgba(255,255,255,.16); color: #fff; border-radius: 26px; padding: 10px 14px; font-size: 20px; min-width: 64px; cursor: pointer; }
+  #svCom { display: none; position: absolute; left: 0; right: 0; bottom: 0; max-height: 65%; overflow-y: auto; background: #fff; color: #1c1b2e; border-radius: 18px 18px 0 0; padding: 12px 14px 18px; z-index: 5; }
+  #svCom .svch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  #svCom .svch button { border: 0; background: none; font-size: 20px; cursor: pointer; color: inherit; }
   #svAdd { border: 2px solid #fff !important; border-radius: 50%; width: 30px; height: 30px; padding: 0 !important; font-size: 22px !important; line-height: 24px; }
   #svTap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
   #svImg { max-width: 100%; max-height: 100%; }
-  #svCap { position: absolute; bottom: 24px; left: 16px; right: 16px; color: #fff; text-align: center; font-size: 17px; text-shadow: 0 1px 4px #000; z-index: 2; }
+  #svCap { position: absolute; bottom: 84px; left: 16px; right: 16px; color: #fff; text-align: center; font-size: 17px; text-shadow: 0 1px 4px #000; z-index: 2; }
   .homemain .moods { gap: 6px; }
   .homemain .mood { font-size: 28px; padding: 10px 0; }
   .homemain .mood small { font-size: 11px; }
@@ -463,7 +466,8 @@
   <div class="svhead"><div class="avatar" id="svAv"></div><b id="svName" style="cursor:pointer"></b><small id="svTime"></small><button id="svDel">🗑</button><button id="svAdd" aria-label="add">+</button><button onclick="fbStoryClose()">✕</button></div>
   <div id="svTap" onclick="fbStoryTap(event)"><img id="svImg"></div>
   <div id="svCap"></div>
-  <div id="svAct"><button id="svLike"></button><button id="svShare">📤</button><button id="svSave"></button></div>
+  <div id="svAct"><button id="svLike"></button><button id="svCmt">💬</button><button id="svShare">📤</button><button id="svSave"></button></div>
+  <div id="svCom"><div class="svch"><b data-i18n="commentsTitle"></b><button onclick="fbComClose()">✕</button></div><div id="svComBox"></div></div>
 </div>
 
 <!-- Profile -->
@@ -553,7 +557,7 @@ var T = {
     priv2: 'You can delete your data any time from Settings.',
     privNote: 'This is a test version. The full privacy policy will be added before launch.',
     about1: 'My App, an app that adapts to your mood. Version 0.3 (test)',
-    myStory: 'My story', addStory: 'Add story', menuSaved: '🔖 Saved posts', savedTitle: 'Saved posts', noSaved: 'You have not saved any posts.', storyTitle: 'New story', addPost: 'Add post', linkCopied: 'App link copied.', navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
+    commentsTitle: 'Comments', myStory: 'My story', addStory: 'Add story', menuSaved: '🔖 Saved posts', savedTitle: 'Saved posts', noSaved: 'You have not saved any posts.', storyTitle: 'New story', addPost: 'Add post', linkCopied: 'App link copied.', navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
     pickMood: 'Pick your mood',
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
@@ -584,7 +588,7 @@ var T = {
     priv2: 'તમે ગમે ત્યારે તમારો ડેટા સેટિંગ્સમાંથી કાઢી શકો છો.',
     privNote: 'આ ટેસ્ટ વર્ઝન છે. પૂરી ગોપનીયતા નીતિ લોન્ચ પહેલાં ઉમેરાશે.',
     about1: 'My App, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.3 (ટેસ્ટ)',
-    myStory: 'મારી સ્ટોરી', addStory: 'સ્ટોરી ઉમેરો', menuSaved: '🔖 સાચવેલી પોસ્ટ', savedTitle: 'સાચવેલી પોસ્ટ', noSaved: 'તમે કોઈ પોસ્ટ સાચવી નથી.', storyTitle: 'નવી સ્ટોરી', addPost: 'પોસ્ટ ઉમેરો', linkCopied: 'એપની લિંક કૉપી થઈ.', navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
+    commentsTitle: 'કૉમેન્ટ', myStory: 'મારી સ્ટોરી', addStory: 'સ્ટોરી ઉમેરો', menuSaved: '🔖 સાચવેલી પોસ્ટ', savedTitle: 'સાચવેલી પોસ્ટ', noSaved: 'તમે કોઈ પોસ્ટ સાચવી નથી.', storyTitle: 'નવી સ્ટોરી', addPost: 'પોસ્ટ ઉમેરો', linkCopied: 'એપની લિંક કૉપી થઈ.', navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
     pickMood: 'તમારો મૂડ પસંદ કરો',
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
@@ -615,7 +619,7 @@ var T = {
     priv2: 'आप कभी भी सेटिंग्स से अपना डेटा हटा सकते हैं।',
     privNote: 'यह टेस्ट वर्ज़न है। पूरी गोपनीयता नीति लॉन्च से पहले जोड़ी जाएगी।',
     about1: 'My App, आपके मूड के अनुसार चलने वाला ऐप। वर्ज़न 0.3 (टेस्ट)',
-    myStory: 'मेरी स्टोरी', addStory: 'स्टोरी जोड़ें', menuSaved: '🔖 सहेजी गई पोस्ट', savedTitle: 'सहेजी गई पोस्ट', noSaved: 'आपने कोई पोस्ट नहीं सहेजी।', storyTitle: 'नई स्टोरी', addPost: 'पोस्ट जोड़ें', linkCopied: 'ऐप का लिंक कॉपी हुआ।', navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
+    commentsTitle: 'कमेंट', myStory: 'मेरी स्टोरी', addStory: 'स्टोरी जोड़ें', menuSaved: '🔖 सहेजी गई पोस्ट', savedTitle: 'सहेजी गई पोस्ट', noSaved: 'आपने कोई पोस्ट नहीं सहेजी।', storyTitle: 'नई स्टोरी', addPost: 'पोस्ट जोड़ें', linkCopied: 'ऐप का लिंक कॉपी हुआ।', navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
     pickMood: 'अपना मूड चुनें',
     aiReply: 'AI अभी जुड़ा नहीं है। अगले चरण में हम इसे जोड़ेंगे। आपने लिखा: '
   }
@@ -1323,7 +1327,7 @@ function postCard(p, minimal) {
   };
   // comments
   const bc = card.querySelector('.bc'), cbox = card.querySelector('.pcom');
-  bc.textContent = t('commentsBtn'); if (col === 'stories') bc.style.display = 'none';
+  bc.textContent = t('commentsBtn');
   bc.onclick = function () {
     if (cbox.style.display === 'block') { cbox.style.display = 'none'; return; }
     cbox.style.display = 'block'; loadComments(p, cbox);
@@ -1371,13 +1375,13 @@ async function loadComments(p, box) {
     r.appendChild(b); r.appendChild(document.createTextNode(' ' + c.text));
     if (me && c.uid === me.uid && c.id) {
       const a = document.createElement('a'); a.textContent = t('delComment');
-      a.onclick = function () { deleteDoc(doc(db, 'posts', p.id, 'comments', c.id)).then(function () { r.remove(); }).catch(function () {}); };
+      a.onclick = function () { deleteDoc(doc(db, p.col || 'posts', p.id, 'comments', c.id)).then(function () { r.remove(); }).catch(function () {}); };
       r.appendChild(a);
     }
     list.appendChild(r);
   }
   try {
-    const snap = await getDocs(query(collection(db, 'posts', p.id, 'comments'), orderBy('at', 'asc'), limit(50)));
+    const snap = await getDocs(query(collection(db, p.col || 'posts', p.id, 'comments'), orderBy('at', 'asc'), limit(50)));
     snap.docs.forEach(function (d) { const o = d.data(); o.id = d.id; if (!blocked[o.uid]) row(o); });
   } catch (e) { console.log(e); }
   const f = document.createElement('div'); f.className = 'cin';
@@ -1385,7 +1389,7 @@ async function loadComments(p, box) {
   const btn = document.createElement('button'); btn.className = 'smallbtn'; btn.textContent = t('sendBtn');
   function send() {
     const text = inp.value.trim(); if (!text || !me) return; inp.value = '';
-    addDoc(collection(db, 'posts', p.id, 'comments'), { uid: me.uid, name: myName(), text: text, at: serverTimestamp() })
+    addDoc(collection(db, p.col || 'posts', p.id, 'comments'), { uid: me.uid, name: myName(), text: text, at: serverTimestamp() })
       .then(function (ref) { row({ id: ref.id, uid: me.uid, name: myName(), text: text }); }).catch(function () { alert(t('postFail')); });
   }
   btn.onclick = send; inp.onkeydown = function (e) { if (e.key === 'Enter') send(); };
@@ -1497,7 +1501,16 @@ function shareItem(x) {
   if (navigator.share) { navigator.share({ title: 'My App', text: txt, url: url }).catch(function () {}); }
   else { try { navigator.clipboard.writeText(url).then(function () { alert(t('linkCopied')); }); } catch (e) { prompt('', url); } }
 }
+function comClose() { sv.comOpen = false; $('svCom').style.display = 'none'; }
+window.fbComClose = function () { const was = sv.comOpen; comClose(); if (was && !sv.single) showStory(); };
+function openCom(x) {
+  clearTimeout(sv.timer); sv.comOpen = true;
+  $('svBars').querySelectorAll('i.cur b').forEach(function (b) { b.style.animationPlayState = 'paused'; });
+  $('svCom').style.display = 'block';
+  loadComments(x, $('svComBox'));
+}
 function bindActions(x) {
+  $('svCmt').onclick = function () { openCom(x); };
   const col = x.col || 'posts', skey = col === 'stories' ? 's_' + x.id : x.id;
   function paint() {
     const arr = x.likedBy || [], on = !!(me && arr.indexOf(me.uid) >= 0);
@@ -1523,7 +1536,7 @@ function bindActions(x) {
   };
 }
 function showStory() {
-  clearTimeout(sv.timer);
+  clearTimeout(sv.timer); comClose();
   const x = sv.list[sv.i];
   if (!x) { window.fbStoryClose(); return; }
   $('svImg').src = x.img; $('svCap').textContent = x.caption || '';
@@ -1549,12 +1562,13 @@ function showStory() {
   sv.timer = setTimeout(function () { sv.i++; showStory(); }, 5000);
 }
 window.fbStoryTap = function (ev) {
+  if (sv.comOpen) { window.fbComClose(); return; }
   if (sv.single) return;
   const w = $('svTap').getBoundingClientRect().width;
   if (ev.clientX < w / 3) sv.i = Math.max(0, sv.i - 1); else sv.i++;
   showStory();
 };
-window.fbStoryClose = function () { clearTimeout(sv.timer); $('storyView').style.display = 'none'; $('svImg').src = ''; };
+window.fbStoryClose = function () { clearTimeout(sv.timer); comClose(); $('storyView').style.display = 'none'; $('svImg').src = ''; };
 
 /* ---- Saved posts ---- */
 window.fbSavedOpen = async function () {
