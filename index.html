@@ -64,6 +64,7 @@
   .cptxt { flex: 1; color: #7a76a0; background: #f3f1ff; border-radius: 20px; padding: 11px 14px; font-size: 15px; }
   .cpico { font-size: 26px; }
   body.dark .cptxt { background: #3a3358; color: #b8b3d9; }
+  .st.seen .ring, .st.add.has.seen .ring { background: #d9d5ee; }
   .st.nostory .ring { background: #d9d5ee; }
   #svBars { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; gap: 4px; z-index: 2; }
   #svBars i { flex: 1; height: 3px; background: rgba(255,255,255,.35); border-radius: 2px; overflow: hidden; display: block; }
@@ -1261,10 +1262,20 @@ async function loadStories() {
   } catch (e) { console.log(e); stories = []; storyErr = e.code || e.message || 'error'; }
   renderRail();
 }
+let seenMap = null;
+function seenGet() {
+  if (!seenMap) {
+    try { seenMap = JSON.parse(localStorage.getItem('seenStories') || '{}'); } catch (e) { seenMap = {}; }
+    const old = Date.now() - 3 * 864e5; Object.keys(seenMap).forEach(function (k) { if (seenMap[k] < old) delete seenMap[k]; });
+  }
+  return seenMap;
+}
+function seenSet(id) { const m = seenGet(); m[id] = Date.now(); try { localStorage.setItem('seenStories', JSON.stringify(m)); } catch (e) {} }
+function allSeen(uid) { const m = seenGet(), l = stories.filter(function (x) { return x.uid === uid; }); return l.length > 0 && l.every(function (x) { return m[x.id]; }); }
 function renderMine() {
   const el = $('myStory'); if (!el) return;
   const has = !!(me && stories.some(function (x) { return x.uid === me.uid; }));
-  el.className = 'st add' + (has ? ' has' : '');
+  el.className = 'st add' + (has ? ' has' : '') + (has && allSeen(me.uid) ? ' seen' : '');
   el.innerHTML = '<div class="ring"><div class="avatar"></div><span class="plus">+</span></div><span class="nm"></span>';
   const av = el.querySelector('.avatar');
   if (me) setAv(av, myName(), myProfile); else { av.style.backgroundImage = ''; av.textContent = '👤'; }
@@ -1283,7 +1294,7 @@ function renderRail() {
   function add(uid, name, hasStory) {
     if (seen[uid] || blocked[uid] || n >= 14) return;
     seen[uid] = 1; n++;
-    const d = document.createElement('div'); d.className = 'st' + (hasStory ? '' : ' nostory');
+    const d = document.createElement('div'); d.className = 'st' + (hasStory ? (allSeen(uid) ? ' seen' : '') : ' nostory');
     d.innerHTML = '<div class="ring"><div class="avatar"></div></div><span class="nm"></span>';
     const av = d.querySelector('.avatar'), nm = d.querySelector('.nm');
     nm.textContent = (name || 'User').split(' ')[0]; setAv(av, name, null);
@@ -1547,6 +1558,7 @@ function showStory() {
   clearTimeout(sv.timer); comClose();
   const x = sv.list[sv.i];
   if (!x) { window.fbStoryClose(); return; }
+  if (!sv.single && x.col === 'stories') seenSet(x.id);
   $('svImg').src = x.img; $('svCap').textContent = x.caption || '';
   $('svName').textContent = x.name || 'User'; $('svTime').textContent = timeAgo(x.at);
   setAv($('svAv'), x.name, null);
@@ -1576,7 +1588,7 @@ window.fbStoryTap = function (ev) {
   if (ev.clientX < w / 3) sv.i = Math.max(0, sv.i - 1); else sv.i++;
   showStory();
 };
-window.fbStoryClose = function () { clearTimeout(sv.timer); comClose(); $('storyView').style.display = 'none'; $('svImg').src = ''; };
+window.fbStoryClose = function () { clearTimeout(sv.timer); comClose(); $('storyView').style.display = 'none'; $('svImg').src = ''; renderRail(); };
 
 /* ---- Saved posts ---- */
 window.fbSavedOpen = async function () {
