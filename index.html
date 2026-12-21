@@ -1218,7 +1218,7 @@ function postCard(p, minimal) {
   const mine = me && p.uid === me.uid;
   const card = document.createElement('div'); card.className = 'card post';
   card.innerHTML = '<div class="phead"><div class="avatar"></div><div><b class="pn"></b><small class="pt"></small></div></div>' +
-    '<img class="pimg"><div class="pact"><button class="bl"></button><button class="bc"></button><button class="bx"></button></div>' +
+    '<img class="pimg"><div class="pact"><button class="bl"></button><button class="bc"></button><button class="bs"></button><button class="bx"></button></div>' +
     '<div class="pcap"><b class="pn2"></b> <span class="ptxt"></span></div><div class="pcom" style="display:none"></div>';
   const nm = card.querySelector('.pn'); nm.textContent = p.name || 'User';
   card.querySelector('.pn2').textContent = p.name || 'User';
@@ -1253,9 +1253,14 @@ function postCard(p, minimal) {
   };
   // delete (own) / report (others)
   const bx = card.querySelector('.bx');
-  if (minimal) {
-    bx.remove(); card.querySelector('.phead').onclick = null; card.querySelector('.phead').style.cursor = 'default';
-  } else if (mine) {
+  if (minimal) { card.querySelector('.phead').onclick = null; card.querySelector('.phead').style.cursor = 'default'; }
+  const bs = card.querySelector('.bs'); bs.textContent = '📤';
+  bs.onclick = function () {
+    const url = location.href.split('#')[0], txt = (p.caption ? p.caption + ' - ' : '') + (p.name || '');
+    if (navigator.share) { navigator.share({ title: 'My App', text: txt, url: url }).catch(function () {}); }
+    else { try { navigator.clipboard.writeText(url).then(function () { alert(t('linkCopied')); }); } catch (e) { prompt('', url); } }
+  };
+  if (mine) {
     bx.textContent = t('deletePost');
     bx.onclick = function () {
       if (!confirm(t('delPostQ'))) return;
