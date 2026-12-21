@@ -60,6 +60,21 @@
   .topbar .ib { border: 0; background: none; font-size: 21px; line-height: 1; padding: 6px 8px; cursor: pointer; color: inherit; }
   .homewrap { display: flex; gap: 10px; align-items: flex-start; }
   .homemain { flex: 1; min-width: 0; }
+  .st.nostory .ring { background: #d9d5ee; }
+  #svBars { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; gap: 4px; z-index: 2; }
+  #svBars i { flex: 1; height: 3px; background: rgba(255,255,255,.35); border-radius: 2px; overflow: hidden; display: block; }
+  #svBars i b { display: block; height: 100%; width: 0; background: #fff; }
+  #svBars i.done b { width: 100%; }
+  #svBars i.cur b { animation: svfill 5s linear forwards; }
+  @keyframes svfill { from { width: 0; } to { width: 100%; } }
+  .svhead { position: absolute; top: 18px; left: 10px; right: 10px; display: flex; align-items: center; gap: 8px; color: #fff; z-index: 2; }
+  .svhead .avatar { width: 34px; height: 34px; font-size: 16px; }
+  .svhead small { opacity: .8; }
+  .svhead button { border: 0; background: none; color: #fff; font-size: 20px; cursor: pointer; }
+  #svDel { margin-left: auto; }
+  #svTap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #svImg { max-width: 100%; max-height: 100%; }
+  #svCap { position: absolute; bottom: 24px; left: 16px; right: 16px; color: #fff; text-align: center; font-size: 17px; text-shadow: 0 1px 4px #000; z-index: 2; }
   .homemain .moods { gap: 6px; }
   .homemain .mood { font-size: 28px; padding: 10px 0; }
   .homemain .mood small { font-size: 11px; }
@@ -203,6 +218,7 @@
 </div>
 <div id="menu">
   <div data-i18n="menuProfile" onclick="document.getElementById('menu').style.display='none';window.fbProfileMe&&fbProfileMe()"></div>
+  <div data-i18n="menuSaved" onclick="document.getElementById('menu').style.display='none';window.fbSavedOpen&&fbSavedOpen()"></div>
   <div data-i18n="menuHistory" onclick="go('history')"></div>
   <div data-i18n="menuSettings" onclick="go('settings')"></div>
   <div data-i18n="menuHelp" onclick="go('help')"></div>
@@ -214,7 +230,7 @@
 <div id="home" class="screen active">
  <div class="homewrap">
   <div id="storyRail">
-    <div class="st add" onclick="fbNewPostOpen('home')"><div class="ring"><div class="avatar">＋</div></div><span class="nm" data-i18n="addPost"></span></div>
+    <div class="st add" onclick="fbNewPostOpen('home','story')"><div class="ring"><div class="avatar">＋</div></div><span class="nm" data-i18n="addStory"></span></div>
     <div id="railList" style="display:contents"></div>
   </div>
   <div class="homemain">
@@ -235,6 +251,7 @@
     <p data-i18n="postLoginMsg"></p>
     <button class="btn" data-i18n="signIn" onclick="fbToggleAuth()"></button>
   </div>
+  <button class="btn" style="margin-top:0" data-i18n="newPost" onclick="fbNewPostOpen('home','post')"></button>
   <button class="back" data-i18n="refresh" onclick="fbRefreshFeed()" style="margin:0 0 6px"></button>
   <div id="homeFeed"></div>
   </div>
@@ -411,7 +428,7 @@
 <!-- New post -->
 <div id="newpost" class="screen">
   <button class="back" data-i18n="back" onclick="fbNpBack()"></button>
-  <h1 data-i18n="newPostTitle"></h1>
+  <h1 id="npTitle" data-i18n="newPostTitle"></h1>
   <div class="card">
     <input type="file" id="npFile" accept="image/*" style="display:none" onchange="fbPickPhoto(this)">
     <button class="btn" style="margin-top:0;background:#ece8ff;color:#4a3bb0" data-i18n="choosePhoto" onclick="document.getElementById('npFile').click()"></button>
@@ -426,6 +443,21 @@
   <button class="back" data-i18n="back" onclick="show('home')"></button>
   <div style="display:flex;align-items:center;gap:10px;margin:6px 0 12px"><div class="avatar" id="upAv"></div><h2 id="upName" style="margin:0"></h2></div>
   <div id="upList"></div>
+</div>
+
+<!-- Saved posts -->
+<div id="saved" class="screen">
+  <button class="back" data-i18n="back" onclick="show('home')"></button>
+  <h1 data-i18n="savedTitle"></h1>
+  <div id="savedList"></div>
+</div>
+
+<!-- Story viewer -->
+<div id="storyView" style="display:none;position:fixed;inset:0;background:#000;z-index:30">
+  <div id="svBars"></div>
+  <div class="svhead"><div class="avatar" id="svAv"></div><b id="svName" style="cursor:pointer"></b><small id="svTime"></small><button id="svDel">🗑</button><button onclick="fbStoryClose()">✕</button></div>
+  <div id="svTap" onclick="fbStoryTap(event)"><img id="svImg"></div>
+  <div id="svCap"></div>
 </div>
 
 <!-- Profile -->
@@ -515,7 +547,7 @@ var T = {
     priv2: 'You can delete your data any time from Settings.',
     privNote: 'This is a test version. The full privacy policy will be added before launch.',
     about1: 'My App, an app that adapts to your mood. Version 0.3 (test)',
-    addPost: 'Add post', linkCopied: 'App link copied.', navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
+    addStory: 'Add story', menuSaved: '🔖 Saved posts', savedTitle: 'Saved posts', noSaved: 'You have not saved any posts.', storyTitle: 'New story', addPost: 'Add post', linkCopied: 'App link copied.', navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
     pickMood: 'Pick your mood',
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
@@ -546,7 +578,7 @@ var T = {
     priv2: 'તમે ગમે ત્યારે તમારો ડેટા સેટિંગ્સમાંથી કાઢી શકો છો.',
     privNote: 'આ ટેસ્ટ વર્ઝન છે. પૂરી ગોપનીયતા નીતિ લોન્ચ પહેલાં ઉમેરાશે.',
     about1: 'My App, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.3 (ટેસ્ટ)',
-    addPost: 'પોસ્ટ ઉમેરો', linkCopied: 'એપની લિંક કૉપી થઈ.', navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
+    addStory: 'સ્ટોરી ઉમેરો', menuSaved: '🔖 સાચવેલી પોસ્ટ', savedTitle: 'સાચવેલી પોસ્ટ', noSaved: 'તમે કોઈ પોસ્ટ સાચવી નથી.', storyTitle: 'નવી સ્ટોરી', addPost: 'પોસ્ટ ઉમેરો', linkCopied: 'એપની લિંક કૉપી થઈ.', navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
     pickMood: 'તમારો મૂડ પસંદ કરો',
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
@@ -577,7 +609,7 @@ var T = {
     priv2: 'आप कभी भी सेटिंग्स से अपना डेटा हटा सकते हैं।',
     privNote: 'यह टेस्ट वर्ज़न है। पूरी गोपनीयता नीति लॉन्च से पहले जोड़ी जाएगी।',
     about1: 'My App, आपके मूड के अनुसार चलने वाला ऐप। वर्ज़न 0.3 (टेस्ट)',
-    addPost: 'पोस्ट जोड़ें', linkCopied: 'ऐप का लिंक कॉपी हुआ।', navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
+    addStory: 'स्टोरी जोड़ें', menuSaved: '🔖 सहेजी गई पोस्ट', savedTitle: 'सहेजी गई पोस्ट', noSaved: 'आपने कोई पोस्ट नहीं सहेजी।', storyTitle: 'नई स्टोरी', addPost: 'पोस्ट जोड़ें', linkCopied: 'ऐप का लिंक कॉपी हुआ।', navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
     pickMood: 'अपना मूड चुनें',
     aiReply: 'AI अभी जुड़ा नहीं है। अगले चरण में हम इसे जोड़ेंगे। आपने लिखा: '
   }
@@ -965,8 +997,9 @@ onAuthStateChanged(auth, function (u) {
       adultOk = !AGE_RULES || dd.ageOk === true || dd.adult === true;
       window.fbRender();
     }).catch(function () { /* offline: do not block; the server still checks */ });
-    listenBlocked(); listenChats();
+    listenBlocked(); listenChats(); listenSaved();
   } else {
+    if (unsubSaved) { unsubSaved(); unsubSaved = null; } savedIds = {};
     [unsubChats, unsubMsgs, unsubBlocked].forEach(function (f) { if (f) f(); });
     unsubChats = unsubMsgs = unsubBlocked = null;
     chats = []; blocked = {}; cur = null; serverMsgs = []; localMsgs = [];
@@ -988,8 +1021,8 @@ window.fbRender = function () {
     $('postLogin').style.display = me ? 'none' : 'block';
     $('postMain').style.display = me ? 'block' : 'none';
     $('homeLogin').style.display = me ? 'none' : 'block';
-    if (!me) { feedUid = null; feed = []; $('homeFeed').innerHTML = ''; $('feedList').innerHTML = ''; $('railList').innerHTML = ''; }
-    else if (feedUid !== me.uid) { feedUid = me.uid; loadFeed(); }
+    if (!me) { feedUid = null; feed = []; stories = []; $('homeFeed').innerHTML = ''; $('feedList').innerHTML = ''; $('railList').innerHTML = ''; }
+    else if (feedUid !== me.uid) { feedUid = me.uid; loadFeed(); loadStories(); }
   }
 };
 
@@ -1102,6 +1135,7 @@ function renderChats() {
     d.className = 'chatrow';
     d.innerHTML = '<div class="avatar">' + esc(initial(name)) + '</div><div><div class="nm">' + (blocked[oid] ? '🚫 ' : '') + esc(name) + '</div><div class="pv">' + esc(c.lastMessage || '') + '</div></div>';
     d.onclick = function () { openChat(oid, name); };
+    (function (el, nme) { getUser(oid).then(function (u) { if (u && (u.avatar || u.photo)) setAv(el.querySelector('.avatar'), nme, u); }); })(d, name);
     box.appendChild(d);
   });
 }
@@ -1121,6 +1155,7 @@ window.fbSearch = function () {
         const d = document.createElement('div');
         d.className = 'chatrow';
         d.innerHTML = '<div class="avatar">' + esc(initial(u.name)) + '</div><div class="nm">' + esc(u.name) + '</div><span class="chatgo">' + esc(t('startChat')) + '</span>';
+        if (u.avatar || u.photo) setAv(d.querySelector('.avatar'), u.name, u);
         d.onclick = function () { $('peopleQ').value = ''; res.innerHTML = ''; openChat(u.uid, u.name); };
         res.appendChild(d);
       });
@@ -1176,9 +1211,10 @@ async function smallImg(file, max, q) {
   return out;
 }
 
-let feed = [], pendingImg = '', feedUid = null, npBack = 'posts';
+let feed = [], pendingImg = '', feedUid = null, npBack = 'posts', npMode = 'post';
+let stories = [], savedIds = {}, unsubSaved = null, sv = { list: [], i: 0, timer: null };
 window.fbPosts = function () {
-  if (me) feedUid = me.uid;
+  if (me) { feedUid = me.uid; loadStories(); }
   $('postLogin').style.display = me ? 'none' : 'block';
   $('postMain').style.display = me ? 'block' : 'none';
   if (me) loadFeed();
@@ -1188,25 +1224,41 @@ async function loadFeed() {
   try {
     const snap = await getDocs(query(collection(db, 'posts'), orderBy('at', 'desc'), limit(30)));
     feed = snap.docs.map(function (d) { const o = d.data(); o.id = d.id; return o; });
-    renderList(box, feed); renderList($('homeFeed'), feed); renderRail();
+    renderList(box, feed); renderList($('homeFeed'), feed);
   } catch (e) { console.log(e); if (!feed.length) { box.innerHTML = '<p class="note">' + esc(t('loadFail')) + '</p>'; $('homeFeed').innerHTML = box.innerHTML; } }
 }
-window.fbRefreshFeed = function () { if (me) loadFeed(); };
+window.fbRefreshFeed = function () { if (me) { loadFeed(); loadStories(); } };
+function listenSaved() {
+  if (unsubSaved) unsubSaved();
+  unsubSaved = onSnapshot(collection(db, 'users', me.uid, 'saved'), function (snap) {
+    savedIds = {}; snap.docs.forEach(function (d) { savedIds[d.id] = 1; });
+  }, function (e) { console.log(e); });
+}
+async function loadStories() {
+  try {
+    const snap = await getDocs(query(collection(db, 'stories'), where('at', '>', new Date(Date.now() - 864e5)), orderBy('at', 'desc'), limit(80)));
+    stories = snap.docs.map(function (d) { const o = d.data(); o.id = d.id; return o; });
+  } catch (e) { console.log(e); stories = []; }
+  renderRail();
+}
 function renderRail() {
   const box = $('railList'); if (!box) return;
   box.innerHTML = '';
   const seen = {}; let n = 0;
-  feed.forEach(function (p) {
-    if (seen[p.uid] || blocked[p.uid] || n >= 12) return;
-    seen[p.uid] = 1; n++;
-    const d = document.createElement('div'); d.className = 'st';
+  function add(uid, name, hasStory) {
+    if (seen[uid] || blocked[uid] || n >= 14) return;
+    seen[uid] = 1; n++;
+    const d = document.createElement('div'); d.className = 'st' + (hasStory ? '' : ' nostory');
     d.innerHTML = '<div class="ring"><div class="avatar"></div></div><span class="nm"></span>';
     const av = d.querySelector('.avatar'), nm = d.querySelector('.nm');
-    nm.textContent = (p.name || 'User').split(' ')[0]; setAv(av, p.name, null);
-    getUser(p.uid).then(function (u) { if (u && u.name) nm.textContent = u.name.split(' ')[0]; setAv(av, (u && u.name) || p.name, u); });
-    d.onclick = function () { openUserPosts(p.uid); };
+    nm.textContent = (name || 'User').split(' ')[0]; setAv(av, name, null);
+    getUser(uid).then(function (u) { if (u && u.name) nm.textContent = u.name.split(' ')[0]; setAv(av, (u && u.name) || name, u); });
+    d.onclick = function () { if (hasStory) openStories(uid); else openUserPosts(uid); };
     box.appendChild(d);
-  });
+  }
+  if (me) stories.forEach(function (x) { if (x.uid === me.uid) add(x.uid, x.name, true); });
+  stories.forEach(function (x) { add(x.uid, x.name, true); });
+  feed.forEach(function (p) { add(p.uid, p.name, false); });
 }
 function renderList(box, list, minimal) {
   box.innerHTML = '';
@@ -1218,7 +1270,7 @@ function postCard(p, minimal) {
   const mine = me && p.uid === me.uid;
   const card = document.createElement('div'); card.className = 'card post';
   card.innerHTML = '<div class="phead"><div class="avatar"></div><div><b class="pn"></b><small class="pt"></small></div></div>' +
-    '<img class="pimg"><div class="pact"><button class="bl"></button><button class="bc"></button><button class="bs"></button><button class="bx"></button></div>' +
+    '<img class="pimg"><div class="pact"><button class="bl"></button><button class="bc"></button><button class="bs"></button><button class="bk"></button><button class="bx"></button></div>' +
     '<div class="pcap"><b class="pn2"></b> <span class="ptxt"></span></div><div class="pcom" style="display:none"></div>';
   const nm = card.querySelector('.pn'); nm.textContent = p.name || 'User';
   card.querySelector('.pn2').textContent = p.name || 'User';
@@ -1259,6 +1311,15 @@ function postCard(p, minimal) {
     const url = location.href.split('#')[0], txt = (p.caption ? p.caption + ' - ' : '') + (p.name || '');
     if (navigator.share) { navigator.share({ title: 'My App', text: txt, url: url }).catch(function () {}); }
     else { try { navigator.clipboard.writeText(url).then(function () { alert(t('linkCopied')); }); } catch (e) { prompt('', url); } }
+  };
+  const bk = card.querySelector('.bk');
+  function paintSave() { const on = !!savedIds[p.id]; bk.textContent = on ? '🔖 ✓' : '🔖'; bk.className = 'bk' + (on ? ' on' : ''); }
+  paintSave();
+  bk.onclick = function () {
+    if (!me) return;
+    const ref = doc(db, 'users', me.uid, 'saved', p.id);
+    if (savedIds[p.id]) { delete savedIds[p.id]; paintSave(); deleteDoc(ref).catch(function () { savedIds[p.id] = 1; paintSave(); }); }
+    else { savedIds[p.id] = 1; paintSave(); setDoc(ref, { postId: p.id, at: serverTimestamp() }).catch(function () { delete savedIds[p.id]; paintSave(); }); }
   };
   if (mine) {
     bx.textContent = t('deletePost');
@@ -1308,8 +1369,9 @@ async function loadComments(p, box) {
 
 /* ---- New post ---- */
 window.fbNpBack = function () { show(npBack); };
-window.fbNewPostOpen = function (from) {
-  npBack = from === 'home' ? 'home' : 'posts';
+window.fbNewPostOpen = function (from, mode) {
+  npBack = from === 'home' ? 'home' : 'posts'; npMode = mode === 'story' ? 'story' : 'post';
+  $('npTitle').textContent = t(npMode === 'story' ? 'storyTitle' : 'newPostTitle');
   if (!me) { show('posts'); return; }
   pendingImg = ''; $('npPrev').style.display = 'none'; $('npCap').value = ''; $('npFile').value = '';
   show('newpost');
@@ -1324,9 +1386,14 @@ window.fbPostSend = async function () {
   if (!pendingImg) { alert(t('needPhoto')); return; }
   const btn = $('npBtn'); btn.disabled = true;
   try {
-    await addDoc(collection(db, 'posts'), { uid: me.uid, name: myName(), img: pendingImg, caption: $('npCap').value.trim().slice(0, 500), likedBy: [], at: serverTimestamp() });
-    pendingImg = ''; show(npBack);
-    loadFeed();
+    if (npMode === 'story') {
+      await addDoc(collection(db, 'stories'), { uid: me.uid, name: myName(), img: pendingImg, caption: $('npCap').value.trim().slice(0, 300), at: serverTimestamp() });
+      pendingImg = ''; show(npBack); loadStories();
+    } else {
+      await addDoc(collection(db, 'posts'), { uid: me.uid, name: myName(), img: pendingImg, caption: $('npCap').value.trim().slice(0, 500), likedBy: [], at: serverTimestamp() });
+      pendingImg = ''; show(npBack);
+      loadFeed();
+    }
   } catch (e) { alert(t('postFail') + ' (' + (e.code || e.message) + ')'); }
   btn.disabled = false;
 };
@@ -1385,12 +1452,67 @@ window.fbPfPhoto = async function (inp) {
   } catch (e) { alert(t('imgFail')); }
 };
 
+
+/* ---- Stories (visible for 24 hours) ---- */
+function openStories(uid) {
+  const list = stories.filter(function (x) { return x.uid === uid; }).sort(function (a, b) { return tm(a.at) - tm(b.at); });
+  if (!list.length) { openUserPosts(uid); return; }
+  sv = { list: list, i: 0, timer: null };
+  $('storyView').style.display = 'block';
+  showStory();
+}
+function showStory() {
+  clearTimeout(sv.timer);
+  const x = sv.list[sv.i];
+  if (!x) { window.fbStoryClose(); return; }
+  $('svImg').src = x.img; $('svCap').textContent = x.caption || '';
+  $('svName').textContent = x.name || 'User'; $('svTime').textContent = timeAgo(x.at);
+  setAv($('svAv'), x.name, null);
+  getUser(x.uid).then(function (u) { if (sv.list[sv.i] === x) { if (u && u.name) $('svName').textContent = u.name; setAv($('svAv'), (u && u.name) || x.name, u); } });
+  $('svName').onclick = function () { window.fbStoryClose(); openUserPosts(x.uid); };
+  const mine = !!(me && x.uid === me.uid);
+  $('svDel').style.display = mine ? 'inline-block' : 'none';
+  $('svDel').onclick = function () {
+    clearTimeout(sv.timer);
+    if (!confirm(t('delPostQ'))) { showStory(); return; }
+    deleteDoc(doc(db, 'stories', x.id)).catch(function () {});
+    stories = stories.filter(function (y) { return y.id !== x.id; });
+    sv.list.splice(sv.i, 1); renderRail(); showStory();
+  };
+  let bars = ''; sv.list.forEach(function (_, k) { bars += '<i class="' + (k < sv.i ? 'done' : k === sv.i ? 'cur' : '') + '"><b></b></i>'; });
+  $('svBars').innerHTML = bars;
+  sv.timer = setTimeout(function () { sv.i++; showStory(); }, 5000);
+}
+window.fbStoryTap = function (ev) {
+  const w = $('svTap').getBoundingClientRect().width;
+  if (ev.clientX < w / 3) sv.i = Math.max(0, sv.i - 1); else sv.i++;
+  showStory();
+};
+window.fbStoryClose = function () { clearTimeout(sv.timer); $('storyView').style.display = 'none'; $('svImg').src = ''; };
+
+/* ---- Saved posts ---- */
+window.fbSavedOpen = async function () {
+  if (!me) { show('posts'); return; }
+  const box = $('savedList'); box.innerHTML = '';
+  show('saved');
+  const ids = Object.keys(savedIds).slice(0, 30);
+  if (!ids.length) { box.innerHTML = '<p class="note">' + esc(t('noSaved')) + '</p>'; return; }
+  const list = [];
+  for (const id of ids) {
+    try { const sn = await getDoc(doc(db, 'posts', id)); if (sn.exists()) { const o = sn.data(); o.id = sn.id; list.push(o); } } catch (e) { console.log(e); }
+  }
+  list.sort(function (a, b) { return tm(b.at) - tm(a.at); });
+  renderList(box, list, true);
+  if (!list.length) box.innerHTML = '<p class="note">' + esc(t('noSaved')) + '</p>';
+};
+
 /* ---- Conversation (live, with ticks) ---- */
 function openChat(otherUid, otherName) {
   const id = [me.uid, otherUid].sort().join('_');
   if (!cur || cur.id !== id) { serverMsgs = []; localMsgs = []; if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; } }
   cur = { id: id, otherUid: otherUid, otherName: otherName };
-  $('convAv').textContent = initial(otherName);
+  $('convAv').textContent = initial(otherName); $('convAv').style.backgroundImage = '';
+  getUser(otherUid).then(function (u) { if (cur && cur.otherUid === otherUid) setAv($('convAv'), otherName, u); });
   $('convName').textContent = otherName;
   ensureMsgSub(); renderMsgs(); updateBlockUi();
   show('conv');
