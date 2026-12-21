@@ -83,8 +83,10 @@
   .st { text-align: center; font-size: 12px; width: 68px; cursor: pointer; }
   .st .ring { width: 58px; height: 58px; border-radius: 50%; padding: 2px; background: linear-gradient(45deg,#f9a03c,#e1306c,#833ab4); margin: 0 auto 3px; box-sizing: border-box; }
   .st .ring .avatar { width: 100%; height: 100%; border: 2px solid #fff; box-sizing: border-box; font-size: 22px; }
-  .st.add .ring { background: #ece8ff; }
-  .st.add .avatar { color: #6d4aff; font-size: 30px; font-weight: 700; }
+  .st.add .ring { background: #d9d5ee; position: relative; }
+  .st.add.has .ring { background: linear-gradient(45deg,#f9a03c,#e1306c,#833ab4); }
+  .st .plus { position: absolute; right: -3px; bottom: -3px; width: 21px; height: 21px; border-radius: 50%; background: #6d4aff; color: #fff; border: 2px solid #fff; font-size: 15px; line-height: 17px; text-align: center; font-weight: 700; box-sizing: border-box; }
+  body.dark .st .plus { border-color: #231f33; }
   .st .nm { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   body.dark #storyRail, body.dark #langMenu { background: #231f33; color: #eceaff; }
   body.dark .st .ring .avatar { border-color: #231f33; }
@@ -230,7 +232,7 @@
 <div id="home" class="screen active">
  <div class="homewrap">
   <div id="storyRail">
-    <div class="st add" onclick="fbNewPostOpen('home','story')"><div class="ring"><div class="avatar">＋</div></div><span class="nm" data-i18n="addStory"></span></div>
+    <div class="st add" id="myStory"></div>
     <div id="railList" style="display:contents"></div>
   </div>
   <div class="homemain">
@@ -547,7 +549,7 @@ var T = {
     priv2: 'You can delete your data any time from Settings.',
     privNote: 'This is a test version. The full privacy policy will be added before launch.',
     about1: 'My App, an app that adapts to your mood. Version 0.3 (test)',
-    addStory: 'Add story', menuSaved: '🔖 Saved posts', savedTitle: 'Saved posts', noSaved: 'You have not saved any posts.', storyTitle: 'New story', addPost: 'Add post', linkCopied: 'App link copied.', navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
+    myStory: 'My story', addStory: 'Add story', menuSaved: '🔖 Saved posts', savedTitle: 'Saved posts', noSaved: 'You have not saved any posts.', storyTitle: 'New story', addPost: 'Add post', linkCopied: 'App link copied.', navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
     pickMood: 'Pick your mood',
     aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
   },
@@ -578,7 +580,7 @@ var T = {
     priv2: 'તમે ગમે ત્યારે તમારો ડેટા સેટિંગ્સમાંથી કાઢી શકો છો.',
     privNote: 'આ ટેસ્ટ વર્ઝન છે. પૂરી ગોપનીયતા નીતિ લોન્ચ પહેલાં ઉમેરાશે.',
     about1: 'My App, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.3 (ટેસ્ટ)',
-    addStory: 'સ્ટોરી ઉમેરો', menuSaved: '🔖 સાચવેલી પોસ્ટ', savedTitle: 'સાચવેલી પોસ્ટ', noSaved: 'તમે કોઈ પોસ્ટ સાચવી નથી.', storyTitle: 'નવી સ્ટોરી', addPost: 'પોસ્ટ ઉમેરો', linkCopied: 'એપની લિંક કૉપી થઈ.', navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
+    myStory: 'મારી સ્ટોરી', addStory: 'સ્ટોરી ઉમેરો', menuSaved: '🔖 સાચવેલી પોસ્ટ', savedTitle: 'સાચવેલી પોસ્ટ', noSaved: 'તમે કોઈ પોસ્ટ સાચવી નથી.', storyTitle: 'નવી સ્ટોરી', addPost: 'પોસ્ટ ઉમેરો', linkCopied: 'એપની લિંક કૉપી થઈ.', navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
     pickMood: 'તમારો મૂડ પસંદ કરો',
     aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
   },
@@ -609,7 +611,7 @@ var T = {
     priv2: 'आप कभी भी सेटिंग्स से अपना डेटा हटा सकते हैं।',
     privNote: 'यह टेस्ट वर्ज़न है। पूरी गोपनीयता नीति लॉन्च से पहले जोड़ी जाएगी।',
     about1: 'My App, आपके मूड के अनुसार चलने वाला ऐप। वर्ज़न 0.3 (टेस्ट)',
-    addStory: 'स्टोरी जोड़ें', menuSaved: '🔖 सहेजी गई पोस्ट', savedTitle: 'सहेजी गई पोस्ट', noSaved: 'आपने कोई पोस्ट नहीं सहेजी।', storyTitle: 'नई स्टोरी', addPost: 'पोस्ट जोड़ें', linkCopied: 'ऐप का लिंक कॉपी हुआ।', navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
+    myStory: 'मेरी स्टोरी', addStory: 'स्टोरी जोड़ें', menuSaved: '🔖 सहेजी गई पोस्ट', savedTitle: 'सहेजी गई पोस्ट', noSaved: 'आपने कोई पोस्ट नहीं सहेजी।', storyTitle: 'नई स्टोरी', addPost: 'पोस्ट जोड़ें', linkCopied: 'ऐप का लिंक कॉपी हुआ।', navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
     pickMood: 'अपना मूड चुनें',
     aiReply: 'AI अभी जुड़ा नहीं है। अगले चरण में हम इसे जोड़ेंगे। आपने लिखा: '
   }
@@ -901,6 +903,7 @@ function applyAll() {
   document.getElementById('setNotif').checked = st.notif;
   document.getElementById('setSaveHist').checked = st.saveHist;
   buildMoods(); renderHist(); renderChatList();
+  if (window.fbMine) window.fbMine();
   if (vCount) startVideos();
   if (curMood) document.getElementById('moodChip').textContent = curMood + ' ' + moodName(curMood) + ' ▾';
 }
@@ -1017,6 +1020,7 @@ window.fbRender = function () {
   updateBlockUi();
   $('cmReport').textContent = t('report');
   renderChats(); renderBlockedList(); netUpdate();
+  renderMine();
   if ($('posts')) {
     $('postLogin').style.display = me ? 'none' : 'block';
     $('postMain').style.display = me ? 'block' : 'none';
@@ -1241,10 +1245,24 @@ async function loadStories() {
   } catch (e) { console.log(e); stories = []; }
   renderRail();
 }
+function renderMine() {
+  const el = $('myStory'); if (!el) return;
+  const has = !!(me && stories.some(function (x) { return x.uid === me.uid; }));
+  el.className = 'st add' + (has ? ' has' : '');
+  el.innerHTML = '<div class="ring"><div class="avatar"></div><span class="plus">+</span></div><span class="nm"></span>';
+  const av = el.querySelector('.avatar');
+  if (me) setAv(av, myName(), myProfile); else { av.style.backgroundImage = ''; av.textContent = '👤'; }
+  el.querySelector('.nm').textContent = t('myStory');
+  el.querySelector('.plus').onclick = function (ev) { ev.stopPropagation(); if (!me) { show('posts'); return; } window.fbNewPostOpen('home', 'story'); };
+  el.onclick = function () { if (!me) { show('posts'); return; } if (has) openStories(me.uid); else window.fbNewPostOpen('home', 'story'); };
+}
+window.fbMine = renderMine;
 function renderRail() {
   const box = $('railList'); if (!box) return;
   box.innerHTML = '';
+  renderMine();
   const seen = {}; let n = 0;
+  if (me) seen[me.uid] = 1;
   function add(uid, name, hasStory) {
     if (seen[uid] || blocked[uid] || n >= 14) return;
     seen[uid] = 1; n++;
@@ -1256,7 +1274,6 @@ function renderRail() {
     d.onclick = function () { if (hasStory) openStories(uid); else openUserPosts(uid); };
     box.appendChild(d);
   }
-  if (me) stories.forEach(function (x) { if (x.uid === me.uid) add(x.uid, x.name, true); });
   stories.forEach(function (x) { add(x.uid, x.name, true); });
   feed.forEach(function (p) { add(p.uid, p.name, false); });
 }
@@ -1439,7 +1456,7 @@ window.fbPfSave = async function () {
   const bio = $('pfBio').value.trim().slice(0, 200);
   try {
     await setDoc(doc(db, 'users', me.uid), { name: name, nameLower: name.toLowerCase(), bio: bio }, { merge: true });
-    myProfile.name = name; myProfile.bio = bio; delete userCache[me.uid];
+    myProfile.name = name; myProfile.bio = bio; delete userCache[me.uid]; renderMine();
     alert(t('pfSaved'));
   } catch (e) { alert(t('postFail')); }
 };
@@ -1448,7 +1465,7 @@ window.fbPfPhoto = async function (inp) {
   try {
     const img = await smallImg(f, 240, 0.8);
     await setDoc(doc(db, 'users', me.uid), { avatar: img }, { merge: true });
-    myProfile.avatar = img; delete userCache[me.uid]; setAv($('pfAv'), myName(), myProfile);
+    myProfile.avatar = img; delete userCache[me.uid]; setAv($('pfAv'), myName(), myProfile); renderMine();
   } catch (e) { alert(t('imgFail')); }
 };
 
