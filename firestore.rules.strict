@@ -72,6 +72,10 @@ service cloud.firestore {
                     && request.resource.data.img.size() < 800000
                     && request.resource.data.caption is string
                     && request.resource.data.caption.size() <= 300;
+      allow update: if request.auth != null
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likedBy'])
+                    && request.resource.data.likedBy.toSet().difference(resource.data.get('likedBy', []).toSet()).hasOnly([request.auth.uid])
+                    && resource.data.get('likedBy', []).toSet().difference(request.resource.data.likedBy.toSet()).hasOnly([request.auth.uid]);
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
 
