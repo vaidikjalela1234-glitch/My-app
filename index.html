@@ -490,7 +490,8 @@
 <!-- Profile -->
 <div id="profile" class="screen">
   <button class="back" data-i18n="back" onclick="show('posts')"></button>
-  <div style="text-align:center">
+  <div style="text-align:center;position:relative">
+    <button class="smallbtn" id="pfEditTop" style="display:none;position:absolute;right:0;top:10px" onclick="fbPfEdit()">✏️ <span data-i18n="editProfile"></span></button>
     <div id="pfAv" class="avatar big"></div>
     <input type="file" id="pfFile" accept="image/*" style="display:none" onchange="fbPfPhoto(this)">
     <button class="back" id="pfChange" data-i18n="pfChange" onclick="document.getElementById('pfFile').click()"></button>
@@ -505,7 +506,7 @@
     <button class="btn" style="background:#ece8ff;color:#4a3bb0" data-i18n="newPost" onclick="fbNewPostOpen()"></button>
   </div>
  <div id="pfView" class="card" style="display:none;text-align:center">
-    <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap"><h2 id="pfViewName" style="margin:0"></h2><button class="pen" aria-label="edit" onclick="fbPfEdit()">✏️</button><button class="smallbtn" data-i18n="editProfile" onclick="fbPfEdit()"></button></div>
+    <h2 id="pfViewName" style="margin:0"></h2>
     <p id="pfViewBio" class="note"></p>
     <button class="btn" style="background:#ece8ff;color:#4a3bb0" data-i18n="newPost" onclick="fbNewPostOpen()"></button>
   </div>
@@ -1488,6 +1489,7 @@ async function openProfile(uid) {
   $('pfOwn').style.display = own && !done ? 'block' : 'none';
   $('pfView').style.display = done ? 'block' : 'none';
   $('pfCancel').style.display = 'none';
+  $('pfEditTop').style.display = done ? 'inline-block' : 'none';
   if (done) { $('pfViewName').textContent = name; $('pfViewBio').textContent = (u && u.bio) || ''; }
   $('pfOther').style.display = own ? 'none' : 'block';
   $('pfChange').style.display = own ? 'inline-block' : 'none';
@@ -1512,15 +1514,15 @@ window.fbPfSave = async function () {
     await setDoc(doc(db, 'users', me.uid), { name: name, nameLower: name.toLowerCase(), bio: bio, profileDone: true }, { merge: true });
     myProfile.name = name; myProfile.bio = bio; myProfile.profileDone = true; delete userCache[me.uid]; renderMine();
     $('pfViewName').textContent = name; $('pfViewBio').textContent = bio;
-    $('pfOwn').style.display = 'none'; $('pfView').style.display = 'block';
+    $('pfOwn').style.display = 'none'; $('pfView').style.display = 'block'; $('pfEditTop').style.display = 'inline-block';
   } catch (e) { alert(t('postFail')); }
 };
 window.fbPfEdit = function () {
   $('pfName').value = myName(); $('pfBio').value = myProfile.bio || '';
   $('pfView').style.display = 'none'; $('pfOwn').style.display = 'block';
-  $('pfCancel').style.display = 'block';
+  $('pfCancel').style.display = 'block'; $('pfEditTop').style.display = 'none';
 };
-window.fbPfCancel = function () { $('pfOwn').style.display = 'none'; $('pfView').style.display = 'block'; };
+window.fbPfCancel = function () { $('pfOwn').style.display = 'none'; $('pfView').style.display = 'block'; $('pfEditTop').style.display = 'inline-block'; };
 window.fbPfPhoto = async function (inp) {
   const f = inp.files && inp.files[0]; if (!f || !me) return;
   try {
