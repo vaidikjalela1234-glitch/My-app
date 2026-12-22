@@ -1305,6 +1305,16 @@ async function loadStories() {
     storyErr = '';
   } catch (e) { console.log(e); stories = []; storyErr = e.code || e.message || 'error'; }
   renderRail();
+  cleanOldStories();
+}
+let cleaned = '';
+async function cleanOldStories() {
+  if (!me || cleaned === me.uid) return; cleaned = me.uid;
+  try {
+    const snap = await getDocs(query(collection(db, 'stories'), where('uid', '==', me.uid), limit(100)));
+    const cut = Date.now() - 864e5;
+    snap.docs.forEach(function (d) { const a = tm(d.data().at); if (a && a < cut) deleteDoc(doc(db, 'stories', d.id)).catch(function () {}); });
+  } catch (e) { console.log(e); }
 }
 let seenMap = null;
 function seenGet() {
