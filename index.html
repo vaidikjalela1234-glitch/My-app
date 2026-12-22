@@ -53,6 +53,16 @@
   #gFx.lose .big { animation: fxFall 1.6s ease-in forwards; }
   #gFx.draw .big { animation: fxFlip 1.4s ease-in-out forwards; }
   @keyframes cellPop { 0% { transform: scale(.2) rotate(-25deg); opacity: 0; } 70% { transform: scale(1.2) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+  .mc { perspective: 600px; height: 70px; animation: cardIn .6s ease-out both; }
+  .mc .mi { position: relative; width: 100%; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+  .mc.up .mi { transform: rotateY(180deg); }
+  .mc .mf, .mc .mb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 4px 6px rgba(0,0,0,.2); }
+  .mc .mf { background: #6d4aff; color: #fff; font-size: 22px; }
+  .mc .mb { background: #fff3c4; font-size: 32px; transform: rotateY(180deg); }
+  .mc.done .mb { background: #c8f7d4; }
+  .gc { flex: 1; border: 0; border-radius: 14px; background: #ece8ff; color: #4a3bb0; padding: 12px 6px; font-size: 15px; cursor: pointer; }
+  .gc:disabled { opacity: .4; }
+  @keyframes cardIn { from { transform: perspective(500px) rotateX(-90deg) translateZ(-120px); opacity: 0; } to { transform: perspective(500px) rotateX(0) translateZ(0); opacity: 1; } }
   @keyframes fxSpin { 0% { transform: perspective(500px) rotateY(0) scale(.1); } 60% { transform: perspective(500px) rotateY(720deg) scale(1.25); } 100% { transform: perspective(500px) rotateY(720deg) scale(1); } }
   @keyframes fxFall { 0% { transform: perspective(500px) translateY(-160px) rotateX(0) rotateZ(0) scale(.4); opacity: 0; } 45% { transform: perspective(500px) translateY(0) rotateX(20deg) rotateZ(-8deg) scale(1.1); opacity: 1; } 70% { transform: perspective(500px) translateY(10px) rotateX(55deg) rotateZ(8deg) scale(1); } 100% { transform: perspective(500px) translateY(30px) rotateX(70deg) rotateZ(0) scale(.95); } }
   @keyframes fxFlip { 0% { transform: perspective(500px) rotateX(0) scale(.5); } 50% { transform: perspective(500px) rotateX(360deg) scale(1.1); } 100% { transform: perspective(500px) rotateX(360deg) scale(1); } }
@@ -404,7 +414,7 @@
       <h1 id="gTitle" style="font-size:20px"></h1>
       <div id="gInfo" style="font-weight:bold;margin:6px 0"></div>
       <div id="gBoard"></div>
-      <button class="btn" data-i18n="gNew" onclick="gStart()"></button>
+      <div id="gCtl" style="display:flex;gap:8px;margin-top:14px"></div>
     </div>
   </div>
 </div>
@@ -617,7 +627,7 @@ var T = {
   en: {
     ageTitle: 'Confirm your age', ageText: 'Everyone can use this app. Enter your date of birth so we can put you in the right group. We do not save it. We only save whether you are 18+ or under 18. People under 18 can chat only with other people under 18, and adults only with adults.', ageBtn: 'Continue', ageNo: 'Sorry, this app is only for people aged 13 and above.', block: '🚫 Block', report: '🚩 Report', blockConfirm: 'Block this person? They will not be able to message you. You can still message them and unblock any time.', blockBar: 'You blocked this person. They cannot message you. You can still message them.', unblockOpt: '✅ Unblock', blockedMsg: '', reportTitle: 'Report this person', rSpam: 'Spam', rAbuse: 'Abuse or harassment', rFake: 'Fake account', rInapp: 'Inappropriate content', rOther: 'Other', rInclude: 'Share the last messages with the report', submit: 'Submit', cancel: 'Cancel', reportThanks: 'Thank you. Your report was sent.', alsoBlock: 'Also block this person?', blockedUsers: '🚫 Blocked users', noBlocked: 'You have not blocked anyone.', unblock: 'Unblock', sendFail: 'Message could not be sent.', pickReason: 'Please pick a reason.', badDate: 'Please enter a valid date of birth.',
     waitNet: 'No internet. Messages will be sent when you are back online.',
-    reqTitle: 'Message requests', exVideos: 'Videos', exMusic: 'Music', exGames: 'Games', musicNote: 'Relaxing sounds made inside the app (no copyright issues). Real songs can be added later with licences.', mVol: 'Volume', mStop: 'Stop music', gTtt: 'Tic-Tac-Toe', gMem: 'Memory match', g2048: '2048', gNew: 'New game', gWin: 'You win! 🎉', gLose: 'Computer wins', gDraw: 'Draw', gMoves: 'Moves', gScore: 'Score', gOver: 'Game over', gYourTurn: 'You are ❌. Your turn.', mRain: 'Rain 🌧️', mWaves: 'Ocean waves 🌊', mPad: 'Calm music 🎹', mFocus: 'Deep focus 🎧', gEasy: 'Easy', gMedium: 'Medium', gHard: 'Hard', mPrev: 'Previous', mNext: 'Next', gThink: 'Computer is thinking...', slowDown: 'Please wait a few seconds before doing that again.', reqAccept: 'Accept', reqDecline: 'Decline', reqWant: '{n} wants to chat with you', reqWait: 'Your message was sent. You can send more after they accept.', reqPending: 'Waiting for them to accept', reqDeclineQ: 'Decline and block this person?', signIn: 'Sign in with Google', signOut: 'Sign out', chatLoginMsg: 'Sign in to chat with other people.', findPeople: 'Find people by name', searchPh: 'Type a name...', noPeople: 'No one found. People appear here after they sign in to this app.', yourChats: 'Your chats', noChats: 'No chats yet. Search a name above to start.', notSignedIn: 'Not signed in', signedAs: 'Signed in as', signErr: 'Sign-in failed.', startChat: 'Chat',
+    reqTitle: 'Message requests', exVideos: 'Videos', exMusic: 'Music', exGames: 'Games', musicNote: 'Relaxing sounds made inside the app (no copyright issues). Real songs can be added later with licences.', mVol: 'Volume', mStop: 'Stop music', gTtt: 'Tic-Tac-Toe', gMem: 'Memory match', g2048: '2048', gNew: 'New game', gWin: 'You win! 🎉', gLose: 'Computer wins', gDraw: 'Draw', gMoves: 'Moves', gScore: 'Score', gOver: 'Game over', gYourTurn: 'You are ❌. Your turn.', mRain: 'Rain 🌧️', mWaves: 'Ocean waves 🌊', mPad: 'Calm music 🎹', mFocus: 'Deep focus 🎧', gEasy: 'Easy', gMedium: 'Medium', gHard: 'Hard', mPrev: 'Previous', mNext: 'Next', gThink: 'Computer is thinking...', gUndo: 'Undo', gRedo: 'Redo', slowDown: 'Please wait a few seconds before doing that again.', reqAccept: 'Accept', reqDecline: 'Decline', reqWant: '{n} wants to chat with you', reqWait: 'Your message was sent. You can send more after they accept.', reqPending: 'Waiting for them to accept', reqDeclineQ: 'Decline and block this person?', signIn: 'Sign in with Google', signOut: 'Sign out', chatLoginMsg: 'Sign in to chat with other people.', findPeople: 'Find people by name', searchPh: 'Type a name...', noPeople: 'No one found. People appear here after they sign in to this app.', yourChats: 'Your chats', noChats: 'No chats yet. Search a name above to start.', notSignedIn: 'Not signed in', signedAs: 'Signed in as', signErr: 'Sign-in failed.', startChat: 'Chat',
     navReels: 'Reels', vidDemo: 'Demo videos. Real videos will come with uploads.', playerDemo: 'Demo player. Real video playback will be added with uploads.', upNext: 'Up next', subscribe: 'Subscribe', subscribed: 'Subscribed', channel: 'Demo Channel', part: 'Part', catAll: 'All', catComedy: 'Comedy', catMusic: 'Music', catGames: 'Games', catLearn: 'Learning',
     navExplore: 'Explore', navVideo: 'Video', reelsDemo: 'Demo reels', reelShare: 'Share',
     navHome: 'Home', navChat: 'Chat', chatDemoNote: 'Demo chats. Chatting with real users will work after login is added.', typeMsg: 'Type a message...', sayHi: 'Say hi 👋',
@@ -648,7 +658,7 @@ var T = {
   gu: {
     ageTitle: 'તમારી ઉંમર ચકાસો', ageText: 'આ એપ દરેક ઉંમરના લોકો વાપરી શકે છે. તમારી જન્મતારીખ લખો, જેથી તમને સાચા જૂથમાં મૂકી શકાય. અમે તે સાચવતા નથી, ફક્ત તમે 18+ છો કે 18 થી નાના તેટલું જ સાચવીએ છીએ. 18 થી નાના લોકો ફક્ત 18 થી નાના લોકો સાથે જ ચેટ કરી શકે છે, અને પુખ્ત ફક્ત પુખ્ત સાથે.', ageBtn: 'આગળ વધો', ageNo: 'માફ કરજો, આ એપ ફક્ત 13 વર્ષ કે તેથી વધુ ઉંમરના લોકો માટે છે.', block: '🚫 બ્લોક કરો', report: '🚩 રિપોર્ટ કરો', blockConfirm: 'આ વ્યક્તિને બ્લોક કરવી છે? તે તમને સંદેશ મોકલી શકશે નહીં. તમે તેને સંદેશ મોકલી શકશો અને ગમે ત્યારે અનબ્લોક કરી શકશો.', blockBar: 'તમે આ વ્યક્તિને બ્લોક કરી છે. તે તમને સંદેશ મોકલી શકશે નહીં. તમે તેને સંદેશ મોકલી શકો છો.', unblockOpt: '✅ અનબ્લોક કરો', blockedMsg: '', reportTitle: 'આ વ્યક્તિનો રિપોર્ટ કરો', rSpam: 'સ્પામ', rAbuse: 'ગાળો કે હેરાનગતિ', rFake: 'નકલી એકાઉન્ટ', rInapp: 'અયોગ્ય સામગ્રી', rOther: 'અન્ય', rInclude: 'રિપોર્ટ સાથે છેલ્લા સંદેશ મોકલો', submit: 'મોકલો', cancel: 'રદ કરો', reportThanks: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', alsoBlock: 'આ વ્યક્તિને બ્લોક પણ કરવી છે?', blockedUsers: '🚫 બ્લોક કરેલા લોકો', noBlocked: 'તમે કોઈને બ્લોક કર્યા નથી.', unblock: 'અનબ્લોક', sendFail: 'સંદેશ મોકલી શકાયો નહીં.', pickReason: 'કૃપા કરીને કારણ પસંદ કરો.', badDate: 'કૃપા કરીને સાચી જન્મતારીખ લખો.',
     waitNet: 'ઇન્ટરનેટ નથી. ઇન્ટરનેટ આવશે ત્યારે સંદેશ મોકલાશે.',
-    reqTitle: 'મેસેજ રિક્વેસ્ટ', exVideos: 'વીડિયો', exMusic: 'સંગીત', exGames: 'ગેમ્સ', musicNote: 'એપની અંદર બનાવેલા શાંત અવાજો (કૉપીરાઇટની સમસ્યા નથી). સાચાં ગીતો લાઇસન્સ સાથે પછી ઉમેરી શકાશે.', mVol: 'અવાજ', mStop: 'સંગીત બંધ કરો', gTtt: 'ટિક-ટેક-ટો', gMem: 'યાદશક્તિ ગેમ', g2048: '2048', gNew: 'નવી ગેમ', gWin: 'તમે જીત્યા! 🎉', gLose: 'કમ્પ્યુટર જીત્યું', gDraw: 'બરાબરી', gMoves: 'ચાલ', gScore: 'સ્કોર', gOver: 'ગેમ પૂરી', gYourTurn: 'તમે ❌ છો. તમારો વારો.', mRain: 'વરસાદ 🌧️', mWaves: 'દરિયાના મોજાં 🌊', mPad: 'શાંત સંગીત 🎹', mFocus: 'ઊંડું ધ્યાન 🎧', gEasy: 'સરળ', gMedium: 'મધ્યમ', gHard: 'અઘરું', mPrev: 'પાછળનું', mNext: 'આગળનું', gThink: 'કમ્પ્યુટર વિચારે છે...', slowDown: 'કૃપા કરીને ફરી કરતાં પહેલાં થોડી સેકન્ડ રાહ જુઓ.', reqAccept: 'સ્વીકારો', reqDecline: 'નકારો', reqWant: '{n} તમારી સાથે ચેટ કરવા માગે છે', reqWait: 'તમારો મેસેજ મોકલાઈ ગયો છે. સામેવાળા સ્વીકારે પછી વધુ મોકલી શકશો.', reqPending: 'સ્વીકારવાની રાહ જોવાય છે', reqDeclineQ: 'નકારીને આ વ્યક્તિને બ્લોક કરવી છે?', signIn: 'Google થી સાઇન ઇન કરો', signOut: 'સાઇન આઉટ', chatLoginMsg: 'બીજા લોકો સાથે ચેટ કરવા સાઇન ઇન કરો.', findPeople: 'નામથી લોકોને શોધો', searchPh: 'નામ લખો...', noPeople: 'કોઈ મળ્યું નહીં. લોકો આ એપમાં સાઇન ઇન કરે પછી અહીં દેખાશે.', yourChats: 'તમારી ચેટ', noChats: 'હજી કોઈ ચેટ નથી. શરૂ કરવા ઉપર નામ શોધો.', notSignedIn: 'સાઇન ઇન નથી', signedAs: 'સાઇન ઇન:', signErr: 'સાઇન ઇન થઈ શક્યું નહીં.', startChat: 'ચેટ',
+    reqTitle: 'મેસેજ રિક્વેસ્ટ', exVideos: 'વીડિયો', exMusic: 'સંગીત', exGames: 'ગેમ્સ', musicNote: 'એપની અંદર બનાવેલા શાંત અવાજો (કૉપીરાઇટની સમસ્યા નથી). સાચાં ગીતો લાઇસન્સ સાથે પછી ઉમેરી શકાશે.', mVol: 'અવાજ', mStop: 'સંગીત બંધ કરો', gTtt: 'ટિક-ટેક-ટો', gMem: 'યાદશક્તિ ગેમ', g2048: '2048', gNew: 'નવી ગેમ', gWin: 'તમે જીત્યા! 🎉', gLose: 'કમ્પ્યુટર જીત્યું', gDraw: 'બરાબરી', gMoves: 'ચાલ', gScore: 'સ્કોર', gOver: 'ગેમ પૂરી', gYourTurn: 'તમે ❌ છો. તમારો વારો.', mRain: 'વરસાદ 🌧️', mWaves: 'દરિયાના મોજાં 🌊', mPad: 'શાંત સંગીત 🎹', mFocus: 'ઊંડું ધ્યાન 🎧', gEasy: 'સરળ', gMedium: 'મધ્યમ', gHard: 'અઘરું', mPrev: 'પાછળનું', mNext: 'આગળનું', gThink: 'કમ્પ્યુટર વિચારે છે...', gUndo: 'પાછું', gRedo: 'ફરી આગળ', slowDown: 'કૃપા કરીને ફરી કરતાં પહેલાં થોડી સેકન્ડ રાહ જુઓ.', reqAccept: 'સ્વીકારો', reqDecline: 'નકારો', reqWant: '{n} તમારી સાથે ચેટ કરવા માગે છે', reqWait: 'તમારો મેસેજ મોકલાઈ ગયો છે. સામેવાળા સ્વીકારે પછી વધુ મોકલી શકશો.', reqPending: 'સ્વીકારવાની રાહ જોવાય છે', reqDeclineQ: 'નકારીને આ વ્યક્તિને બ્લોક કરવી છે?', signIn: 'Google થી સાઇન ઇન કરો', signOut: 'સાઇન આઉટ', chatLoginMsg: 'બીજા લોકો સાથે ચેટ કરવા સાઇન ઇન કરો.', findPeople: 'નામથી લોકોને શોધો', searchPh: 'નામ લખો...', noPeople: 'કોઈ મળ્યું નહીં. લોકો આ એપમાં સાઇન ઇન કરે પછી અહીં દેખાશે.', yourChats: 'તમારી ચેટ', noChats: 'હજી કોઈ ચેટ નથી. શરૂ કરવા ઉપર નામ શોધો.', notSignedIn: 'સાઇન ઇન નથી', signedAs: 'સાઇન ઇન:', signErr: 'સાઇન ઇન થઈ શક્યું નહીં.', startChat: 'ચેટ',
     navReels: 'રીલ્સ', vidDemo: 'ડેમો વીડિયો. સાચા વીડિયો અપલોડ ઉમેર્યા પછી આવશે.', playerDemo: 'ડેમો પ્લેયર. સાચા વીડિયો અપલોડ ઉમેર્યા પછી ચાલશે.', upNext: 'હવે પછી', subscribe: 'સબ્સ્ક્રાઇબ', subscribed: 'સબ્સ્ક્રાઇબ કર્યું', channel: 'ડેમો ચેનલ', part: 'ભાગ', catAll: 'બધા', catComedy: 'કોમેડી', catMusic: 'સંગીત', catGames: 'ગેમ્સ', catLearn: 'શીખવું',
     navExplore: 'એક્સપ્લોર', navVideo: 'વીડિયો', reelsDemo: 'ડેમો રીલ્સ', reelShare: 'શેર કરો',
     navHome: 'હોમ', navChat: 'ચેટ', chatDemoNote: 'આ ડેમો ચેટ છે. લૉગિન ઉમેર્યા પછી સાચા યુઝર્સ સાથે વાત થઈ શકશે.', typeMsg: 'સંદેશ લખો...', sayHi: 'હાય કહો 👋',
@@ -679,7 +689,7 @@ var T = {
   hi: {
     ageTitle: 'अपनी उम्र की पुष्टि करें', ageText: 'इस ऐप को हर उम्र के लोग इस्तेमाल कर सकते हैं। अपनी जन्मतिथि लिखें, ताकि आपको सही समूह में रखा जा सके। हम इसे सहेजते नहीं, सिर्फ़ यह सहेजते हैं कि आप 18+ हैं या 18 से कम। 18 से कम उम्र के लोग सिर्फ़ 18 से कम उम्र वालों से चैट कर सकते हैं, और वयस्क सिर्फ़ वयस्कों से।', ageBtn: 'आगे बढ़ें', ageNo: 'क्षमा करें, यह ऐप सिर्फ़ 13 वर्ष या उससे अधिक उम्र के लोगों के लिए है।', block: '🚫 ब्लॉक करें', report: '🚩 रिपोर्ट करें', blockConfirm: 'इस व्यक्ति को ब्लॉक करें? वह आपको संदेश नहीं भेज पाएगा। आप उसे संदेश भेज सकेंगे और कभी भी अनब्लॉक कर सकेंगे।', blockBar: 'आपने इस व्यक्ति को ब्लॉक किया है। वह आपको संदेश नहीं भेज सकता। आप उसे संदेश भेज सकते हैं।', unblockOpt: '✅ अनब्लॉक करें', blockedMsg: '', reportTitle: 'इस व्यक्ति की रिपोर्ट करें', rSpam: 'स्पैम', rAbuse: 'गाली-गलौज या परेशान करना', rFake: 'नकली अकाउंट', rInapp: 'अनुचित सामग्री', rOther: 'अन्य', rInclude: 'रिपोर्ट के साथ आख़िरी संदेश भेजें', submit: 'भेजें', cancel: 'रद्द करें', reportThanks: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', alsoBlock: 'क्या इस व्यक्ति को ब्लॉक भी करना है?', blockedUsers: '🚫 ब्लॉक किए गए लोग', noBlocked: 'आपने किसी को ब्लॉक नहीं किया है।', unblock: 'अनब्लॉक', sendFail: 'संदेश भेजा नहीं जा सका।', pickReason: 'कृपया कारण चुनें।', badDate: 'कृपया सही जन्मतिथि लिखें।',
     waitNet: 'इंटरनेट नहीं है। इंटरनेट आने पर संदेश भेजे जाएँगे।',
-    reqTitle: 'मैसेज रिक्वेस्ट', exVideos: 'वीडियो', exMusic: 'संगीत', exGames: 'गेम्स', musicNote: 'ऐप के अंदर बनी शांत आवाज़ें (कॉपीराइट की समस्या नहीं)। असली गाने लाइसेंस के साथ बाद में जोड़े जा सकते हैं।', mVol: 'आवाज़', mStop: 'संगीत बंद करें', gTtt: 'टिक-टैक-टो', gMem: 'याददाश्त गेम', g2048: '2048', gNew: 'नया गेम', gWin: 'आप जीते! 🎉', gLose: 'कंप्यूटर जीता', gDraw: 'बराबरी', gMoves: 'चालें', gScore: 'स्कोर', gOver: 'गेम खत्म', gYourTurn: 'आप ❌ हैं। आपकी बारी।', mRain: 'बारिश 🌧️', mWaves: 'समुद्र की लहरें 🌊', mPad: 'शांत संगीत 🎹', mFocus: 'गहरा ध्यान 🎧', gEasy: 'आसान', gMedium: 'मध्यम', gHard: 'कठिन', mPrev: 'पिछला', mNext: 'अगला', gThink: 'कंप्यूटर सोच रहा है...', slowDown: 'कृपया दोबारा करने से पहले कुछ सेकंड रुकें।', reqAccept: 'स्वीकारें', reqDecline: 'अस्वीकार करें', reqWant: '{n} आपसे चैट करना चाहता है', reqWait: 'आपका मैसेज भेज दिया गया है। उनके स्वीकार करने के बाद और भेज सकेंगे।', reqPending: 'स्वीकार करने का इंतज़ार', reqDeclineQ: 'अस्वीकार करके इस व्यक्ति को ब्लॉक करें?', signIn: 'Google से साइन इन करें', signOut: 'साइन आउट', chatLoginMsg: 'दूसरों से चैट करने के लिए साइन इन करें।', findPeople: 'नाम से लोगों को खोजें', searchPh: 'नाम लिखें...', noPeople: 'कोई नहीं मिला। लोग इस ऐप में साइन इन करने के बाद यहाँ दिखेंगे।', yourChats: 'आपकी चैट', noChats: 'अभी कोई चैट नहीं। शुरू करने के लिए ऊपर नाम खोजें।', notSignedIn: 'साइन इन नहीं है', signedAs: 'साइन इन:', signErr: 'साइन इन नहीं हो सका।', startChat: 'चैट',
+    reqTitle: 'मैसेज रिक्वेस्ट', exVideos: 'वीडियो', exMusic: 'संगीत', exGames: 'गेम्स', musicNote: 'ऐप के अंदर बनी शांत आवाज़ें (कॉपीराइट की समस्या नहीं)। असली गाने लाइसेंस के साथ बाद में जोड़े जा सकते हैं।', mVol: 'आवाज़', mStop: 'संगीत बंद करें', gTtt: 'टिक-टैक-टो', gMem: 'याददाश्त गेम', g2048: '2048', gNew: 'नया गेम', gWin: 'आप जीते! 🎉', gLose: 'कंप्यूटर जीता', gDraw: 'बराबरी', gMoves: 'चालें', gScore: 'स्कोर', gOver: 'गेम खत्म', gYourTurn: 'आप ❌ हैं। आपकी बारी।', mRain: 'बारिश 🌧️', mWaves: 'समुद्र की लहरें 🌊', mPad: 'शांत संगीत 🎹', mFocus: 'गहरा ध्यान 🎧', gEasy: 'आसान', gMedium: 'मध्यम', gHard: 'कठिन', mPrev: 'पिछला', mNext: 'अगला', gThink: 'कंप्यूटर सोच रहा है...', gUndo: 'पीछे', gRedo: 'आगे', slowDown: 'कृपया दोबारा करने से पहले कुछ सेकंड रुकें।', reqAccept: 'स्वीकारें', reqDecline: 'अस्वीकार करें', reqWant: '{n} आपसे चैट करना चाहता है', reqWait: 'आपका मैसेज भेज दिया गया है। उनके स्वीकार करने के बाद और भेज सकेंगे।', reqPending: 'स्वीकार करने का इंतज़ार', reqDeclineQ: 'अस्वीकार करके इस व्यक्ति को ब्लॉक करें?', signIn: 'Google से साइन इन करें', signOut: 'साइन आउट', chatLoginMsg: 'दूसरों से चैट करने के लिए साइन इन करें।', findPeople: 'नाम से लोगों को खोजें', searchPh: 'नाम लिखें...', noPeople: 'कोई नहीं मिला। लोग इस ऐप में साइन इन करने के बाद यहाँ दिखेंगे।', yourChats: 'आपकी चैट', noChats: 'अभी कोई चैट नहीं। शुरू करने के लिए ऊपर नाम खोजें।', notSignedIn: 'साइन इन नहीं है', signedAs: 'साइन इन:', signErr: 'साइन इन नहीं हो सका।', startChat: 'चैट',
     navReels: 'रील्स', vidDemo: 'डेमो वीडियो। असली वीडियो अपलोड जुड़ने के बाद आएँगे।', playerDemo: 'डेमो प्लेयर। असली वीडियो अपलोड जुड़ने के बाद चलेंगे।', upNext: 'आगे', subscribe: 'सब्सक्राइब', subscribed: 'सब्सक्राइब किया', channel: 'डेमो चैनल', part: 'भाग', catAll: 'सभी', catComedy: 'कॉमेडी', catMusic: 'संगीत', catGames: 'गेम्स', catLearn: 'सीखना',
     navExplore: 'एक्सप्लोर', navVideo: 'वीडियो', reelsDemo: 'डेमो रील्स', reelShare: 'शेयर करें',
     navHome: 'होम', navChat: 'चैट', chatDemoNote: 'यह डेमो चैट है। लॉगिन जुड़ने के बाद असली यूज़र्स से बात हो सकेगी।', typeMsg: 'संदेश लिखें...', sayHi: 'हाय कहें 👋',
@@ -1844,12 +1854,18 @@ function exTab(x) {
 var G = { name: '', st: null };
 function gEl(id) { return document.getElementById(id); }
 function gOpen(n) { G.name = n; gEl('gMenu').style.display = 'none'; gEl('gPlay').style.display = 'block'; gEl('gTitle').textContent = t(n === 'ttt' ? 'gTtt' : n === 'mem' ? 'gMem' : 'g2048'); gStart(); }
-function gClose() { gEl('gPlay').style.display = 'none'; gEl('gMenu').style.display = 'block'; G.name = ''; }
-function gStart() { if (G.name === 'ttt') tttStart(); else if (G.name === 'mem') memStart(); else if (G.name === 'g2048') g48Start(); }
+function gClose() { G.pendingRestart = false; gEl('gPlay').style.display = 'none'; gEl('gMenu').style.display = 'block'; G.name = ''; }
+function gStart() { G.pendingRestart = false; if (G.name === 'ttt') tttStart(); else if (G.name === 'mem') memStart(); else if (G.name === 'g2048') g48Start(); gCtlDraw(); }
+function gCtlDraw() {
+  var h = '';
+  if (G.name === 'ttt') { var s = G.st || {}; h += '<button class="gc" id="gcU" onclick="tttUndo()"' + ((s.hist && s.hist.length && !s.busy && !s.over) ? '' : ' disabled') + '>↩ ' + t('gUndo') + '</button><button class="gc" id="gcR" onclick="tttRedo()"' + ((s.redo && s.redo.length && !s.busy && !s.over) ? '' : ' disabled') + '>↪ ' + t('gRedo') + '</button>'; }
+  h += '<button class="gc" onclick="gStart()">🔄 ' + t('gNew') + '</button>';
+  gEl('gCtl').innerHTML = h;
+}
 
 /* ---- win / lose effects ---- */
 var FX = { raf: 0, tm: 0 };
-function gFxHide() { var f = document.getElementById('gFx'); f.style.display = 'none'; f.className = ''; cancelAnimationFrame(FX.raf); clearTimeout(FX.tm); }
+function gFxHide() { var f = document.getElementById('gFx'); f.style.display = 'none'; f.className = ''; cancelAnimationFrame(FX.raf); clearTimeout(FX.tm); if (G.pendingRestart && G.name) gStart(); G.pendingRestart = false; }
 function gFxBeep(kind) {
   try {
     var c = new (window.AudioContext || window.webkitAudioContext)(), notes = kind === 'win' ? [523, 659, 784, 1046] : kind === 'lose' ? [392, 330, 262, 196] : [440, 440];
@@ -1864,6 +1880,7 @@ function gFxBeep(kind) {
 function gFx(kind) {
   var f = document.getElementById('gFx'), cv = document.getElementById('gFxC');
   gFxHide();
+  G.pendingRestart = true;
   f.className = kind; f.style.display = 'flex';
   document.getElementById('gFxBig').textContent = kind === 'win' ? '🏆' : kind === 'lose' ? '💔' : '🤝';
   document.getElementById('gFxMsg').textContent = t(kind === 'win' ? 'gWin' : kind === 'lose' ? 'gLose' : 'gDraw');
@@ -1894,8 +1911,10 @@ function tttMini(b, p) {
   return best;
 }
 var TLVL = 3;
-function tttLevel(n) { TLVL = n; tttStart(); }
-function tttStart() { G.st = { b: ['', '', '', '', '', '', '', '', ''], over: false }; tttDraw(); }
+function tttLevel(n) { TLVL = n; tttStart(); gCtlDraw(); }
+function tttStart() { G.st = { b: ['', '', '', '', '', '', '', '', ''], over: false, hist: [], redo: [] }; tttDraw(); }
+function tttUndo() { var s = G.st; if (!s || s.busy || s.over || !s.hist.length) return; s.redo.push(s.b.slice()); s.b = s.hist.pop(); s.last = -1; tttDraw(); gCtlDraw(); }
+function tttRedo() { var s = G.st; if (!s || s.busy || s.over || !s.redo.length) return; s.hist.push(s.b.slice()); s.b = s.redo.pop(); s.last = -1; tttDraw(); gCtlDraw(); }
 function tttDraw() {
   var b = G.st.b, h = '<div style="display:grid;grid-template-columns:repeat(3,88px);gap:8px;justify-content:center">';
   for (var i = 0; i < 9; i++) h += '<button onclick="tttTap(' + i + ')" style="height:88px;font-size:40px;border:0;border-radius:14px;background:#ece8ff"><span style="display:inline-block' + (G.st.last === i ? ';animation:cellPop .35s ease-out' : '') + '">' + (b[i] === 'X' ? '❌' : b[i] === 'O' ? '⭕' : '') + '</span></button>';
@@ -1920,17 +1939,18 @@ function tttPick(b) {
 }
 function tttTap(i) {
   var s = G.st; if (!s || s.over || s.busy || s.b[i]) return;
+  s.hist.push(s.b.slice()); s.redo = [];
   s.b[i] = 'X'; s.last = i;
   var wn = tttWin(s.b);
-  if (wn) { s.over = true; tttDraw(); setTimeout(function () { gFx(wn === 'X' ? 'win' : 'draw'); }, 350); return; }
-  s.busy = true; tttDraw();
+  if (wn) { s.over = true; tttDraw(); gCtlDraw(); setTimeout(function () { gFx(wn === 'X' ? 'win' : 'draw'); }, 350); return; }
+  s.busy = true; tttDraw(); gCtlDraw();
   setTimeout(function () {
     if (G.st !== s || G.name !== 'ttt') return;
     var bi = tttPick(s.b);
     if (bi >= 0) { s.b[bi] = 'O'; s.last = bi; }
     s.busy = false;
     var w2 = tttWin(s.b); if (w2) s.over = true;
-    tttDraw();
+    tttDraw(); gCtlDraw();
     if (w2) setTimeout(function () { gFx(w2 === 'O' ? 'lose' : w2 === 'X' ? 'win' : 'draw'); }, 350);
   }, 550 + Math.floor(Math.random() * 350));
 }
@@ -1938,12 +1958,14 @@ function tttTap(i) {
 function memStart() {
   var e = ['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐯'], a = e.concat(e);
   for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
-  G.st = { c: a, open: [], done: {}, moves: 0, lock: false }; memDraw();
+  G.st = { c: a, open: [], done: {}, moves: 0, lock: false };
+  var h = '<div style="display:grid;grid-template-columns:repeat(4,70px);gap:8px;justify-content:center">';
+  for (var k = 0; k < 16; k++) h += '<div class="mc" id="mc' + k + '" style="animation-delay:' + (k * 45) + 'ms" onclick="memTap(' + k + ')"><div class="mi"><div class="mf">?</div><div class="mb">' + a[k] + '</div></div></div>';
+  gEl('gBoard').innerHTML = h + '</div>'; memDraw();
 }
 function memDraw() {
-  var s = G.st, h = '<div style="display:grid;grid-template-columns:repeat(4,70px);gap:8px;justify-content:center">';
-  for (var i = 0; i < 16; i++) { var up = s.done[i] || s.open.indexOf(i) >= 0; h += '<button onclick="memTap(' + i + ')" style="height:70px;font-size:32px;border:0;border-radius:12px;background:' + (up ? '#fff3c4' : '#6d4aff') + '">' + (up ? s.c[i] : '') + '</button>'; }
-  gEl('gBoard').innerHTML = h + '</div>';
+  var s = G.st;
+  for (var i = 0; i < 16; i++) { var el = gEl('mc' + i); if (!el) continue; el.classList.toggle('up', !!(s.done[i] || s.open.indexOf(i) >= 0)); el.classList.toggle('done', !!s.done[i]); }
   var n = Object.keys(s.done).length;
   gEl('gInfo').textContent = n === 16 ? t('gWin') + ' (' + t('gMoves') + ': ' + s.moves + ')' : t('gMoves') + ': ' + s.moves;
 }
@@ -1953,10 +1975,10 @@ function memTap(i) {
   if (s.open.length === 2) {
     s.moves++;
     if (s.c[s.open[0]] === s.c[s.open[1]]) { s.done[s.open[0]] = 1; s.done[s.open[1]] = 1; s.open = []; }
-    else { s.lock = true; memDraw(); setTimeout(function () { s.open = []; s.lock = false; if (G.st === s) memDraw(); }, 700); return; }
+    else { s.lock = true; memDraw(); setTimeout(function () { s.open = []; s.lock = false; if (G.st === s) memDraw(); }, 900); return; }
   }
   memDraw();
-  if (Object.keys(s.done).length === 16) setTimeout(function () { gFx('win'); }, 350);
+  if (Object.keys(s.done).length === 16) setTimeout(function () { gFx('win'); }, 700);
 }
 /* 2048: tiles slide, board tilts in 3D */
 var C48 = { 2: '#fff3c4', 4: '#ffe08a', 8: '#ffb86b', 16: '#ff9248', 32: '#ff7043', 64: '#ff5252', 128: '#a78bfa', 256: '#8b6cff', 512: '#6d4aff', 1024: '#4f33cc', 2048: '#2e1f99' };
