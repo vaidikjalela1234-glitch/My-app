@@ -1411,6 +1411,7 @@ async function loadComments(p, box) {
   function row(c) {
     const r = document.createElement('div'); r.className = 'crow';
     const b = document.createElement('b'); b.textContent = c.name || 'User';
+    getUser(c.uid).then(function (u) { if (u && u.name) b.textContent = u.name; }).catch(function () {});
     r.appendChild(b); r.appendChild(document.createTextNode(' ' + c.text));
     if (me && c.uid === me.uid && c.id) {
       const a = document.createElement('a'); a.textContent = t('delComment');
