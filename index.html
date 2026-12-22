@@ -1172,7 +1172,7 @@ function chatRow(c, isReq) {
   const pend = c.accepted === false && c.starter === me.uid;
   d.innerHTML = '<div class="avatar">' + esc(initial(name)) + '</div><div><div class="nm">' + (blocked[oid] ? '🚫 ' : '') + esc(name) + '</div><div class="pv">' + esc(pend ? t('reqPending') : (c.lastMessage || '')) + '</div></div>';
   d.onclick = function () { openChat(oid, name); };
-  (function (el, nme) { getUser(oid).then(function (u) { if (u && (u.avatar || u.photo)) setAv(el.querySelector('.avatar'), nme, u); }); })(d, name);
+  (function (el, nme) { getUser(oid).then(function (u) { if (u && u.name) { el.querySelector('.nm').textContent = (blocked[oid] ? '🚫 ' : '') + u.name; nme = u.name; } if (u && (u.avatar || u.photo)) setAv(el.querySelector('.avatar'), nme, u); }); })(d, name);
   return d;
 }
 function isReqForMe(c) { return c.accepted === false && c.starter && c.starter !== me.uid; }
