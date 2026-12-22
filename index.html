@@ -1340,15 +1340,19 @@ function renderMine() {
   el.onclick = function () { if (!me) { show('posts'); return; } if (!has && storyErr) { alert(t('loadFail') + ' (' + storyErr + ')'); return; } if (has) openStories(me.uid); else window.fbNewPostOpen('home', 'story'); };
 }
 window.fbMine = renderMine;
+function knownGet() { try { return JSON.parse(localStorage.getItem('railKnown') || '{}'); } catch (e) { return {}; } }
 function renderRail() {
   const box = $('railList'); if (!box) return;
+  const known = knownGet(), oldK = Date.now() - 30 * 864e5;
+  Object.keys(known).forEach(function (k) { if (!known[k] || known[k].at < oldK) delete known[k]; });
   box.innerHTML = '';
   renderMine();
   const seen = {}; let n = 0;
   if (me) seen[me.uid] = 1;
-  function add(uid, name, hasStory) {
-    if (seen[uid] || blocked[uid] || n >= 14) return;
+  function add(uid, name, hasStory, old) {
+    if (seen[uid] || blocked[uid] || n >= 20) return;
     seen[uid] = 1; n++;
+    if (!old) known[uid] = { name: name || 'User', at: Date.now() };
     const d = document.createElement('div'); d.className = 'st' + (hasStory ? (allSeen(uid) ? ' seen' : '') : ' nostory');
     d.innerHTML = '<div class="ring"><div class="avatar"></div></div><span class="nm"></span>';
     const av = d.querySelector('.avatar'), nm = d.querySelector('.nm');
@@ -1359,6 +1363,8 @@ function renderRail() {
   }
   stories.forEach(function (x) { add(x.uid, x.name, true); });
   feed.forEach(function (p) { add(p.uid, p.name, false); });
+  Object.keys(known).sort(function (a, b) { return known[b].at - known[a].at; }).forEach(function (k) { add(k, known[k].name, false, true); });
+  try { localStorage.setItem('railKnown', JSON.stringify(known)); } catch (e) {}
 }
 function renderList(box, list, minimal) {
   box.innerHTML = '';
