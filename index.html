@@ -44,6 +44,17 @@
   #mini .mbar i { display: block; height: 3px; width: 0; background: #ffd24a; }
   body.hasmini { padding-top: 42px; }
   body.hasmini .topbar { top: 42px; }
+  #gFx { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; flex-direction: column; background: rgba(20,12,60,.55); }
+  #gFx canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #gFx .big { font-size: 120px; line-height: 1; filter: drop-shadow(0 14px 12px rgba(0,0,0,.45)); transform-style: preserve-3d; }
+  #gFx .msg { color: #fff; font-size: 24px; font-weight: bold; margin-top: 14px; text-shadow: 0 3px 8px rgba(0,0,0,.5); position: relative; }
+  #gFx.win .big { animation: fxSpin 1.6s ease-out forwards; }
+  #gFx.lose { background: rgba(10,6,30,.75); }
+  #gFx.lose .big { animation: fxFall 1.6s ease-in forwards; }
+  #gFx.draw .big { animation: fxFlip 1.4s ease-in-out forwards; }
+  @keyframes fxSpin { 0% { transform: perspective(500px) rotateY(0) scale(.1); } 60% { transform: perspective(500px) rotateY(720deg) scale(1.25); } 100% { transform: perspective(500px) rotateY(720deg) scale(1); } }
+  @keyframes fxFall { 0% { transform: perspective(500px) translateY(-160px) rotateX(0) rotateZ(0) scale(.4); opacity: 0; } 45% { transform: perspective(500px) translateY(0) rotateX(20deg) rotateZ(-8deg) scale(1.1); opacity: 1; } 70% { transform: perspective(500px) translateY(10px) rotateX(55deg) rotateZ(8deg) scale(1); } 100% { transform: perspective(500px) translateY(30px) rotateX(70deg) rotateZ(0) scale(.95); } }
+  @keyframes fxFlip { 0% { transform: perspective(500px) rotateX(0) scale(.5); } 50% { transform: perspective(500px) rotateX(360deg) scale(1.1); } 100% { transform: perspective(500px) rotateX(360deg) scale(1); } }
   .dangerbtn { background: #fff; color: #d6336c; border: 2px solid #d6336c; }
   .back { background: none; border: 0; color: #6d4aff; font-size: 16px; margin-top: 8px; cursor: pointer; }
   .note { font-size: 13px; color: #7a76a0; margin-top: 10px; }
@@ -236,6 +247,7 @@
 </style>
 </head>
 <body>
+<div id="gFx" onclick="gFxHide()"><canvas id="gFxC"></canvas><div class="big" id="gFxBig"></div><div class="msg" id="gFxMsg"></div></div>
 <div id="mini">
   <div class="mrow"><b id="miniName"></b><span id="miniTime"></span>
     <button onclick="miniPrev()" aria-label="previous">⏮</button><button id="miniPP" onclick="miniToggle()" aria-label="play/stop">⏹</button><button onclick="miniNext()" aria-label="next">⏭</button><button onclick="miniClose()" aria-label="close">✕</button></div>
@@ -1833,7 +1845,45 @@ function gEl(id) { return document.getElementById(id); }
 function gOpen(n) { G.name = n; gEl('gMenu').style.display = 'none'; gEl('gPlay').style.display = 'block'; gEl('gTitle').textContent = t(n === 'ttt' ? 'gTtt' : n === 'mem' ? 'gMem' : 'g2048'); gStart(); }
 function gClose() { gEl('gPlay').style.display = 'none'; gEl('gMenu').style.display = 'block'; G.name = ''; }
 function gStart() { if (G.name === 'ttt') tttStart(); else if (G.name === 'mem') memStart(); else if (G.name === 'g2048') g48Start(); }
-/* Tic-Tac-Toe: you = X, computer = O (never loses) */
+
+/* ---- win / lose effects ---- */
+var FX = { raf: 0, tm: 0 };
+function gFxHide() { var f = document.getElementById('gFx'); f.style.display = 'none'; f.className = ''; cancelAnimationFrame(FX.raf); clearTimeout(FX.tm); }
+function gFxBeep(kind) {
+  try {
+    var c = new (window.AudioContext || window.webkitAudioContext)(), notes = kind === 'win' ? [523, 659, 784, 1046] : kind === 'lose' ? [392, 330, 262, 196] : [440, 440];
+    notes.forEach(function (fq, i) {
+      var o = c.createOscillator(), g = c.createGain(); o.type = kind === 'lose' ? 'sawtooth' : 'triangle'; o.frequency.value = fq;
+      g.gain.setValueAtTime(0.0001, c.currentTime + i * 0.16); g.gain.exponentialRampToValueAtTime(0.12, c.currentTime + i * 0.16 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + i * 0.16 + 0.15);
+      o.connect(g); g.connect(c.destination); o.start(c.currentTime + i * 0.16); o.stop(c.currentTime + i * 0.16 + 0.17);
+    });
+    setTimeout(function () { try { c.close(); } catch (e) {} }, 1500);
+  } catch (e) {}
+}
+function gFx(kind) {
+  var f = document.getElementById('gFx'), cv = document.getElementById('gFxC');
+  gFxHide();
+  f.className = kind; f.style.display = 'flex';
+  document.getElementById('gFxBig').textContent = kind === 'win' ? '🏆' : kind === 'lose' ? '💔' : '🤝';
+  document.getElementById('gFxMsg').textContent = t(kind === 'win' ? 'gWin' : kind === 'lose' ? 'gLose' : 'gDraw');
+  gFxBeep(kind);
+  try { if (navigator.vibrate) navigator.vibrate(kind === 'lose' ? [120, 60, 120] : kind === 'win' ? [60, 40, 60, 40, 120] : 40); } catch (e) {}
+  var w = cv.width = window.innerWidth, h = cv.height = window.innerHeight, x = cv.getContext('2d'), P = [], cols = ['#ff5252', '#ffd24a', '#6d4aff', '#38d996', '#4dc3ff', '#ff7ac8'];
+  if (kind === 'win') for (var i = 0; i < 110; i++) P.push({ x: Math.random() * w, y: -20 - Math.random() * h * 0.6, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, s: 6 + Math.random() * 8, c: cols[i % cols.length] });
+  if (kind === 'lose') for (var j = 0; j < 40; j++) P.push({ x: Math.random() * w, y: -Math.random() * h, vx: 0, vy: 5 + Math.random() * 5, r: 0, vr: 0, s: 14, c: 'rain' });
+  var t0 = Date.now();
+  (function loop() {
+    x.clearRect(0, 0, w, h);
+    P.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.c === 'rain') { x.fillStyle = 'rgba(160,190,255,.7)'; x.fillRect(p.x, p.y, 2, p.s); if (p.y > h) p.y = -20; }
+      else { x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }
+    });
+    if (Date.now() - t0 < 3200) FX.raf = requestAnimationFrame(loop); else x.clearRect(0, 0, w, h);
+  })();
+  FX.tm = setTimeout(gFxHide, 3400);
+}
+/* Tic-Tac-Toe: you = X, computer = O */
 var TL = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function tttWin(b) { for (var i = 0; i < 8; i++) { var l = TL[i]; if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return b[l[0]]; } return b.indexOf('') < 0 ? 'D' : ''; }
 function tttMini(b, p) {
@@ -1874,8 +1924,9 @@ function tttTap(i) {
     var bi = tttPick(s.b);
     if (bi >= 0) s.b[bi] = 'O';
   }
-  if (tttWin(s.b)) s.over = true;
+  var wn = tttWin(s.b); if (wn) s.over = true;
   tttDraw();
+  if (wn) setTimeout(function () { gFx(wn === 'X' ? 'win' : wn === 'O' ? 'lose' : 'draw'); }, 350);
 }
 /* Memory match */
 function memStart() {
@@ -1899,6 +1950,7 @@ function memTap(i) {
     else { s.lock = true; memDraw(); setTimeout(function () { s.open = []; s.lock = false; if (G.st === s) memDraw(); }, 700); return; }
   }
   memDraw();
+  if (Object.keys(s.done).length === 16) setTimeout(function () { gFx('win'); }, 350);
 }
 /* 2048 (swipe on the board) */
 var C48 = { 0: '#e8e4f5', 2: '#fff3c4', 4: '#ffe08a', 8: '#ffb86b', 16: '#ff9248', 32: '#ff7043', 64: '#ff5252', 128: '#a78bfa', 256: '#8b6cff', 512: '#6d4aff', 1024: '#4f33cc', 2048: '#2e1f99' };
@@ -1931,6 +1983,8 @@ function g48Move(d) {
   }
   if (moved) g48Add(s.g);
   g48Draw();
+  if (!s.won && s.g.indexOf(2048) >= 0) { s.won = true; setTimeout(function () { gFx('win'); }, 250); }
+  else if (moved && !s.lost && !g48Can(s.g)) { s.lost = true; setTimeout(function () { gFx('lose'); }, 250); }
 }
 document.addEventListener('keydown', function (e) { var m = { ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2, ArrowDown: 3 }[e.key]; if (m !== undefined && G.name === 'g2048') { e.preventDefault(); g48Move(m); } });
 /* Relaxing sounds made with Web Audio (original, no files) */
