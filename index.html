@@ -128,6 +128,8 @@
   #nav button { flex: 1; border: 0; background: none; padding: 10px 0 8px; font-size: 22px; color: #8a86a8; cursor: pointer; }
   #nav button small { display: block; font-size: 12px; margin-top: 2px; }
   #nav button.on { color: #6d4aff; font-weight: 700; }
+  .navx { width: 48px; height: 48px; display: block; margin: -16px auto 2px; border-radius: 14px; box-shadow: 0 3px 10px rgba(109,74,255,.5); }
+  #nav button.on .navx { outline: 2px solid #6d4aff; outline-offset: 2px; }
   .navav { width: 27px; height: 27px; border-radius: 50%; background: #ece8ff; margin: 0 auto 1px; font-size: 15px; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: center; color: #4a3bb0; font-weight: 700; }
   #nav button.on .navav { outline: 2px solid #6d4aff; outline-offset: 1px; }
   body.dark .navav { background-color: #3a3358; color: #d6ccff; }
@@ -425,10 +427,9 @@
 <!-- Bottom bar -->
 <div id="nav">
   <button id="navHome" class="on" onclick="show('home')">🏠<small data-i18n="navHome"></small></button>
-  <button id="navVideo" onclick="show('videos')">▶️<small data-i18n="navVideo"></small></button>
-  <button id="navReels" onclick="openReels()">🎞️<small data-i18n="navReels"></small></button>
-  <button id="navPosts" onclick="show('posts')"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 1px"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><small data-i18n="navPosts"></small></button>
   <button id="navChat" onclick="show('chatlist')">💬<small data-i18n="navChat"></small></button>
+  <button id="navExplore" onclick="show('videos')"><img class="navx" src="icons/explore.png" alt=""><small data-i18n="navExplore"></small></button>
+  <button id="navReels" onclick="openReels()">🎞️<small data-i18n="navReels"></small></button>
   <button id="navProfile" onclick="window.fbProfileMe&&fbProfileMe()"><div class="navav" id="navAv">👤</div><small data-i18n="navProfile"></small></button>
 </div>
 
@@ -559,7 +560,7 @@ var T = {
     waitNet: 'No internet. Messages will be sent when you are back online.',
     signIn: 'Sign in with Google', signOut: 'Sign out', chatLoginMsg: 'Sign in to chat with other people.', findPeople: 'Find people by name', searchPh: 'Type a name...', noPeople: 'No one found. People appear here after they sign in to this app.', yourChats: 'Your chats', noChats: 'No chats yet. Search a name above to start.', notSignedIn: 'Not signed in', signedAs: 'Signed in as', signErr: 'Sign-in failed.', startChat: 'Chat',
     navReels: 'Reels', vidDemo: 'Demo videos. Real videos will come with uploads.', playerDemo: 'Demo player. Real video playback will be added with uploads.', upNext: 'Up next', subscribe: 'Subscribe', subscribed: 'Subscribed', channel: 'Demo Channel', part: 'Part', catAll: 'All', catComedy: 'Comedy', catMusic: 'Music', catGames: 'Games', catLearn: 'Learning',
-    navVideo: 'Video', reelsDemo: 'Demo reels', reelShare: 'Share',
+    navExplore: 'Explore', navVideo: 'Video', reelsDemo: 'Demo reels', reelShare: 'Share',
     navHome: 'Home', navChat: 'Chat', chatDemoNote: 'Demo chats. Chatting with real users will work after login is added.', typeMsg: 'Type a message...', sayHi: 'Say hi 👋',
     hello: 'Hello 👋', helloName: 'Hello {n} 👋',
     aiTitle: '🤖 Ask AI or write your problem',
@@ -590,7 +591,7 @@ var T = {
     waitNet: 'ઇન્ટરનેટ નથી. ઇન્ટરનેટ આવશે ત્યારે સંદેશ મોકલાશે.',
     signIn: 'Google થી સાઇન ઇન કરો', signOut: 'સાઇન આઉટ', chatLoginMsg: 'બીજા લોકો સાથે ચેટ કરવા સાઇન ઇન કરો.', findPeople: 'નામથી લોકોને શોધો', searchPh: 'નામ લખો...', noPeople: 'કોઈ મળ્યું નહીં. લોકો આ એપમાં સાઇન ઇન કરે પછી અહીં દેખાશે.', yourChats: 'તમારી ચેટ', noChats: 'હજી કોઈ ચેટ નથી. શરૂ કરવા ઉપર નામ શોધો.', notSignedIn: 'સાઇન ઇન નથી', signedAs: 'સાઇન ઇન:', signErr: 'સાઇન ઇન થઈ શક્યું નહીં.', startChat: 'ચેટ',
     navReels: 'રીલ્સ', vidDemo: 'ડેમો વીડિયો. સાચા વીડિયો અપલોડ ઉમેર્યા પછી આવશે.', playerDemo: 'ડેમો પ્લેયર. સાચા વીડિયો અપલોડ ઉમેર્યા પછી ચાલશે.', upNext: 'હવે પછી', subscribe: 'સબ્સ્ક્રાઇબ', subscribed: 'સબ્સ્ક્રાઇબ કર્યું', channel: 'ડેમો ચેનલ', part: 'ભાગ', catAll: 'બધા', catComedy: 'કોમેડી', catMusic: 'સંગીત', catGames: 'ગેમ્સ', catLearn: 'શીખવું',
-    navVideo: 'વીડિયો', reelsDemo: 'ડેમો રીલ્સ', reelShare: 'શેર કરો',
+    navExplore: 'એક્સપ્લોર', navVideo: 'વીડિયો', reelsDemo: 'ડેમો રીલ્સ', reelShare: 'શેર કરો',
     navHome: 'હોમ', navChat: 'ચેટ', chatDemoNote: 'આ ડેમો ચેટ છે. લૉગિન ઉમેર્યા પછી સાચા યુઝર્સ સાથે વાત થઈ શકશે.', typeMsg: 'સંદેશ લખો...', sayHi: 'હાય કહો 👋',
     hello: 'નમસ્તે 👋', helloName: 'નમસ્તે {n} 👋',
     aiTitle: '🤖 AI ને પૂછો અથવા તમારી સમસ્યા લખો',
@@ -621,7 +622,7 @@ var T = {
     waitNet: 'इंटरनेट नहीं है। इंटरनेट आने पर संदेश भेजे जाएँगे।',
     signIn: 'Google से साइन इन करें', signOut: 'साइन आउट', chatLoginMsg: 'दूसरों से चैट करने के लिए साइन इन करें।', findPeople: 'नाम से लोगों को खोजें', searchPh: 'नाम लिखें...', noPeople: 'कोई नहीं मिला। लोग इस ऐप में साइन इन करने के बाद यहाँ दिखेंगे।', yourChats: 'आपकी चैट', noChats: 'अभी कोई चैट नहीं। शुरू करने के लिए ऊपर नाम खोजें।', notSignedIn: 'साइन इन नहीं है', signedAs: 'साइन इन:', signErr: 'साइन इन नहीं हो सका।', startChat: 'चैट',
     navReels: 'रील्स', vidDemo: 'डेमो वीडियो। असली वीडियो अपलोड जुड़ने के बाद आएँगे।', playerDemo: 'डेमो प्लेयर। असली वीडियो अपलोड जुड़ने के बाद चलेंगे।', upNext: 'आगे', subscribe: 'सब्सक्राइब', subscribed: 'सब्सक्राइब किया', channel: 'डेमो चैनल', part: 'भाग', catAll: 'सभी', catComedy: 'कॉमेडी', catMusic: 'संगीत', catGames: 'गेम्स', catLearn: 'सीखना',
-    navVideo: 'वीडियो', reelsDemo: 'डेमो रील्स', reelShare: 'शेयर करें',
+    navExplore: 'एक्सप्लोर', navVideo: 'वीडियो', reelsDemo: 'डेमो रील्स', reelShare: 'शेयर करें',
     navHome: 'होम', navChat: 'चैट', chatDemoNote: 'यह डेमो चैट है। लॉगिन जुड़ने के बाद असली यूज़र्स से बात हो सकेगी।', typeMsg: 'संदेश लिखें...', sayHi: 'हाय कहें 👋',
     hello: 'नमस्ते 👋', helloName: 'नमस्ते {n} 👋',
     aiTitle: '🤖 AI से पूछें या अपनी समस्या लिखें',
@@ -734,8 +735,8 @@ function show(id) {
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('inconv', id === 'conv');
   document.body.classList.toggle('inreels', id === 'reels');
-  var grp = (id === 'chatlist' || id === 'conv') ? 'Chat' : (id === 'reels') ? 'Reels' : (id === 'videos' || id === 'player') ? 'Video' : (id === 'profile' && window.profOwn) ? 'Profile' : (id === 'posts' || id === 'newpost' || id === 'profile') ? 'Posts' : 'Home';
-  ['Home','Video','Reels','Posts','Chat','Profile'].forEach(function (n) { document.getElementById('nav' + n).classList.toggle('on', n === grp); });
+  var grp = (id === 'chatlist' || id === 'conv') ? 'Chat' : (id === 'reels') ? 'Reels' : (id === 'videos' || id === 'player') ? 'Explore' : (id === 'profile' && window.profOwn) ? 'Profile' : 'Home';
+  ['Home','Chat','Explore','Reels','Profile'].forEach(function (n) { document.getElementById('nav' + n).classList.toggle('on', n === grp); });
   if (id === 'videos' && !vCount) startVideos();
   if (id === 'chatlist') renderChatList();
   if (id === 'posts' && window.fbPosts) window.fbPosts();
