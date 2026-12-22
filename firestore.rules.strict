@@ -48,10 +48,15 @@ service cloud.firestore {
                     && isAgeOk(request.auth.uid)
                     && isAgeOk(otherOf(request.resource.data.members))
                     && sameGroup(request.auth.uid, otherOf(request.resource.data.members))
+                    && request.resource.data.accepted == false
+                    && request.resource.data.starter == request.auth.uid
                     && !isBlockedBy(otherOf(request.resource.data.members), request.auth.uid);
       allow update: if request.auth != null
                     && request.auth.uid in resource.data.members
-                    && request.resource.data.members == resource.data.members;
+                    && request.resource.data.members == resource.data.members
+                    && request.resource.data.get('starter', '') == resource.data.get('starter', '')
+                    && (request.resource.data.get('accepted', true) == resource.data.get('accepted', true)
+                        || (request.auth.uid != resource.data.get('starter', '') && request.resource.data.get('accepted', true) == true));
 
       match /messages/{mid} {
         allow read: if request.auth != null
@@ -62,6 +67,8 @@ service cloud.firestore {
                       && request.resource.data.text is string
                       && request.resource.data.text.size() > 0
                       && request.resource.data.text.size() <= 2000
+                      && (get(/databases/$(database)/documents/chats/$(chatId)).data.get('accepted', true) == true
+                          || (get(/databases/$(database)/documents/chats/$(chatId)).data.get('starter', '') == request.auth.uid && mid == 'request'))
                       && request.resource.data.at == request.time
                       && isAgeOk(request.auth.uid)
                       && isAgeOk(otherOf(get(/databases/$(database)/documents/chats/$(chatId)).data.members))
