@@ -483,7 +483,7 @@
 <!-- Story viewer -->
 <div id="storyView" style="display:none;position:fixed;inset:0;background:#000;z-index:30">
   <div id="svBars"></div>
-  <div class="svhead"><div class="avatar" id="svAv"></div><b id="svName" style="cursor:pointer"></b><small id="svTime"></small><button id="svDel">🗑</button><button id="svAdd" aria-label="add">+</button><button onclick="fbStoryClose()">✕</button></div>
+  <div class="svhead"><div class="avatar" id="svAv"></div><b id="svName"></b><small id="svTime"></small><button id="svDel">🗑</button><button id="svAdd" aria-label="add">+</button><button onclick="fbStoryClose()">✕</button></div>
   <div id="svTap" onclick="fbStoryTap(event)"><img id="svImg"></div>
   <div id="svCap"></div>
   <div id="svAct"><button id="svLike"></button><button id="svCmt">💬</button><button id="svShare">📤</button><button id="svSave"></button></div>
@@ -1362,9 +1362,6 @@ function renderRail() {
     box.appendChild(d);
   }
   stories.forEach(function (x) { add(x.uid, x.name, true); });
-  feed.forEach(function (p) { add(p.uid, p.name, false); });
-  Object.keys(known).sort(function (a, b) { return known[b].at - known[a].at; }).forEach(function (k) { add(k, known[k].name, false, true); });
-  try { localStorage.setItem('railKnown', JSON.stringify(known)); } catch (e) {}
 }
 function renderList(box, list, minimal) {
   box.innerHTML = '';
@@ -1638,7 +1635,7 @@ function showStory() {
   $('svName').textContent = x.name || 'User'; $('svTime').textContent = timeAgo(x.at);
   setAv($('svAv'), x.name, null);
   getUser(x.uid).then(function (u) { if (sv.list[sv.i] === x) { if (u && u.name) $('svName').textContent = u.name; setAv($('svAv'), (u && u.name) || x.name, u); } });
-  $('svName').onclick = function () { window.fbStoryClose(); openUserPosts(x.uid); };
+  $('svName').onclick = null; $('svAv').onclick = null;
   const mine = !!(me && x.uid === me.uid) && !sv.single;
   $('svDel').style.display = mine ? 'inline-block' : 'none';
   $('svAdd').style.display = mine ? 'inline-block' : 'none';
