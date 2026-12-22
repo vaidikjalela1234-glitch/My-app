@@ -1,6 +1,6 @@
 /* Simple service worker: opens the app even with no internet.
    HTML is fetched from the network first so updates show up quickly. */
-const CACHE = 'my-app-v1';
+const CACHE = 'my-app-v2';
 const FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', function (e) {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;   // Firebase and other sites go straight to the network
   e.respondWith(
-    fetch(req).then(function (res) {
+    fetch(req, { cache: 'no-cache' }).then(function (res) {
       const copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
       return res;
