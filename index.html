@@ -1958,16 +1958,16 @@ function memTap(i) {
   memDraw();
   if (Object.keys(s.done).length === 16) setTimeout(function () { gFx('win'); }, 350);
 }
-/* 2048 (swipe on the board) */
-var C48 = { 0: '#e8e4f5', 2: '#fff3c4', 4: '#ffe08a', 8: '#ffb86b', 16: '#ff9248', 32: '#ff7043', 64: '#ff5252', 128: '#a78bfa', 256: '#8b6cff', 512: '#6d4aff', 1024: '#4f33cc', 2048: '#2e1f99' };
-function g48Add(g) { var e = []; for (var i = 0; i < 16; i++) if (!g[i]) e.push(i); if (e.length) g[e[Math.floor(Math.random() * e.length)]] = Math.random() < 0.9 ? 2 : 4; }
-function g48Start() { var g = []; for (var i = 0; i < 16; i++) g.push(0); g48Add(g); g48Add(g); G.st = { g: g, score: 0 }; g48Draw(); }
+/* 2048: tiles slide, board tilts in 3D */
+var C48 = { 2: '#fff3c4', 4: '#ffe08a', 8: '#ffb86b', 16: '#ff9248', 32: '#ff7043', 64: '#ff5252', 128: '#a78bfa', 256: '#8b6cff', 512: '#6d4aff', 1024: '#4f33cc', 2048: '#2e1f99' };
+function g48Start() { G.st = { tiles: [], id: 0, score: 0, els: {}, busy: false, won: false, lost: false }; g48Draw(); g48Spawn(); g48Spawn(); g48Info(); }
+function g48Grid() { var g = []; for (var i = 0; i < 16; i++) g.push(0); G.st.tiles.forEach(function (t) { if (!t.into) g[t.r * 4 + t.c] = t.v; }); return g; }
 function g48Can(g) { for (var i = 0; i < 16; i++) { if (!g[i]) return true; if (i % 4 < 3 && g[i] === g[i + 1]) return true; if (i < 12 && g[i] === g[i + 4]) return true; } return false; }
+function g48Info() { var s = G.st; gEl('gInfo').textContent = t('gScore') + ': ' + s.score + (s.lost ? ' — ' + t('gOver') : ''); }
 function g48Draw() {
-  var s = G.st, h = '<div id="b48" style="display:grid;grid-template-columns:repeat(4,72px);gap:6px;justify-content:center;touch-action:none;background:#cfc8ee;padding:6px;border-radius:12px;width:max-content;margin:0 auto">';
-  for (var i = 0; i < 16; i++) { var v = s.g[i]; h += '<div style="height:72px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:bold;font-size:' + (v > 999 ? 20 : 26) + 'px;color:#3a2e80;background:' + (C48[v] || '#2e1f99') + '">' + (v || '') + '</div>'; }
-  gEl('gBoard').innerHTML = h + '</div>';
-  gEl('gInfo').textContent = t('gScore') + ': ' + s.score + (g48Can(s.g) ? '' : ' — ' + t('gOver'));
+  var h = '<div id="b48" style="position:relative;width:318px;height:318px;margin:0 auto;background:#cfc8ee;border-radius:12px;touch-action:none;transform-style:preserve-3d;transition:transform .14s ease-out;box-shadow:0 12px 20px rgba(60,40,140,.3)">';
+  for (var i = 0; i < 16; i++) h += '<div style="position:absolute;width:72px;height:72px;border-radius:8px;background:#e8e4f5;left:' + (6 + (i % 4) * 78) + 'px;top:' + (6 + Math.floor(i / 4) * 78) + 'px"></div>';
+  gEl('gBoard').innerHTML = '<div style="perspective:700px;padding:10px 0">' + h + '</div></div>';
   var b = gEl('b48'), x0, y0;
   b.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   b.addEventListener('touchend', function (e) {
@@ -1976,21 +1976,55 @@ function g48Draw() {
     g48Move(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 2) : (dy < 0 ? 1 : 3));
   }, { passive: true });
 }
+function g48Pop(el) { var f = el.firstChild; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = 'cellPop .28s ease-out'; }
+function g48Sync() {
+  var s = G.st, b = gEl('b48'); if (!b) return;
+  s.tiles.forEach(function (tl) {
+    var el = s.els[tl.id];
+    if (!el) {
+      el = document.createElement('div'); el.style.cssText = 'position:absolute;left:0;top:0;width:72px;height:72px;transition:transform .14s ease-out';
+      el.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:bold;color:#3a2e80;box-shadow:0 4px 6px rgba(0,0,0,.25)"></div>';
+      b.appendChild(el); s.els[tl.id] = el; if (tl.isNew) { g48Pop(el); tl.isNew = false; }
+    }
+    el.style.transform = 'translate(' + (6 + tl.c * 78) + 'px,' + (6 + tl.r * 78) + 'px)';
+    var f = el.firstChild; f.textContent = tl.v; f.style.background = C48[tl.v] || '#2e1f99'; f.style.fontSize = (tl.v > 999 ? 20 : 26) + 'px'; if (tl.v > 4 && tl.v < 2048) f.style.color = '#fff'; else f.style.color = tl.v === 2048 ? '#fff' : '#3a2e80';
+  });
+}
+function g48Spawn() {
+  var s = G.st, g = g48Grid(), e = []; for (var i = 0; i < 16; i++) if (!g[i]) e.push(i); if (!e.length) return;
+  var p = e[Math.floor(Math.random() * e.length)];
+  s.tiles.push({ id: ++s.id, v: Math.random() < 0.9 ? 2 : 4, r: Math.floor(p / 4), c: p % 4, isNew: true }); g48Sync();
+}
 function g48Move(d) {
-  var s = G.st; if (!s || G.name !== 'g2048') return;
-  var moved = false;
+  var s = G.st; if (!s || G.name !== 'g2048' || s.busy || s.lost) return;
+  s.tiles.forEach(function (tl) { tl.merged = false; delete tl.into; });
+  var moved = false, gained = 0;
   for (var k = 0; k < 4; k++) {
-    var idx = [];
-    for (var j = 0; j < 4; j++) idx.push(d === 0 ? k * 4 + j : d === 2 ? k * 4 + 3 - j : d === 1 ? j * 4 + k : (3 - j) * 4 + k);
-    var vals = idx.map(function (p) { return s.g[p]; }).filter(Boolean), out = [];
-    for (var i = 0; i < vals.length; i++) { if (vals[i] === vals[i + 1]) { out.push(vals[i] * 2); s.score += vals[i] * 2; i++; } else out.push(vals[i]); }
-    while (out.length < 4) out.push(0);
-    for (var m = 0; m < 4; m++) { if (s.g[idx[m]] !== out[m]) moved = true; s.g[idx[m]] = out[m]; }
+    var line = s.tiles.filter(function (tl) { return (d === 0 || d === 2) ? tl.r === k : tl.c === k; });
+    line.sort(function (a, b) { var pa = (d === 0 || d === 2) ? a.c : a.r, pb = (d === 0 || d === 2) ? b.c : b.r; return (d === 0 || d === 1) ? pa - pb : pb - pa; });
+    var slot = 0, last = null;
+    line.forEach(function (tl) {
+      if (last && !last.merged && last.v === tl.v) { tl.r = last.r; tl.c = last.c; tl.into = last; last.merged = true; last.nv = last.v * 2; gained += last.nv; moved = true; }
+      else {
+        var nr = (d === 0 || d === 2) ? k : (d === 1 ? slot : 3 - slot), nc = (d === 0 || d === 2) ? (d === 0 ? slot : 3 - slot) : k;
+        if (tl.r !== nr || tl.c !== nc) moved = true; tl.r = nr; tl.c = nc; last = tl; slot++;
+      }
+    });
   }
-  if (moved) g48Add(s.g);
-  g48Draw();
-  if (!s.won && s.g.indexOf(2048) >= 0) { s.won = true; setTimeout(function () { gFx('win'); }, 250); }
-  else if (moved && !s.lost && !g48Can(s.g)) { s.lost = true; setTimeout(function () { gFx('lose'); }, 250); }
+  if (!moved) return;
+  s.busy = true; s.score += gained; g48Sync();
+  var b = gEl('b48'), tilt = ['rotateY(-14deg)', 'rotateX(14deg)', 'rotateY(14deg)', 'rotateX(-14deg)'][d];
+  b.style.transform = tilt + ' translateZ(14px)';
+  setTimeout(function () { b.style.transform = 'rotateX(0) rotateY(0)'; }, 140);
+  setTimeout(function () {
+    if (G.st !== s) return;
+    s.tiles = s.tiles.filter(function (tl) { if (tl.into) { var el = s.els[tl.id]; if (el) el.remove(); delete s.els[tl.id]; return false; } return true; });
+    s.tiles.forEach(function (tl) { if (tl.merged) { tl.v = tl.nv; tl.merged = false; g48Sync(); g48Pop(s.els[tl.id]); } });
+    g48Spawn(); s.busy = false;
+    if (!s.won && s.tiles.some(function (tl) { return tl.v === 2048; })) { s.won = true; g48Info(); setTimeout(function () { gFx('win'); }, 150); return; }
+    if (!g48Can(g48Grid())) { s.lost = true; g48Info(); setTimeout(function () { gFx('lose'); }, 150); return; }
+    g48Info();
+  }, 180);
 }
 document.addEventListener('keydown', function (e) { var m = { ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2, ArrowDown: 3 }[e.key]; if (m !== undefined && G.name === 'g2048') { e.preventDefault(); g48Move(m); } });
 /* Relaxing sounds made with Web Audio (original, no files) */
