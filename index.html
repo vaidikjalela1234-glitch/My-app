@@ -220,7 +220,7 @@
   .navav { width: 27px; height: 27px; border-radius: 50%; background: #ece8ff; margin: 0 auto 1px; font-size: 15px; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: center; color: #4a3bb0; font-weight: 700; }
   #nav button.on .navav { outline: 2px solid #6d4aff; outline-offset: 1px; }
   body.dark .navav { background-color: #3a3358; color: #d6ccff; }
-  body.inconv #nav, body.inconv .topbar { display: none; }
+  body.inconv #nav, body.inconv .topbar, body.ingame #nav, body.ingame .topbar { display: none; }
   /* ચેટ યાદી */
   .chatrow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; border-radius: 16px; margin-bottom: 10px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
   .avatar { background-size: cover; background-position: center; }
@@ -493,7 +493,6 @@
   </div>
   <div id="exG" style="display:none">
     <div id="gMenu">
-      <h1 data-i18n="exGames"></h1>
       <div class="card" onclick="gOpen('ttt')" style="cursor:pointer"><b>❌⭕ <span data-i18n="gTtt"></span></b></div>
       <div class="card" onclick="gOpen('mem')" style="cursor:pointer"><b>🧠 <span data-i18n="gMem"></span></b></div>
       <div class="card" onclick="gOpen('g2048')" style="cursor:pointer"><b>🔢 <span data-i18n="g2048"></span></b></div>
@@ -2072,14 +2071,14 @@ function exTab(x) {
   document.getElementById('exTitle').textContent = t(x === 'M' ? 'exMusic' : x === 'G' ? 'exGames' : 'exLive');
   if (x === 'V' && !vCount) startVideos();
   if (x === 'M') musicBuild();
-  if (x === 'G') gClose();
+  gClose();
   window.scrollTo(0, 0);
 }
 var G = { name: '', st: null };
 function exSearchGo() { show('chatlist'); setTimeout(function () { var q = document.getElementById('peopleQ'); if (q) q.focus(); }, 150); }
 function gEl(id) { return document.getElementById(id); }
-function gOpen(n) { G.name = n; gEl('gMenu').style.display = 'none'; gEl('gPlay').style.display = 'block'; gEl('gTitle').textContent = t(n === 'ttt' ? 'gTtt' : n === 'mem' ? 'gMem' : 'g2048'); gStart(); }
-function gClose() { G.pendingRestart = false; gEl('gPlay').style.display = 'none'; gEl('gMenu').style.display = 'block'; G.name = ''; }
+function gOpen(n) { G.name = n; gEl('gMenu').style.display = 'none'; gEl('gPlay').style.display = 'block'; gEl('exBack').style.display = 'none'; document.body.classList.add('ingame'); window.scrollTo(0, 0); gEl('gTitle').textContent = t(n === 'ttt' ? 'gTtt' : n === 'mem' ? 'gMem' : 'g2048'); gStart(); }
+function gClose() { document.body.classList.remove('ingame'); if (curEx === 'G') gEl('exBack').style.display = 'block'; G.pendingRestart = false; gEl('gPlay').style.display = 'none'; gEl('gMenu').style.display = 'block'; G.name = ''; }
 function gStart() { G.pendingRestart = false; if (G.name === 'ttt') tttStart(); else if (G.name === 'mem') memStart(); else if (G.name === 'g2048') g48Start(); gCtlDraw(); }
 function gCtlDraw() {
   var IU = '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>',
