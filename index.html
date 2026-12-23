@@ -85,8 +85,8 @@
   .topav { border: 0; background: none; padding: 0 0 0 6px; cursor: pointer; }
   .topav .avatar { width: 42px; height: 42px; font-size: 16px; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(80,50,200,.35); }
   .hero2 { display: flex; gap: 10px; margin-bottom: 4px; }
-  .heroCard { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; padding: 12px 10px 12px 6px; border-radius: 26px; background: linear-gradient(135deg, #f1e8ff 0%, #d8cbff 55%, #cdd4ff 100%); box-shadow: 0 8px 20px rgba(109,74,255,.18); }
-  .heroCard .robot { width: 98px; height: 114px; margin: 0 0 -4px -2px; flex: none; filter: drop-shadow(0 6px 6px rgba(60,40,160,.25)); }
+  .heroCard { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0; height: 132px; padding: 0 10px 0 0; border-radius: 26px; overflow: hidden; background: linear-gradient(165deg, #ece6fd 0%, #d9d0fd 55%, #c9bffd 100%); box-shadow: 0 8px 20px rgba(109,74,255,.18); }
+  .heroCard .robot { height: 100%; width: auto; flex: none; display: block; -webkit-mask-image: linear-gradient(90deg,#000 78%,transparent); mask-image: linear-gradient(90deg,#000 78%,transparent); }
   .heroCard .ht { min-width: 0; }
   .heroCard b { font-size: 18px; display: block; color: #2a1f6e; }
   .heroCard p { margin: 2px 0 8px; font-size: 12.5px; color: #3c3480; line-height: 1.3; }
@@ -364,39 +364,7 @@
 <div id="home" class="screen active">
   <div class="hero2">
     <div class="heroCard">
-      <svg class="robot" viewBox="0 0 120 140" aria-hidden="true">
-        <defs>
-          <linearGradient id="rw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef0fb"/><stop offset="1" stop-color="#c9cdea"/></linearGradient>
-          <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8bff"/><stop offset="1" stop-color="#1f55d8"/></linearGradient>
-          <radialGradient id="rv" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#2a2f55"/><stop offset="1" stop-color="#05061a"/></radialGradient>
-          <radialGradient id="re" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#b6f4ff"/><stop offset="1" stop-color="#18c4ff"/></radialGradient>
-        </defs>
-        <ellipse cx="60" cy="134" rx="30" ry="4" fill="#4a2bd8" opacity=".16"/>
-        <!-- body -->
-        <path d="M34 92q26-10 52 0 6 22-4 38H38q-10-16-4-38z" fill="url(#rw)" stroke="#c4c8e6" stroke-width="1.5"/>
-        <path d="M44 100q16 6 32 0" stroke="#aab1dc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <circle cx="60" cy="112" r="5" fill="url(#rb)"/>
-        <!-- left arm -->
-        <path d="M36 98q-14 8-14 24" stroke="url(#rw)" stroke-width="11" fill="none" stroke-linecap="round"/>
-        <circle cx="22" cy="124" r="7" fill="url(#rw)" stroke="#c4c8e6" stroke-width="1.5"/>
-        <!-- right arm pointing -->
-        <path d="M84 98q18-4 26-26" stroke="url(#rw)" stroke-width="11" fill="none" stroke-linecap="round"/>
-        <circle cx="111" cy="68" r="7" fill="url(#rw)" stroke="#c4c8e6" stroke-width="1.5"/>
-        <path d="M113 64l5-12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M113 64l5-12" stroke="#c4c8e6" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-        <!-- headphones band -->
-        <path d="M20 52a40 40 0 0180 0" stroke="url(#rb)" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <!-- head -->
-        <rect x="23" y="20" width="74" height="66" rx="32" fill="url(#rw)" stroke="#c4c8e6" stroke-width="1.5"/>
-        <!-- earcups -->
-        <rect x="11" y="46" width="16" height="30" rx="8" fill="url(#rb)"/><rect x="93" y="46" width="16" height="30" rx="8" fill="url(#rb)"/>
-        <rect x="14" y="52" width="4" height="18" rx="2" fill="#9dc5ff" opacity=".6"/>
-        <!-- visor -->
-        <rect x="30" y="34" width="60" height="42" rx="21" fill="url(#rv)"/>
-        <ellipse cx="47" cy="52" rx="7" ry="8" fill="url(#re)"/><ellipse cx="73" cy="52" rx="7" ry="8" fill="url(#re)"/>
-        <circle cx="49.5" cy="48.5" r="2.4" fill="#fff"/><circle cx="75.5" cy="48.5" r="2.4" fill="#fff"/>
-        <path d="M52 63q8 6.5 16 0" stroke="#4dd7ff" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M38 40q8-4 18-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".25"/>
-      </svg>
+      <img class="robot" src="icons/robot.png" alt="">
       <div class="ht">
         <b id="hello"></b>
         <p data-i18n="heroSub"></p>
