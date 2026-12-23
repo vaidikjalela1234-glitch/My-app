@@ -83,7 +83,7 @@
   .ib.bell { position: relative; }
   .bell i { display: none; position: absolute; top: 5px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: #ff3b4e; border: 2px solid #fff; }
   .topav { border: 0; background: none; padding: 0 0 0 6px; cursor: pointer; }
-  .topav .avatar { width: 36px; height: 36px; font-size: 16px; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(80,50,200,.35); }
+  .topav .avatar { width: 42px; height: 42px; font-size: 16px; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(80,50,200,.35); }
   .hero2 { display: flex; gap: 10px; margin-bottom: 4px; }
   .heroCard { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 12px 10px; border-radius: 24px; background: linear-gradient(135deg, #e6dcff, #cfdcff); box-shadow: 0 6px 16px rgba(109,74,255,.18); }
   .heroCard .robot { width: 78px; height: 86px; flex: none; filter: drop-shadow(0 6px 6px rgba(60,40,160,.25)); }
@@ -93,10 +93,25 @@
   .heroBtn { border: 0; background: linear-gradient(90deg, #3d1fd0, #6d4aff); color: #fff; font-size: 14px; font-weight: 700; padding: 9px 14px; border-radius: 20px; cursor: pointer; box-shadow: 0 5px 10px rgba(61,31,208,.35); }
   .moodcard { width: 92px; flex: none; border: 0; border-radius: 24px; background: linear-gradient(180deg, #e3efff, #f0f4ff); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #3c3480; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 6px 16px rgba(109,74,255,.12); }
   .moodcard .mi { font-size: 46px; line-height: 1.1; filter: drop-shadow(0 4px 4px rgba(0,0,0,.2)); }
-  .moodcard .mt { font-size: 18px; color: #6d4aff; line-height: 1; }
+  .moodcard .mt { font-size: 14px; color: #6d4aff; line-height: 1; font-weight: 700; }
   .sec { display: flex; align-items: center; gap: 8px; margin: 16px 0 10px; }
+  .allgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .xsearch { display: flex; align-items: center; gap: 10px; background: #f1eeff; border-radius: 16px; padding: 13px 14px; color: #8a86a8; cursor: pointer; margin: 6px 0 14px; }
+  .xsearch span { flex: 1; font-size: 15px; } .xsearch .ico { width: 22px; height: 22px; } .xsearch .fl { color: #6d4aff; }
+  .xgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .xt { border: 0; border-radius: 20px; padding: 14px 6px; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,.14); }
+  .xt .xe { font-size: 34px; line-height: 1; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); } .xt b { font-size: 13px; text-align: center; }
+  .xrow { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+  .xth { flex: none; width: 108px; height: 140px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 22px 0 8px; color: #fff; font-size: 40px; cursor: pointer; }
+  .xth small { font-size: 12px; font-weight: 700; }
+  .xbig { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 22px; background: linear-gradient(135deg, #2a1f6e, #6d4aff); color: #fff; cursor: pointer; }
+  .xbig span { font-size: 44px; } .xbig b { display: block; font-size: 17px; } .xbig small { opacity: .85; }
+  .xc { flex: none; text-align: center; font-size: 12px; cursor: pointer; width: 66px; }
+  .xcc { width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 4px; }
+  body.dark .xsearch { background: #2c2745; }
   .sec i { width: 4px; height: 22px; border-radius: 2px; background: #6d4aff; }
   .sec b { font-size: 21px; }
+  .seeall { margin-left: auto; border: 0; background: none; color: #6d4aff; font-weight: 700; font-size: 14px; cursor: pointer; }
   body.dark .heroCard { background: linear-gradient(135deg, #3a3358, #2c3560); }
   body.dark .heroCard b, body.dark .heroCard p { color: #eceaff; }
   body.dark .moodcard { background: #3a3358; color: #eceaff; }
@@ -122,6 +137,9 @@
   #menu div:last-child, #langMenu div:last-child { border-bottom: 0; }
   #langMenu { min-width: 150px; right: 56px; }
   .topbar .tb { display: flex; align-items: center; }
+  .topbar .logo { display: flex; align-items: center; gap: 8px; }
+  .lmark { width: 32px; height: 32px; flex: none; }
+  .ico { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
   .topbar .ib { border: 0; background: none; font-size: 21px; line-height: 1; padding: 6px 8px; cursor: pointer; color: inherit; }
   .homewrap { display: flex; gap: 10px; align-items: flex-start; }
   .homemain { flex: 1; min-width: 0; }
@@ -191,7 +209,9 @@
   /* નીચેની પટ્ટી */
   .screen { padding-bottom: 84px; }
   #nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; display: flex; background: #fff; box-shadow: 0 -2px 10px rgba(0,0,0,.1); }
-  #nav button { flex: 1; border: 0; background: none; padding: 10px 0 8px; font-size: 22px; color: #8a86a8; cursor: pointer; }
+  #nav button { flex: 1; border: 0; background: none; padding: 10px 0 8px; font-size: 22px; color: #8a86a8; cursor: pointer; position: relative; }
+  #nav .ico { width: 26px; height: 26px; margin: 0 auto; }
+  #nav button.on::after { content: ''; position: absolute; left: 28%; right: 28%; bottom: 0; height: 3px; border-radius: 3px; background: #6d4aff; }
   #nav button small { display: block; font-size: 12px; margin-top: 2px; }
   #nav button.on { color: #6d4aff; font-weight: 700; }
   .navx { width: 36px; height: 36px; display: block; margin: -4px auto 2px; border-radius: 11px; }
@@ -205,20 +225,33 @@
   .avatar { background-size: cover; background-position: center; }
   .avatar.big { width: 90px; height: 90px; font-size: 36px; margin: 8px auto; }
   .post { padding: 0; overflow: hidden; }
-  .phead { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; }
-  .phead .avatar { width: 38px; height: 38px; font-size: 18px; }
+  .phead { display: flex; align-items: center; gap: 12px; padding: 12px 12px 6px; cursor: pointer; }
+  .phead .avatar { width: 44px; height: 44px; font-size: 20px; }
+  .phead .pw { flex: 1; min-width: 0; }
+  .phead .pw b { font-size: 16px; }
+  .pdots { border: 0; background: none; font-size: 22px; padding: 4px 8px; color: #6b6890; cursor: pointer; }
+  .pmenu { position: absolute; right: 22px; margin-top: -4px; background: #fff; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,.22); z-index: 3; overflow: hidden; }
+  .pmenu button { border: 0; background: none; padding: 12px 18px; font-size: 15px; cursor: pointer; color: inherit; }
+  body.dark .pmenu { background: #2c2745; color: #eceaff; }
+  .card.post { position: relative; }
+  .pimg { border-radius: 18px; width: calc(100% - 24px) !important; margin: 0 12px; }
   .phead small { color: #8a86a8; display: block; }
   .pimg { width: 100%; display: block; background: #eee; }
-  .pact { display: flex; gap: 6px; padding: 8px 10px; flex-wrap: wrap; }
-  .pact button { border: 0; background: #ece8ff; color: #4a3bb0; border-radius: 16px; padding: 6px 12px; font-size: 15px; cursor: pointer; }
-  .pact button.on { background: #ffd9e0; color: #c0153b; }
-  .pcap { padding: 0 12px 10px; font-size: 15px; word-wrap: break-word; }
+  .pact { display: flex; align-items: center; gap: 18px; padding: 10px 14px 6px; }
+  .pact button { border: 0; background: none; color: #3a3560; padding: 2px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .pact button.bk { margin-left: auto; }
+  .pact .ico { width: 25px; height: 25px; }
+  .pact .ico.on { fill: currentColor; }
+  .pact button.bl.on { color: #e0245e; }
+  .pact button.bk.on { color: #6d4aff; }
+  .pn2 { display: none; }
+  .pcap { padding: 0 14px 10px; font-size: 15px; word-wrap: break-word; }
   .pcom { padding: 0 12px 12px; font-size: 14px; }
   .crow { margin: 5px 0; word-wrap: break-word; }
   .crow a { color: #c0153b; margin-left: 6px; cursor: pointer; font-size: 12px; }
   .cin { display: flex; gap: 6px; margin-top: 8px; }
   .cin input { flex: 1; }
-  body.dark .pact button { background: #3a3358; color: #d6ccff; }
+  body.dark .pact button { color: #d6ccff; }
   .avatar { width: 48px; height: 48px; border-radius: 50%; background: #ece8ff; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
   .chatrow .nm { font-weight: 600; }
   .chatrow .pv { font-size: 14px; color: #7a76a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62vw; }
@@ -301,11 +334,9 @@
 </div>
 
 <div class="topbar">
-  <span class="logo">My App</span>
+  <span class="logo"><svg class="lmark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d4aff"/><stop offset="1" stop-color="#c06cff"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="10" fill="url(#lg)"/><path d="M8 22V11l8 8 8-8v11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>My App</span></span>
   <span class="tb">
-    <button class="ib bell" onclick="fbBell()" aria-label="notifications">🔔<i id="bellDot"></i></button>
-    <button class="ib" onclick="shareApp()" aria-label="share">📤</button>
-    <button class="ib" onclick="toggleLang(event)" aria-label="language">🌐</button>
+    <button class="ib bell" onclick="fbBell()" aria-label="notifications"><svg viewBox="0 0 24 24" class="ico"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 004 0"/></svg><i id="bellDot"></i></button>
     <button class="topav" onclick="toggleMenu(event)" aria-label="menu"><div class="avatar" id="topAvI"></div></button>
   </span>
 </div>
@@ -315,6 +346,10 @@
   <div onclick="pickLang('hi')">हिन्दी</div>
 </div>
 <div id="menu">
+  <div data-i18n="shareApp" onclick="document.getElementById('menu').style.display='none';shareApp()"></div>
+  <div class="lg" onclick="document.getElementById('menu').style.display='none';pickLang('en')">🌐 English</div>
+  <div class="lg" onclick="document.getElementById('menu').style.display='none';pickLang('gu')">🌐 ગુજરાતી</div>
+  <div class="lg" onclick="document.getElementById('menu').style.display='none';pickLang('hi')">🌐 हिन्दी</div>
   <div data-i18n="menuProfile" onclick="document.getElementById('menu').style.display='none';window.fbProfileMe&&fbProfileMe()"></div>
   <div data-i18n="menuSaved" onclick="document.getElementById('menu').style.display='none';window.fbSavedOpen&&fbSavedOpen()"></div>
   <div data-i18n="menuHistory" onclick="go('history')"></div>
@@ -337,7 +372,7 @@
         <circle cx="41" cy="48" r="5" fill="#4dd7ff"/><circle cx="59" cy="48" r="5" fill="#4dd7ff"/>
         <path d="M44 56 q6 4 12 0" stroke="#4dd7ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         <rect x="30" y="80" width="40" height="26" rx="13" fill="url(#rg)" stroke="#b9acff" stroke-width="2"/>
-        <circle cx="50" cy="93" r="5" fill="#6d4aff"/>
+        <circle cx="50" cy="93" r="5" fill="#6d4aff"/><path d="M18 52a32 32 0 0164 0" stroke="#6d4aff" stroke-width="3" fill="none" opacity=".0"/>
       </svg>
       <div class="ht">
         <b id="hello"></b>
@@ -356,7 +391,7 @@
     <div class="card" id="aiReply"></div>
     <p class="note" data-i18n="aiNote"></p>
   </div>
-  <div class="sec"><i></i><b data-i18n="storiesT"></b></div>
+  <div class="sec"><i></i><b data-i18n="storiesT"></b><button class="seeall" onclick="window.fbAllStories&&fbAllStories()"><span data-i18n="seeAll"></span> →</button></div>
   <div class="homewrap">
     <div id="storyRail">
       <div class="st add" id="myStory"></div>
@@ -439,12 +474,24 @@
 
 <!-- Videos (long) -->
 <div id="videos" class="screen">
-  <div class="chips" id="exTabs">
+  <div class="chips" id="exTabs" style="display:none">
+    <button class="chip" onclick="exTab('H')">←</button>
     <button class="chip on" id="exTabV" data-i18n="exVideos" onclick="exTab('V')"></button>
     <button class="chip" id="exTabM" data-i18n="exMusic" onclick="exTab('M')"></button>
     <button class="chip" id="exTabG" data-i18n="exGames" onclick="exTab('G')"></button>
   </div>
-  <div id="exV">
+  <div id="exH">
+    <h1 data-i18n="exploreT"></h1>
+    <div class="xsearch" onclick="exSearchGo()"><svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span data-i18n="exSearch"></span><svg viewBox="0 0 24 24" class="ico fl"><path d="M4 7h16M7 12h10M10 17h4"/></svg></div>
+    <div class="xgrid"><button class="xt" style="background:linear-gradient(135deg,#8b6cff,#6d4aff)" onclick="exTab('V')"><span class="xe">🎬</span><b data-i18n="exTileVid"></b></button><button class="xt" style="background:linear-gradient(135deg,#ff7ac8,#e0409a)" onclick="exTab('M')"><span class="xe">🎵</span><b data-i18n="exMusic"></b></button><button class="xt" style="background:linear-gradient(135deg,#ffb347,#ff8a2b)" onclick="exTab('G')"><span class="xe">🎮</span><b data-i18n="exGames"></b></button><button class="xt" style="background:linear-gradient(135deg,#3ec9a7,#1fa58a)" onclick="exSearchGo()"><span class="xe">👥</span><b data-i18n="exPeople"></b></button><button class="xt" style="background:linear-gradient(135deg,#5aa9ff,#3a78ee)" onclick="show('home');toggleAi()"><span class="xe">🤖</span><b data-i18n="exAi"></b></button><button class="xt" style="background:linear-gradient(135deg,#ff6b6b,#e03b5a)" onclick="alert(t('soon'))"><span class="xe">📡</span><b data-i18n="exLive"></b></button></div>
+    <div class="sec"><i></i><b data-i18n="trending"></b></div>
+    <div class="xrow"><div class="xth" style="background:linear-gradient(160deg,#ff9a8b,#ff6a88)" onclick="exTab('V')"><span>🏏</span><small>▶ 1.2M</small></div><div class="xth" style="background:linear-gradient(160deg,#a18cd1,#6d4aff)" onclick="exTab('V')"><span>🎧</span><small>▶ 860K</small></div><div class="xth" style="background:linear-gradient(160deg,#84fab0,#3ec9a7)" onclick="exTab('V')"><span>🌿</span><small>▶ 540K</small></div><div class="xth" style="background:linear-gradient(160deg,#fbc2eb,#e0409a)" onclick="exTab('V')"><span>💃</span><small>▶ 2.1M</small></div></div>
+    <div class="sec"><i></i><b data-i18n="forYou"></b></div>
+    <div class="xbig" onclick="exTab('M')"><span>🌙</span><div><b data-i18n="xbigT"></b><small data-i18n="xbigS"></small></div></div>
+    <div class="sec"><i></i><b data-i18n="communities"></b></div>
+    <div class="xrow"><div class="xc" onclick="exTab('G')"><div class="xcc" style="background:#ffe0b0">🎮</div><small>Gaming</small></div><div class="xc" onclick="exTab('M')"><div class="xcc" style="background:#ffd0ea">🎵</div><small>Music</small></div><div class="xc" onclick="alert(t('soon'))"><div class="xcc" style="background:#d6ecff">💬</div><small>Quotes</small></div><div class="xc" onclick="alert(t('soon'))"><div class="xcc" style="background:#d5f5e6">🏏</div><small>Cricket</small></div><div class="xc" onclick="alert(t('soon'))"><div class="xcc" style="background:#e6dcff">💻</div><small>Tech</small></div></div>
+  </div>
+  <div id="exV" style="display:none">
     <h1 data-i18n="navVideo"></h1>
     <p class="note" data-i18n="vidDemo" style="margin-bottom:10px"></p>
     <div class="chips" id="vchips"></div>
@@ -551,14 +598,18 @@
 
 <!-- Bottom bar -->
 <div id="nav">
-  <button id="navHome" class="on" onclick="show('home')">🏠<small data-i18n="navHome"></small></button>
-  <button id="navReels" onclick="openReels()">🎞️<small data-i18n="navReels"></small></button>
-  <button id="navExplore" onclick="show('videos')"><img class="navx" src="icons/explore.png" alt=""><small data-i18n="navExplore"></small></button>
-  <button id="navChat" onclick="show('chatlist')">💬<small data-i18n="navChat"></small></button>
-  <button id="navProfile" onclick="window.fbProfileMe&&fbProfileMe()"><div class="navav" id="navAv">👤</div><small data-i18n="navProfile"></small></button>
-</div>
+  <button id="navHome" class="on" onclick="show('home')"><svg viewBox="0 0 24 24" class="ico"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg><small data-i18n="navHome"></small></button>
+  <button id="navReels" onclick="openReels()"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 6l3 4M13 6l3 4"/><path d="M10.5 13.5v3l3-1.5z"/></svg><small data-i18n="navReels"></small></button>
+  <button id="navExplore" onclick="show('videos');exTab('H')"><svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><small data-i18n="navExplore"></small></button>
+  <button id="navChat" onclick="show('chatlist')"><svg viewBox="0 0 24 24" class="ico"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.4"/></svg><small data-i18n="navChat"></small></button>
+  <button id="navProfile" onclick="window.fbProfileMe&&fbProfileMe()"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><div class="navav" id="navAv" style="display:none">👤</div><small data-i18n="navProfile"></small></button>
 
 <!-- Posts feed -->
+<div id="allstories" class="screen">
+  <h1 data-i18n="storiesT"></h1>
+  <div id="allList" class="allgrid"></div>
+</div>
+
 <div id="posts" class="screen">
   <h1 data-i18n="navPosts"></h1>
   <div class="card" id="postLogin">
@@ -692,11 +743,11 @@ var T = {
   en: {
     ageTitle: 'Confirm your age', ageText: 'Everyone can use this app. Enter your date of birth so we can put you in the right group. We do not save it. We only save whether you are 18+ or under 18. People under 18 can chat only with other people under 18, and adults only with adults.', ageBtn: 'Continue', ageNo: 'Sorry, this app is only for people aged 13 and above.', block: '🚫 Block', report: '🚩 Report', blockConfirm: 'Block this person? They will not be able to message you. You can still message them and unblock any time.', blockBar: 'You blocked this person. They cannot message you. You can still message them.', unblockOpt: '✅ Unblock', blockedMsg: '', reportTitle: 'Report this person', rSpam: 'Spam', rAbuse: 'Abuse or harassment', rFake: 'Fake account', rInapp: 'Inappropriate content', rOther: 'Other', rInclude: 'Share the last messages with the report', submit: 'Submit', cancel: 'Cancel', reportThanks: 'Thank you. Your report was sent.', alsoBlock: 'Also block this person?', blockedUsers: '🚫 Blocked users', noBlocked: 'You have not blocked anyone.', unblock: 'Unblock', sendFail: 'Message could not be sent.', pickReason: 'Please pick a reason.', badDate: 'Please enter a valid date of birth.',
     waitNet: 'No internet. Messages will be sent when you are back online.',
-    reqTitle: 'Message requests', exVideos: 'Videos', exMusic: 'Music', exGames: 'Games', musicNote: 'Relaxing sounds made inside the app (no copyright issues). Real songs can be added later with licences.', mVol: 'Volume', mStop: 'Stop music', gTtt: 'Tic-Tac-Toe', gMem: 'Memory match', g2048: '2048', gNew: 'New game', gWin: 'You win! 🎉', gLose: 'Computer wins', gDraw: 'Draw', gMoves: 'Moves', gScore: 'Score', gOver: 'Game over', gYourTurn: 'You are ❌. Your turn.', mRain: 'Rain 🌧️', mWaves: 'Ocean waves 🌊', mPad: 'Calm music 🎹', mFocus: 'Deep focus 🎧', gEasy: 'Easy', gMedium: 'Medium', gHard: 'Hard', mPrev: 'Previous', mNext: 'Next', gThink: 'Computer is thinking...', gUndo: 'Undo', gRedo: 'Redo', folrs: 'Followers', folng: 'Following', folBtn: 'Follow', folBack: 'Follow back', folReq: 'Requested', folIng: 'Following ✓', folUnQ: 'Unfollow this person?', folRemove: 'Remove', folReqs: 'Follow requests', folNone: 'Nobody here yet.', folWants: '{n} wants to follow you', folCancelQ: 'Cancel your follow request?', folRemQ: 'Remove this follower?', heroSub: 'Chat with AI, get advice, or just talk...', heroBtn: 'Chat with AI', storiesT: 'Stories', slowDown: 'Please wait a few seconds before doing that again.', reqAccept: 'Accept', reqDecline: 'Decline', reqWant: '{n} wants to chat with you', reqWait: 'Your message was sent. You can send more after they accept.', reqPending: 'Waiting for them to accept', reqDeclineQ: 'Decline and block this person?', signIn: 'Sign in with Google', signOut: 'Sign out', chatLoginMsg: 'Sign in to chat with other people.', findPeople: 'Find people by name', searchPh: 'Type a name...', noPeople: 'No one found. People appear here after they sign in to this app.', yourChats: 'Your chats', noChats: 'No chats yet. Search a name above to start.', notSignedIn: 'Not signed in', signedAs: 'Signed in as', signErr: 'Sign-in failed.', startChat: 'Chat',
+    reqTitle: 'Message requests', exVideos: 'Videos', exMusic: 'Music', exGames: 'Games', musicNote: 'Relaxing sounds made inside the app (no copyright issues). Real songs can be added later with licences.', mVol: 'Volume', mStop: 'Stop music', gTtt: 'Tic-Tac-Toe', gMem: 'Memory match', g2048: '2048', gNew: 'New game', gWin: 'You win! 🎉', gLose: 'Computer wins', gDraw: 'Draw', gMoves: 'Moves', gScore: 'Score', gOver: 'Game over', gYourTurn: 'You are ❌. Your turn.', mRain: 'Rain 🌧️', mWaves: 'Ocean waves 🌊', mPad: 'Calm music 🎹', mFocus: 'Deep focus 🎧', gEasy: 'Easy', gMedium: 'Medium', gHard: 'Hard', mPrev: 'Previous', mNext: 'Next', gThink: 'Computer is thinking...', gUndo: 'Undo', gRedo: 'Redo', folrs: 'Followers', folng: 'Following', folBtn: 'Follow', folBack: 'Follow back', folReq: 'Requested', folIng: 'Following ✓', folUnQ: 'Unfollow this person?', folRemove: 'Remove', folReqs: 'Follow requests', folNone: 'Nobody here yet.', folWants: '{n} wants to follow you', folCancelQ: 'Cancel your follow request?', folRemQ: 'Remove this follower?', heroSub: 'Chat with AI, get advice, or just talk...', heroBtn: 'Chat with AI', storiesT: 'Stories', shareApp: 'Share app', seeAll: 'See all', exploreT: 'Explore', exSearch: 'Search people, videos, music...', exTileVid: 'Videos & Reels', exPeople: 'People & Communities', exAi: 'AI Tools', exLive: 'Live', trending: 'Trending 🔥', forYou: 'For You ❤️', communities: 'Popular Communities', xbigT: 'Calm sounds for you', xbigS: 'Relax with rain, waves and focus music', soon: 'Coming soon', public: 'Public', slowDown: 'Please wait a few seconds before doing that again.', reqAccept: 'Accept', reqDecline: 'Decline', reqWant: '{n} wants to chat with you', reqWait: 'Your message was sent. You can send more after they accept.', reqPending: 'Waiting for them to accept', reqDeclineQ: 'Decline and block this person?', signIn: 'Sign in with Google', signOut: 'Sign out', chatLoginMsg: 'Sign in to chat with other people.', findPeople: 'Find people by name', searchPh: 'Type a name...', noPeople: 'No one found. People appear here after they sign in to this app.', yourChats: 'Your chats', noChats: 'No chats yet. Search a name above to start.', notSignedIn: 'Not signed in', signedAs: 'Signed in as', signErr: 'Sign-in failed.', startChat: 'Chat',
     navReels: 'Reels', vidDemo: 'Demo videos. Real videos will come with uploads.', playerDemo: 'Demo player. Real video playback will be added with uploads.', upNext: 'Up next', subscribe: 'Subscribe', subscribed: 'Subscribed', channel: 'Demo Channel', part: 'Part', catAll: 'All', catComedy: 'Comedy', catMusic: 'Music', catGames: 'Games', catLearn: 'Learning',
     navExplore: 'Explore', navVideo: 'Video', reelsDemo: 'Demo reels', reelShare: 'Share',
     navHome: 'Home', navChat: 'Chat', chatDemoNote: 'Demo chats. Chatting with real users will work after login is added.', typeMsg: 'Type a message...', sayHi: 'Say hi 👋',
-    hello: 'Hello 👋', helloName: 'Hello {n} 👋',
+    hello: 'Hey there! 👋', helloName: 'Hey {n}! 👋',
     aiTitle: '🤖 Ask AI or write your problem',
     aiPh: 'Type your question or what is on your mind...',
     aiNote: 'What you write stays private. If you feel very sad or anxious, talk to someone close to you. Tele-MANAS helpline: 14416.',
@@ -723,11 +774,11 @@ var T = {
   gu: {
     ageTitle: 'તમારી ઉંમર ચકાસો', ageText: 'આ એપ દરેક ઉંમરના લોકો વાપરી શકે છે. તમારી જન્મતારીખ લખો, જેથી તમને સાચા જૂથમાં મૂકી શકાય. અમે તે સાચવતા નથી, ફક્ત તમે 18+ છો કે 18 થી નાના તેટલું જ સાચવીએ છીએ. 18 થી નાના લોકો ફક્ત 18 થી નાના લોકો સાથે જ ચેટ કરી શકે છે, અને પુખ્ત ફક્ત પુખ્ત સાથે.', ageBtn: 'આગળ વધો', ageNo: 'માફ કરજો, આ એપ ફક્ત 13 વર્ષ કે તેથી વધુ ઉંમરના લોકો માટે છે.', block: '🚫 બ્લોક કરો', report: '🚩 રિપોર્ટ કરો', blockConfirm: 'આ વ્યક્તિને બ્લોક કરવી છે? તે તમને સંદેશ મોકલી શકશે નહીં. તમે તેને સંદેશ મોકલી શકશો અને ગમે ત્યારે અનબ્લોક કરી શકશો.', blockBar: 'તમે આ વ્યક્તિને બ્લોક કરી છે. તે તમને સંદેશ મોકલી શકશે નહીં. તમે તેને સંદેશ મોકલી શકો છો.', unblockOpt: '✅ અનબ્લોક કરો', blockedMsg: '', reportTitle: 'આ વ્યક્તિનો રિપોર્ટ કરો', rSpam: 'સ્પામ', rAbuse: 'ગાળો કે હેરાનગતિ', rFake: 'નકલી એકાઉન્ટ', rInapp: 'અયોગ્ય સામગ્રી', rOther: 'અન્ય', rInclude: 'રિપોર્ટ સાથે છેલ્લા સંદેશ મોકલો', submit: 'મોકલો', cancel: 'રદ કરો', reportThanks: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', alsoBlock: 'આ વ્યક્તિને બ્લોક પણ કરવી છે?', blockedUsers: '🚫 બ્લોક કરેલા લોકો', noBlocked: 'તમે કોઈને બ્લોક કર્યા નથી.', unblock: 'અનબ્લોક', sendFail: 'સંદેશ મોકલી શકાયો નહીં.', pickReason: 'કૃપા કરીને કારણ પસંદ કરો.', badDate: 'કૃપા કરીને સાચી જન્મતારીખ લખો.',
     waitNet: 'ઇન્ટરનેટ નથી. ઇન્ટરનેટ આવશે ત્યારે સંદેશ મોકલાશે.',
-    reqTitle: 'મેસેજ રિક્વેસ્ટ', exVideos: 'વીડિયો', exMusic: 'સંગીત', exGames: 'ગેમ્સ', musicNote: 'એપની અંદર બનાવેલા શાંત અવાજો (કૉપીરાઇટની સમસ્યા નથી). સાચાં ગીતો લાઇસન્સ સાથે પછી ઉમેરી શકાશે.', mVol: 'અવાજ', mStop: 'સંગીત બંધ કરો', gTtt: 'ટિક-ટેક-ટો', gMem: 'યાદશક્તિ ગેમ', g2048: '2048', gNew: 'નવી ગેમ', gWin: 'તમે જીત્યા! 🎉', gLose: 'કમ્પ્યુટર જીત્યું', gDraw: 'બરાબરી', gMoves: 'ચાલ', gScore: 'સ્કોર', gOver: 'ગેમ પૂરી', gYourTurn: 'તમે ❌ છો. તમારો વારો.', mRain: 'વરસાદ 🌧️', mWaves: 'દરિયાના મોજાં 🌊', mPad: 'શાંત સંગીત 🎹', mFocus: 'ઊંડું ધ્યાન 🎧', gEasy: 'સરળ', gMedium: 'મધ્યમ', gHard: 'અઘરું', mPrev: 'પાછળનું', mNext: 'આગળનું', gThink: 'કમ્પ્યુટર વિચારે છે...', gUndo: 'પાછું', gRedo: 'ફરી આગળ', folrs: 'ફોલોઅર્સ', folng: 'ફોલોઇંગ', folBtn: 'ફોલો કરો', folBack: 'સામે ફોલો કરો', folReq: 'રિક્વેસ્ટ મોકલી', folIng: 'ફોલો કર્યું ✓', folUnQ: 'આ વ્યક્તિને અનફોલો કરવી છે?', folRemove: 'હટાવો', folReqs: 'ફોલો રિક્વેસ્ટ', folNone: 'હજી કોઈ નથી.', folWants: '{n} તમને ફોલો કરવા માગે છે', folCancelQ: 'ફોલો રિક્વેસ્ટ રદ કરવી છે?', folRemQ: 'આ ફોલોઅરને હટાવવો છે?', heroSub: 'AI સાથે વાત કરો, સલાહ લો, કે બસ વાતો કરો...', heroBtn: 'AI સાથે વાત કરો', storiesT: 'સ્ટોરી', slowDown: 'કૃપા કરીને ફરી કરતાં પહેલાં થોડી સેકન્ડ રાહ જુઓ.', reqAccept: 'સ્વીકારો', reqDecline: 'નકારો', reqWant: '{n} તમારી સાથે ચેટ કરવા માગે છે', reqWait: 'તમારો મેસેજ મોકલાઈ ગયો છે. સામેવાળા સ્વીકારે પછી વધુ મોકલી શકશો.', reqPending: 'સ્વીકારવાની રાહ જોવાય છે', reqDeclineQ: 'નકારીને આ વ્યક્તિને બ્લોક કરવી છે?', signIn: 'Google થી સાઇન ઇન કરો', signOut: 'સાઇન આઉટ', chatLoginMsg: 'બીજા લોકો સાથે ચેટ કરવા સાઇન ઇન કરો.', findPeople: 'નામથી લોકોને શોધો', searchPh: 'નામ લખો...', noPeople: 'કોઈ મળ્યું નહીં. લોકો આ એપમાં સાઇન ઇન કરે પછી અહીં દેખાશે.', yourChats: 'તમારી ચેટ', noChats: 'હજી કોઈ ચેટ નથી. શરૂ કરવા ઉપર નામ શોધો.', notSignedIn: 'સાઇન ઇન નથી', signedAs: 'સાઇન ઇન:', signErr: 'સાઇન ઇન થઈ શક્યું નહીં.', startChat: 'ચેટ',
+    reqTitle: 'મેસેજ રિક્વેસ્ટ', exVideos: 'વીડિયો', exMusic: 'સંગીત', exGames: 'ગેમ્સ', musicNote: 'એપની અંદર બનાવેલા શાંત અવાજો (કૉપીરાઇટની સમસ્યા નથી). સાચાં ગીતો લાઇસન્સ સાથે પછી ઉમેરી શકાશે.', mVol: 'અવાજ', mStop: 'સંગીત બંધ કરો', gTtt: 'ટિક-ટેક-ટો', gMem: 'યાદશક્તિ ગેમ', g2048: '2048', gNew: 'નવી ગેમ', gWin: 'તમે જીત્યા! 🎉', gLose: 'કમ્પ્યુટર જીત્યું', gDraw: 'બરાબરી', gMoves: 'ચાલ', gScore: 'સ્કોર', gOver: 'ગેમ પૂરી', gYourTurn: 'તમે ❌ છો. તમારો વારો.', mRain: 'વરસાદ 🌧️', mWaves: 'દરિયાના મોજાં 🌊', mPad: 'શાંત સંગીત 🎹', mFocus: 'ઊંડું ધ્યાન 🎧', gEasy: 'સરળ', gMedium: 'મધ્યમ', gHard: 'અઘરું', mPrev: 'પાછળનું', mNext: 'આગળનું', gThink: 'કમ્પ્યુટર વિચારે છે...', gUndo: 'પાછું', gRedo: 'ફરી આગળ', folrs: 'ફોલોઅર્સ', folng: 'ફોલોઇંગ', folBtn: 'ફોલો કરો', folBack: 'સામે ફોલો કરો', folReq: 'રિક્વેસ્ટ મોકલી', folIng: 'ફોલો કર્યું ✓', folUnQ: 'આ વ્યક્તિને અનફોલો કરવી છે?', folRemove: 'હટાવો', folReqs: 'ફોલો રિક્વેસ્ટ', folNone: 'હજી કોઈ નથી.', folWants: '{n} તમને ફોલો કરવા માગે છે', folCancelQ: 'ફોલો રિક્વેસ્ટ રદ કરવી છે?', folRemQ: 'આ ફોલોઅરને હટાવવો છે?', heroSub: 'AI સાથે વાત કરો, સલાહ લો, કે બસ વાતો કરો...', heroBtn: 'AI સાથે વાત કરો', storiesT: 'સ્ટોરી', shareApp: 'એપ શેર કરો', seeAll: 'બધું જુઓ', exploreT: 'એક્સપ્લોર', exSearch: 'લોકો, વીડિયો, સંગીત શોધો...', exTileVid: 'વીડિયો અને રીલ્સ', exPeople: 'લોકો અને સમુદાય', exAi: 'AI ટૂલ્સ', exLive: 'લાઇવ', trending: 'ટ્રેન્ડિંગ 🔥', forYou: 'તમારા માટે ❤️', communities: 'લોકપ્રિય સમુદાયો', xbigT: 'તમારા માટે શાંત અવાજ', xbigS: 'વરસાદ, મોજા અને ફોકસ સંગીત સાથે આરામ કરો', soon: 'ટૂંક સમયમાં', public: 'પબ્લિક', slowDown: 'કૃપા કરીને ફરી કરતાં પહેલાં થોડી સેકન્ડ રાહ જુઓ.', reqAccept: 'સ્વીકારો', reqDecline: 'નકારો', reqWant: '{n} તમારી સાથે ચેટ કરવા માગે છે', reqWait: 'તમારો મેસેજ મોકલાઈ ગયો છે. સામેવાળા સ્વીકારે પછી વધુ મોકલી શકશો.', reqPending: 'સ્વીકારવાની રાહ જોવાય છે', reqDeclineQ: 'નકારીને આ વ્યક્તિને બ્લોક કરવી છે?', signIn: 'Google થી સાઇન ઇન કરો', signOut: 'સાઇન આઉટ', chatLoginMsg: 'બીજા લોકો સાથે ચેટ કરવા સાઇન ઇન કરો.', findPeople: 'નામથી લોકોને શોધો', searchPh: 'નામ લખો...', noPeople: 'કોઈ મળ્યું નહીં. લોકો આ એપમાં સાઇન ઇન કરે પછી અહીં દેખાશે.', yourChats: 'તમારી ચેટ', noChats: 'હજી કોઈ ચેટ નથી. શરૂ કરવા ઉપર નામ શોધો.', notSignedIn: 'સાઇન ઇન નથી', signedAs: 'સાઇન ઇન:', signErr: 'સાઇન ઇન થઈ શક્યું નહીં.', startChat: 'ચેટ',
     navReels: 'રીલ્સ', vidDemo: 'ડેમો વીડિયો. સાચા વીડિયો અપલોડ ઉમેર્યા પછી આવશે.', playerDemo: 'ડેમો પ્લેયર. સાચા વીડિયો અપલોડ ઉમેર્યા પછી ચાલશે.', upNext: 'હવે પછી', subscribe: 'સબ્સ્ક્રાઇબ', subscribed: 'સબ્સ્ક્રાઇબ કર્યું', channel: 'ડેમો ચેનલ', part: 'ભાગ', catAll: 'બધા', catComedy: 'કોમેડી', catMusic: 'સંગીત', catGames: 'ગેમ્સ', catLearn: 'શીખવું',
     navExplore: 'એક્સપ્લોર', navVideo: 'વીડિયો', reelsDemo: 'ડેમો રીલ્સ', reelShare: 'શેર કરો',
     navHome: 'હોમ', navChat: 'ચેટ', chatDemoNote: 'આ ડેમો ચેટ છે. લૉગિન ઉમેર્યા પછી સાચા યુઝર્સ સાથે વાત થઈ શકશે.', typeMsg: 'સંદેશ લખો...', sayHi: 'હાય કહો 👋',
-    hello: 'નમસ્તે 👋', helloName: 'નમસ્તે {n} 👋',
+    hello: 'નમસ્તે! 👋', helloName: 'નમસ્તે {n}! 👋',
     aiTitle: '🤖 AI ને પૂછો અથવા તમારી સમસ્યા લખો',
     aiPh: 'પ્રશ્ન કે મનની સમસ્યા અહીં સીધી લખો...',
     aiNote: 'તમારું લખાણ ખાનગી રહેશે. ખૂબ દુઃખ કે ચિંતા થતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો. Tele-MANAS હેલ્પલાઇન: 14416.',
@@ -754,11 +805,11 @@ var T = {
   hi: {
     ageTitle: 'अपनी उम्र की पुष्टि करें', ageText: 'इस ऐप को हर उम्र के लोग इस्तेमाल कर सकते हैं। अपनी जन्मतिथि लिखें, ताकि आपको सही समूह में रखा जा सके। हम इसे सहेजते नहीं, सिर्फ़ यह सहेजते हैं कि आप 18+ हैं या 18 से कम। 18 से कम उम्र के लोग सिर्फ़ 18 से कम उम्र वालों से चैट कर सकते हैं, और वयस्क सिर्फ़ वयस्कों से।', ageBtn: 'आगे बढ़ें', ageNo: 'क्षमा करें, यह ऐप सिर्फ़ 13 वर्ष या उससे अधिक उम्र के लोगों के लिए है।', block: '🚫 ब्लॉक करें', report: '🚩 रिपोर्ट करें', blockConfirm: 'इस व्यक्ति को ब्लॉक करें? वह आपको संदेश नहीं भेज पाएगा। आप उसे संदेश भेज सकेंगे और कभी भी अनब्लॉक कर सकेंगे।', blockBar: 'आपने इस व्यक्ति को ब्लॉक किया है। वह आपको संदेश नहीं भेज सकता। आप उसे संदेश भेज सकते हैं।', unblockOpt: '✅ अनब्लॉक करें', blockedMsg: '', reportTitle: 'इस व्यक्ति की रिपोर्ट करें', rSpam: 'स्पैम', rAbuse: 'गाली-गलौज या परेशान करना', rFake: 'नकली अकाउंट', rInapp: 'अनुचित सामग्री', rOther: 'अन्य', rInclude: 'रिपोर्ट के साथ आख़िरी संदेश भेजें', submit: 'भेजें', cancel: 'रद्द करें', reportThanks: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', alsoBlock: 'क्या इस व्यक्ति को ब्लॉक भी करना है?', blockedUsers: '🚫 ब्लॉक किए गए लोग', noBlocked: 'आपने किसी को ब्लॉक नहीं किया है।', unblock: 'अनब्लॉक', sendFail: 'संदेश भेजा नहीं जा सका।', pickReason: 'कृपया कारण चुनें।', badDate: 'कृपया सही जन्मतिथि लिखें।',
     waitNet: 'इंटरनेट नहीं है। इंटरनेट आने पर संदेश भेजे जाएँगे।',
-    reqTitle: 'मैसेज रिक्वेस्ट', exVideos: 'वीडियो', exMusic: 'संगीत', exGames: 'गेम्स', musicNote: 'ऐप के अंदर बनी शांत आवाज़ें (कॉपीराइट की समस्या नहीं)। असली गाने लाइसेंस के साथ बाद में जोड़े जा सकते हैं।', mVol: 'आवाज़', mStop: 'संगीत बंद करें', gTtt: 'टिक-टैक-टो', gMem: 'याददाश्त गेम', g2048: '2048', gNew: 'नया गेम', gWin: 'आप जीते! 🎉', gLose: 'कंप्यूटर जीता', gDraw: 'बराबरी', gMoves: 'चालें', gScore: 'स्कोर', gOver: 'गेम खत्म', gYourTurn: 'आप ❌ हैं। आपकी बारी।', mRain: 'बारिश 🌧️', mWaves: 'समुद्र की लहरें 🌊', mPad: 'शांत संगीत 🎹', mFocus: 'गहरा ध्यान 🎧', gEasy: 'आसान', gMedium: 'मध्यम', gHard: 'कठिन', mPrev: 'पिछला', mNext: 'अगला', gThink: 'कंप्यूटर सोच रहा है...', gUndo: 'पीछे', gRedo: 'आगे', folrs: 'फ़ॉलोअर्स', folng: 'फ़ॉलोइंग', folBtn: 'फ़ॉलो करें', folBack: 'वापस फ़ॉलो करें', folReq: 'रिक्वेस्ट भेजी', folIng: 'फ़ॉलो किया ✓', folUnQ: 'इस व्यक्ति को अनफ़ॉलो करें?', folRemove: 'हटाएँ', folReqs: 'फ़ॉलो रिक्वेस्ट', folNone: 'अभी कोई नहीं।', folWants: '{n} आपको फ़ॉलो करना चाहता है', folCancelQ: 'फ़ॉलो रिक्वेस्ट रद्द करें?', folRemQ: 'इस फ़ॉलोअर को हटाएँ?', heroSub: 'AI से बात करें, सलाह लें, या बस बातें करें...', heroBtn: 'AI से बात करें', storiesT: 'स्टोरी', slowDown: 'कृपया दोबारा करने से पहले कुछ सेकंड रुकें।', reqAccept: 'स्वीकारें', reqDecline: 'अस्वीकार करें', reqWant: '{n} आपसे चैट करना चाहता है', reqWait: 'आपका मैसेज भेज दिया गया है। उनके स्वीकार करने के बाद और भेज सकेंगे।', reqPending: 'स्वीकार करने का इंतज़ार', reqDeclineQ: 'अस्वीकार करके इस व्यक्ति को ब्लॉक करें?', signIn: 'Google से साइन इन करें', signOut: 'साइन आउट', chatLoginMsg: 'दूसरों से चैट करने के लिए साइन इन करें।', findPeople: 'नाम से लोगों को खोजें', searchPh: 'नाम लिखें...', noPeople: 'कोई नहीं मिला। लोग इस ऐप में साइन इन करने के बाद यहाँ दिखेंगे।', yourChats: 'आपकी चैट', noChats: 'अभी कोई चैट नहीं। शुरू करने के लिए ऊपर नाम खोजें।', notSignedIn: 'साइन इन नहीं है', signedAs: 'साइन इन:', signErr: 'साइन इन नहीं हो सका।', startChat: 'चैट',
+    reqTitle: 'मैसेज रिक्वेस्ट', exVideos: 'वीडियो', exMusic: 'संगीत', exGames: 'गेम्स', musicNote: 'ऐप के अंदर बनी शांत आवाज़ें (कॉपीराइट की समस्या नहीं)। असली गाने लाइसेंस के साथ बाद में जोड़े जा सकते हैं।', mVol: 'आवाज़', mStop: 'संगीत बंद करें', gTtt: 'टिक-टैक-टो', gMem: 'याददाश्त गेम', g2048: '2048', gNew: 'नया गेम', gWin: 'आप जीते! 🎉', gLose: 'कंप्यूटर जीता', gDraw: 'बराबरी', gMoves: 'चालें', gScore: 'स्कोर', gOver: 'गेम खत्म', gYourTurn: 'आप ❌ हैं। आपकी बारी।', mRain: 'बारिश 🌧️', mWaves: 'समुद्र की लहरें 🌊', mPad: 'शांत संगीत 🎹', mFocus: 'गहरा ध्यान 🎧', gEasy: 'आसान', gMedium: 'मध्यम', gHard: 'कठिन', mPrev: 'पिछला', mNext: 'अगला', gThink: 'कंप्यूटर सोच रहा है...', gUndo: 'पीछे', gRedo: 'आगे', folrs: 'फ़ॉलोअर्स', folng: 'फ़ॉलोइंग', folBtn: 'फ़ॉलो करें', folBack: 'वापस फ़ॉलो करें', folReq: 'रिक्वेस्ट भेजी', folIng: 'फ़ॉलो किया ✓', folUnQ: 'इस व्यक्ति को अनफ़ॉलो करें?', folRemove: 'हटाएँ', folReqs: 'फ़ॉलो रिक्वेस्ट', folNone: 'अभी कोई नहीं।', folWants: '{n} आपको फ़ॉलो करना चाहता है', folCancelQ: 'फ़ॉलो रिक्वेस्ट रद्द करें?', folRemQ: 'इस फ़ॉलोअर को हटाएँ?', heroSub: 'AI से बात करें, सलाह लें, या बस बातें करें...', heroBtn: 'AI से बात करें', storiesT: 'स्टोरी', shareApp: 'ऐप शेयर करें', seeAll: 'सब देखें', exploreT: 'एक्सप्लोर', exSearch: 'लोग, वीडियो, संगीत खोजें...', exTileVid: 'वीडियो और रील्स', exPeople: 'लोग और समुदाय', exAi: 'AI टूल्स', exLive: 'लाइव', trending: 'ट्रेंडिंग 🔥', forYou: 'आपके लिए ❤️', communities: 'लोकप्रिय समुदाय', xbigT: 'आपके लिए शांत आवाज़ें', xbigS: 'बारिश, लहरों और फोकस संगीत के साथ आराम करें', soon: 'जल्द आ रहा है', public: 'पब्लिक', slowDown: 'कृपया दोबारा करने से पहले कुछ सेकंड रुकें।', reqAccept: 'स्वीकारें', reqDecline: 'अस्वीकार करें', reqWant: '{n} आपसे चैट करना चाहता है', reqWait: 'आपका मैसेज भेज दिया गया है। उनके स्वीकार करने के बाद और भेज सकेंगे।', reqPending: 'स्वीकार करने का इंतज़ार', reqDeclineQ: 'अस्वीकार करके इस व्यक्ति को ब्लॉक करें?', signIn: 'Google से साइन इन करें', signOut: 'साइन आउट', chatLoginMsg: 'दूसरों से चैट करने के लिए साइन इन करें।', findPeople: 'नाम से लोगों को खोजें', searchPh: 'नाम लिखें...', noPeople: 'कोई नहीं मिला। लोग इस ऐप में साइन इन करने के बाद यहाँ दिखेंगे।', yourChats: 'आपकी चैट', noChats: 'अभी कोई चैट नहीं। शुरू करने के लिए ऊपर नाम खोजें।', notSignedIn: 'साइन इन नहीं है', signedAs: 'साइन इन:', signErr: 'साइन इन नहीं हो सका।', startChat: 'चैट',
     navReels: 'रील्स', vidDemo: 'डेमो वीडियो। असली वीडियो अपलोड जुड़ने के बाद आएँगे।', playerDemo: 'डेमो प्लेयर। असली वीडियो अपलोड जुड़ने के बाद चलेंगे।', upNext: 'आगे', subscribe: 'सब्सक्राइब', subscribed: 'सब्सक्राइब किया', channel: 'डेमो चैनल', part: 'भाग', catAll: 'सभी', catComedy: 'कॉमेडी', catMusic: 'संगीत', catGames: 'गेम्स', catLearn: 'सीखना',
     navExplore: 'एक्सप्लोर', navVideo: 'वीडियो', reelsDemo: 'डेमो रील्स', reelShare: 'शेयर करें',
     navHome: 'होम', navChat: 'चैट', chatDemoNote: 'यह डेमो चैट है। लॉगिन जुड़ने के बाद असली यूज़र्स से बात हो सकेगी।', typeMsg: 'संदेश लिखें...', sayHi: 'हाय कहें 👋',
-    hello: 'नमस्ते 👋', helloName: 'नमस्ते {n} 👋',
+    hello: 'नमस्ते! 👋', helloName: 'नमस्ते {n}! 👋',
     aiTitle: '🤖 AI से पूछें या अपनी समस्या लिखें',
     aiPh: 'अपना सवाल या मन की बात यहाँ सीधे लिखें...',
     aiNote: 'आपका लिखा हुआ निजी रहेगा। बहुत दुख या चिंता हो तो किसी करीबी से बात करें। Tele-MANAS हेल्पलाइन: 14416.',
@@ -944,10 +995,11 @@ function moodName(e) {
   for (var i = 0; i < ALL.length; i++) if (ALL[i][0] === e) return ALL[i][li];
   return '';
 }
-function pickMood(emoji) {
+function pickMood(emoji, mname) {
   if (loadSettings().saveHist) { var h = loadHist(); h.push(emoji); saveHist(h); renderHist(); }
   curMood = emoji;
   var mi = document.querySelector('#moodBtn .mi'); if (mi) mi.textContent = emoji;
+  var mtx = document.querySelector('#moodBtn .mt'); if (mtx && mname) mtx.textContent = mname + ' ⌄';
   show('reels');
   startReels();
 }
@@ -1509,12 +1561,25 @@ function renderList(box, list, minimal) {
   if (!shown.length) { box.innerHTML = '<p class="note">' + esc(t('noPosts')) + '</p>'; return; }
   shown.forEach(function (p) { box.appendChild(postCard(p, minimal)); });
 }
+const IC = {
+  heart: '<svg viewBox="0 0 24 24" class="ico"><path d="M12 20s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 5.8-8 11-8 11z"/></svg>',
+  heartOn: '<svg viewBox="0 0 24 24" class="ico on"><path d="M12 20s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 5.8-8 11-8 11z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" class="ico"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  share: '<svg viewBox="0 0 24 24" class="ico"><path d="M5 12v7h14v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg>',
+  mark: '<svg viewBox="0 0 24 24" class="ico"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
+  markOn: '<svg viewBox="0 0 24 24" class="ico on"><path d="M6 4h12v17l-6-4-6 4z"/></svg>'
+};
 function postCard(p, minimal) {
   const mine = me && p.uid === me.uid;
   const card = document.createElement('div'); card.className = 'card post';
-  card.innerHTML = '<div class="phead"><div class="avatar"></div><div><b class="pn"></b><small class="pt"></small></div></div>' +
-    '<img class="pimg"><div class="pact"><button class="bl"></button><button class="bc"></button><button class="bs"></button><button class="bk"></button><button class="bx"></button></div>' +
-    '<div class="pcap"><b class="pn2"></b> <span class="ptxt"></span></div><div class="pcom" style="display:none"></div>';
+  card.innerHTML = '<div class="phead"><div class="avatar"></div><div class="pw"><b class="pn"></b><small><span class="pt"></span> • <span class="pub"></span></small></div><button class="pdots" aria-label="more">⋮</button></div>' +
+    '<div class="pmenu" style="display:none"><button class="bx"></button></div>' +
+    '<div class="pcap"><b class="pn2"></b> <span class="ptxt"></span></div>' +
+    '<img class="pimg"><div class="pact"><button class="bl"></button><button class="bc"></button><button class="bs"></button><button class="bk"></button></div><div class="pcom" style="display:none"></div>';
+  card.querySelector('.pub').textContent = t('public');
+  const pd = card.querySelector('.pdots'), pm = card.querySelector('.pmenu');
+  pd.onclick = function (e) { e.stopPropagation(); pm.style.display = pm.style.display === 'block' ? 'none' : 'block'; };
+  pm.onclick = function (e) { e.stopPropagation(); pm.style.display = 'none'; };
   const col = p.col || 'posts', skey = col === 'stories' ? 's_' + p.id : p.id;
   const nm = card.querySelector('.pn'); nm.textContent = p.name || 'User';
   card.querySelector('.pn2').textContent = p.name || 'User';
@@ -1530,7 +1595,7 @@ function postCard(p, minimal) {
   const bl = card.querySelector('.bl');
   function paintLike() {
     const arr = p.likedBy || [], on = !!(me && arr.indexOf(me.uid) >= 0);
-    bl.textContent = (on ? '❤️ ' : '🤍 ') + arr.length; bl.className = 'bl' + (on ? ' on' : '');
+    bl.innerHTML = (on ? IC.heartOn : IC.heart) + '<span>' + arr.length + '</span>'; bl.className = 'bl' + (on ? ' on' : '');
   }
   paintLike();
   bl.onclick = function () {
@@ -1544,7 +1609,7 @@ function postCard(p, minimal) {
   };
   // comments
   const bc = card.querySelector('.bc'), cbox = card.querySelector('.pcom');
-  bc.textContent = t('commentsBtn');
+  bc.innerHTML = IC.chat; bc.setAttribute('aria-label', t('commentsBtn'));
   bc.onclick = function () {
     if (cbox.style.display === 'block') { cbox.style.display = 'none'; return; }
     cbox.style.display = 'block'; loadComments(p, cbox);
@@ -1552,14 +1617,14 @@ function postCard(p, minimal) {
   // delete (own) / report (others)
   const bx = card.querySelector('.bx');
   if (minimal) { card.querySelector('.phead').onclick = null; card.querySelector('.phead').style.cursor = 'default'; }
-  const bs = card.querySelector('.bs'); bs.textContent = '📤';
+  const bs = card.querySelector('.bs'); bs.innerHTML = IC.share;
   bs.onclick = function () {
     const url = location.href.split('#')[0], txt = (p.caption ? p.caption + ' - ' : '') + (p.name || '');
     if (navigator.share) { navigator.share({ title: 'My App', text: txt, url: url }).catch(function () {}); }
     else { try { navigator.clipboard.writeText(url).then(function () { alert(t('linkCopied')); }); } catch (e) { prompt('', url); } }
   };
   const bk = card.querySelector('.bk');
-  function paintSave() { const on = !!savedIds[skey]; bk.textContent = on ? '🔖 ✓' : '🔖'; bk.className = 'bk' + (on ? ' on' : ''); }
+  function paintSave() { const on = !!savedIds[skey]; bk.innerHTML = on ? IC.markOn : IC.mark; bk.className = 'bk' + (on ? ' on' : ''); }
   paintSave();
   bk.onclick = function () {
     if (!me) return;
@@ -1737,6 +1802,19 @@ async function openFollowList(uid, tab) {
   });
 }
 window.openUserPosts = openUserPosts;
+window.fbAllStories = function () {
+  show('allstories'); const box = $('allList'); box.innerHTML = ''; const seen = {};
+  stories.forEach(function (x) {
+    if (seen[x.uid] || blocked[x.uid]) return; seen[x.uid] = 1;
+    const d = document.createElement('div'); d.className = 'st' + (allSeen(x.uid) ? ' seen' : '');
+    d.innerHTML = '<div class="ring"><div class="avatar"></div></div><span class="nm"></span>';
+    const av = d.querySelector('.avatar'), nm = d.querySelector('.nm');
+    nm.textContent = (x.name || 'User').split(' ')[0]; setAv(av, x.name, null);
+    getUser(x.uid).then(function (u) { if (u && u.name) nm.textContent = u.name.split(' ')[0]; setAv(av, (u && u.name) || x.name, u); });
+    d.onclick = function () { openStories(x.uid); };
+    box.appendChild(d);
+  });
+};
 window.fbBell = function () { if (!me) { show('posts'); return; } openFollowList(me.uid, 'req'); };
 async function updateBell() { const d = $('bellDot'); if (!d) return; if (!me) { d.style.display = 'none'; return; } const r = await fList('target', me.uid, 'pending'); d.style.display = r.length ? 'block' : 'none'; }
 window.fbProfileMe = function () { if (!me) { show('posts'); return; } openProfile(me.uid); };
@@ -1998,15 +2076,18 @@ window.fbRender();
 <script>
 /* ---- Explore: tabs, games, relaxing sounds (all offline, no copyright) ---- */
 function exTab(x) {
-  ['V', 'M', 'G'].forEach(function (k) {
+  ['H', 'V', 'M', 'G'].forEach(function (k) {
     document.getElementById('ex' + k).style.display = k === x ? 'block' : 'none';
-    document.getElementById('exTab' + k).classList.toggle('on', k === x);
+    var tb = document.getElementById('exTab' + k); if (tb) tb.classList.toggle('on', k === x);
   });
+  document.getElementById('exTabs').style.display = x === 'H' ? 'none' : 'flex';
+  window.scrollTo(0, 0);
   if (x === 'V' && !vCount) startVideos();
   if (x === 'M') musicBuild();
   if (x === 'G') gClose();
 }
 var G = { name: '', st: null };
+function exSearchGo() { show('chatlist'); setTimeout(function () { var q = document.getElementById('peopleQ'); if (q) q.focus(); }, 150); }
 function gEl(id) { return document.getElementById(id); }
 function gOpen(n) { G.name = n; gEl('gMenu').style.display = 'none'; gEl('gPlay').style.display = 'block'; gEl('gTitle').textContent = t(n === 'ttt' ? 'gTtt' : n === 'mem' ? 'gMem' : 'g2048'); gStart(); }
 function gClose() { G.pendingRestart = false; gEl('gPlay').style.display = 'none'; gEl('gMenu').style.display = 'block'; G.name = ''; }
