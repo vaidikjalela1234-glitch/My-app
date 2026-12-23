@@ -384,7 +384,7 @@
     <div class="card" id="aiReply"></div>
     <p class="note" data-i18n="aiNote"></p>
   </div>
-  <div class="sec"><i></i><b data-i18n="storiesT"></b><button class="seeall" onclick="window.fbAllStories&&fbAllStories()"><span data-i18n="seeAll"></span> →</button></div>
+  <div class="sec"><i></i><b data-i18n="storiesT"></b></div>
   <div class="homewrap">
     <div id="storyRail">
       <div class="st add" id="myStory"></div>
@@ -2140,8 +2140,9 @@ function tttMini(b, p) {
   for (var i = 0; i < 9; i++) if (!b[i]) { b[i] = p; var v = tttMini(b, p === 'O' ? 'X' : 'O'); b[i] = ''; best = p === 'O' ? Math.max(best, v) : Math.min(best, v); }
   return best;
 }
-var TLVL = 3;
-function tttLevel(n) { TLVL = n; tttStart(); gCtlDraw(); }
+var TLVL = 2;
+try { var sv = parseInt(localStorage.getItem('tttLvl'), 10); if (sv >= 1 && sv <= 3) TLVL = sv; } catch (e) {}
+function tttLevel(n) { TLVL = n; try { localStorage.setItem('tttLvl', n); } catch (e) {} tttStart(); gCtlDraw(); }
 function tttStart() { G.st = { b: ['', '', '', '', '', '', '', '', ''], over: false, hist: [], redo: [] }; tttDraw(); }
 function tttUndo() { var s = G.st; if (!s || s.busy || s.over || !s.hist.length) return; s.redo.push(s.b.slice()); s.b = s.hist.pop(); s.last = -1; tttDraw(); gCtlDraw(); }
 function tttRedo() { var s = G.st; if (!s || s.busy || s.over || !s.redo.length) return; s.hist.push(s.b.slice()); s.b = s.redo.pop(); s.last = -1; tttDraw(); gCtlDraw(); }
