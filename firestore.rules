@@ -5,6 +5,10 @@ service cloud.firestore {
     function isBlockedBy(owner, uid) {
       return exists(/databases/$(database)/documents/users/$(owner)/blocked/$(uid));
     }
+    function isFollowing(a, b) {
+      return exists(/databases/$(database)/documents/follows/$(a + '_' + b))
+             && get(/databases/$(database)/documents/follows/$(a + '_' + b)).data.status == 'accepted';
+    }
     function otherOf(members) {
       return members[0] == request.auth.uid ? members[1] : members[0];
     }
@@ -23,6 +27,26 @@ service cloud.firestore {
       match /saved/{pid} {
         allow read, write: if request.auth != null && request.auth.uid == uid;
       }
+    }
+
+    match /follows/{fid} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.resource.data.follower == request.auth.uid
+                    && request.resource.data.target is string
+                    && request.resource.data.target != request.auth.uid
+                    && fid == request.auth.uid + '_' + request.resource.data.target
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.keys().hasOnly(['follower', 'target', 'status', 'at'])
+                    && request.resource.data.at == request.time
+                    && !isBlockedBy(request.resource.data.target, request.auth.uid);
+      allow update: if request.auth != null
+                    && resource.data.target == request.auth.uid
+                    && resource.data.status == 'pending'
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+                    && request.resource.data.status == 'accepted';
+      allow delete: if request.auth != null
+                    && (resource.data.follower == request.auth.uid || resource.data.target == request.auth.uid);
     }
 
     match /reports/{rid} {
@@ -45,7 +69,9 @@ service cloud.firestore {
                     && request.resource.data.lastMessage.size() <= 100
                     && request.resource.data.lastFrom == request.auth.uid
                     && request.resource.data.lastAt == request.time
-                    && request.resource.data.accepted == false
+                    && (request.resource.data.accepted == false
+                        || isFollowing(request.auth.uid, otherOf(request.resource.data.members))
+                        || isFollowing(otherOf(request.resource.data.members), request.auth.uid))
                     && request.resource.data.starter == request.auth.uid
                     && !isBlockedBy(otherOf(request.resource.data.members), request.auth.uid);
       allow update: if request.auth != null
