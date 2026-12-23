@@ -112,6 +112,8 @@
   body.dark .xsearch { background: #2c2745; }
   .sec i { width: 4px; height: 22px; border-radius: 2px; background: #6d4aff; }
   .sec b { font-size: 21px; }
+  body.fullfeed .hero2, body.fullfeed #aiWrap, body.fullfeed #storyRail { display: none !important; }
+  .seeall .ico { width: 24px; height: 24px; }
   .seeall { margin-left: auto; border: 0; background: none; color: #6d4aff; font-weight: 700; font-size: 14px; cursor: pointer; }
   body.dark .heroCard { background: linear-gradient(135deg, #3a3358, #2c3560); }
   body.dark .heroCard b, body.dark .heroCard p { color: #eceaff; }
@@ -384,7 +386,7 @@
     <div class="card" id="aiReply"></div>
     <p class="note" data-i18n="aiNote"></p>
   </div>
-  <div class="sec"><i></i><b data-i18n="storiesT"></b></div>
+  <div class="sec"><i></i><b data-i18n="storiesT"></b><button class="seeall" id="maxBtn" aria-label="full screen" onclick="toggleFull()"><svg viewBox="0 0 24 24" class="ico"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div class="homewrap">
     <div id="storyRail">
       <div class="st add" id="myStory"></div>
@@ -911,6 +913,12 @@ function show(id) {
   if (id === 'videos' && !vCount) startVideos();
   if (id === 'chatlist') renderChatList();
   if (id === 'posts' && window.fbPosts) window.fbPosts();
+  window.scrollTo(0, 0);
+}
+var ICX = '<svg viewBox="0 0 24 24" class="ico"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', ICM = '<svg viewBox="0 0 24 24" class="ico"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+function toggleFull() {
+  var on = document.body.classList.toggle('fullfeed');
+  document.getElementById('maxBtn').innerHTML = on ? ICM : ICX;
   window.scrollTo(0, 0);
 }
 function shareApp() {
