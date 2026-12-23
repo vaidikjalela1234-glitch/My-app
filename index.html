@@ -1097,13 +1097,17 @@ function toggleSub(b) { b.classList.toggle('on'); b.textContent = b.classList.co
 function shareVid() { try { if (navigator.share && curVid) navigator.share({ title: 'My App', text: curVid.title }); } catch (e) {} }
 
 /* ---------- Apply language and settings ---------- */
+function setHello() {
+  var st = loadSettings(), n = st.name || (window.__myName || '').split(' ')[0];
+  document.getElementById('hello').textContent = n ? t('helloName').replace('{n}', n) : t('hello');
+}
 function applyAll() {
   var st = loadSettings(), lang = L();
   document.documentElement.lang = lang;
   document.body.classList.toggle('dark', st.dark);
   document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
-  document.getElementById('hello').textContent = st.name ? t('helloName').replace('{n}', st.name) : t('hello');
+  setHello();
   document.getElementById('setLang').value = lang;
   document.getElementById('setName').value = st.name;
   document.getElementById('setDark').checked = st.dark;
@@ -1126,7 +1130,7 @@ function saveSettings() {
   try { localStorage.setItem('settings', JSON.stringify(st)); } catch (e) {}
   var typing = document.activeElement && document.activeElement.id === 'setName';
   if (typing) {
-    document.getElementById('hello').textContent = st.name ? t('helloName').replace('{n}', st.name) : t('hello');
+    setHello();
   } else { applyAll(); }
 }
 function clearHist() { saveHist([]); renderHist(); }
@@ -1503,6 +1507,7 @@ function seenGet() {
 function seenSet(id) { const m = seenGet(); m[id] = Date.now(); try { localStorage.setItem('seenStories', JSON.stringify(m)); } catch (e) {} }
 function allSeen(uid) { const m = seenGet(), l = stories.filter(function (x) { return x.uid === uid; }); return l.length > 0 && l.every(function (x) { return m[x.id]; }); }
 function renderMine() {
+  window.__myName = me ? myName() : ''; if (window.setHello) setHello();
   const el = $('myStory'); if (!el) return;
   const has = !!(me && stories.some(function (x) { return x.uid === me.uid; }));
   el.className = 'st add' + (has ? ' has' : '') + (has && allSeen(me.uid) ? ' seen' : '');
