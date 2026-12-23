@@ -60,8 +60,11 @@
   .mc .mf { background: #6d4aff; color: #fff; font-size: 22px; }
   .mc .mb { background: #fff3c4; font-size: 32px; transform: rotateY(180deg); }
   .mc.done .mb { background: #c8f7d4; }
-  .gc { flex: 1; border: 0; border-radius: 14px; background: #ece8ff; color: #4a3bb0; padding: 12px 6px; font-size: 15px; cursor: pointer; }
-  .gc:disabled { opacity: .4; }
+  .gc { width: 58px; height: 58px; flex: none; border-radius: 50%; border: 3px solid #ffd24a; background: linear-gradient(160deg, #8b6cff, #5a38e0); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 6px 10px rgba(80,50,200,.4), inset 0 2px 3px rgba(255,255,255,.45); }
+  .gc:active { transform: scale(.92); }
+  .gc:disabled { opacity: .35; box-shadow: none; }
+  .gc svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .gl { display: flex; gap: 12px; }
   @keyframes cardIn { from { transform: perspective(500px) rotateX(-90deg) translateZ(-120px); opacity: 0; } to { transform: perspective(500px) rotateX(0) translateZ(0); opacity: 1; } }
   @keyframes fxSpin { 0% { transform: perspective(500px) rotateY(0) scale(.1); } 60% { transform: perspective(500px) rotateY(720deg) scale(1.25); } 100% { transform: perspective(500px) rotateY(720deg) scale(1); } }
   @keyframes fxFall { 0% { transform: perspective(500px) translateY(-160px) rotateX(0) rotateZ(0) scale(.4); opacity: 0; } 45% { transform: perspective(500px) translateY(0) rotateX(20deg) rotateZ(-8deg) scale(1.1); opacity: 1; } 70% { transform: perspective(500px) translateY(10px) rotateX(55deg) rotateZ(8deg) scale(1); } 100% { transform: perspective(500px) translateY(30px) rotateX(70deg) rotateZ(0) scale(.95); } }
@@ -414,7 +417,7 @@
       <h1 id="gTitle" style="font-size:20px"></h1>
       <div id="gInfo" style="font-weight:bold;margin:6px 0"></div>
       <div id="gBoard"></div>
-      <div id="gCtl" style="display:flex;gap:8px;margin-top:14px"></div>
+      <div id="gCtl" style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:0 6px"></div>
     </div>
   </div>
 </div>
@@ -1857,10 +1860,11 @@ function gOpen(n) { G.name = n; gEl('gMenu').style.display = 'none'; gEl('gPlay'
 function gClose() { G.pendingRestart = false; gEl('gPlay').style.display = 'none'; gEl('gMenu').style.display = 'block'; G.name = ''; }
 function gStart() { G.pendingRestart = false; if (G.name === 'ttt') tttStart(); else if (G.name === 'mem') memStart(); else if (G.name === 'g2048') g48Start(); gCtlDraw(); }
 function gCtlDraw() {
-  var h = '';
-  if (G.name === 'ttt') { var s = G.st || {}; h += '<button class="gc" id="gcU" onclick="tttUndo()"' + ((s.hist && s.hist.length && !s.busy && !s.over) ? '' : ' disabled') + '>↩ ' + t('gUndo') + '</button><button class="gc" id="gcR" onclick="tttRedo()"' + ((s.redo && s.redo.length && !s.busy && !s.over) ? '' : ' disabled') + '>↪ ' + t('gRedo') + '</button>'; }
-  h += '<button class="gc" onclick="gStart()">🔄 ' + t('gNew') + '</button>';
-  gEl('gCtl').innerHTML = h;
+  var IU = '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>',
+      IR = '<svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg>',
+      IS = '<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg>', left = '';
+  if (G.name === 'ttt') { var s = G.st || {}, ok = !s.busy && !s.over; left = '<button class="gc" aria-label="' + t('gUndo') + '" onclick="tttUndo()"' + ((s.hist && s.hist.length && ok) ? '' : ' disabled') + '>' + IU + '</button><button class="gc" aria-label="' + t('gRedo') + '" onclick="tttRedo()"' + ((s.redo && s.redo.length && ok) ? '' : ' disabled') + '>' + IR + '</button>'; }
+  gEl('gCtl').innerHTML = '<div class="gl">' + left + '</div><button class="gc" aria-label="' + t('gNew') + '" onclick="gStart()">' + IS + '</button>';
 }
 
 /* ---- win / lose effects ---- */
