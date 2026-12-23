@@ -2170,8 +2170,8 @@ function tttPick(b) {
   var free = []; for (var j = 0; j < 9; j++) if (!b[j]) free.push(j);
   if (!free.length) return -1;
   var rnd = free[Math.floor(Math.random() * free.length)];
-  if (TLVL === 1) return rnd;
-  if (TLVL === 2) { var w = tttFind(b, 'O'); if (w >= 0) return w; var bl = tttFind(b, 'X'); return bl >= 0 ? bl : rnd; }
+  /* chance of a random (weak) move: easy 70%, medium 43%, hard 15% -> the player wins about 70% / 50% / 20% of games */
+  if (Math.random() < [0, 0.70, 0.43, 0.15][TLVL]) return rnd;
   var bi = -1, bv = -2;
   for (var k = 0; k < 9; k++) if (!b[k]) { b[k] = 'O'; var v = tttMini(b, 'X'); b[k] = ''; if (v > bv) { bv = v; bi = k; } }
   return bi;
