@@ -60,10 +60,10 @@
   .mc .mf { background: #6d4aff; color: #fff; font-size: 22px; }
   .mc .mb { background: #fff3c4; font-size: 32px; transform: rotateY(180deg); }
   .mc.done .mb { background: #c8f7d4; }
-  .gc { width: 58px; height: 58px; flex: none; border-radius: 50%; border: 3px solid #ffd24a; background: linear-gradient(160deg, #8b6cff, #5a38e0); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 6px 10px rgba(80,50,200,.4), inset 0 2px 3px rgba(255,255,255,.45); }
+  .gc { width: 58px; height: 58px; flex: none; border-radius: 50%; border: 3px solid #f2c14e; background: radial-gradient(circle at 35% 28%, #e49a44, #a85a1c 55%, #6d3510); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 6px 10px rgba(60,30,0,.45), inset 0 2px 3px rgba(255,235,180,.55), inset 0 -3px 5px rgba(60,25,0,.4); }
   .gc:active { transform: scale(.92); }
   .gc:disabled { opacity: .35; box-shadow: none; }
-  .gc svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .gc svg { width: 30px; height: 30px; fill: none; stroke: #ffd86b; stroke-width: 3; filter: drop-shadow(0 2px 1px rgba(60,25,0,.6)); stroke-linecap: round; stroke-linejoin: round; }
   .gl { display: flex; gap: 12px; }
   @keyframes cardIn { from { transform: perspective(500px) rotateX(-90deg) translateZ(-120px); opacity: 0; } to { transform: perspective(500px) rotateX(0) translateZ(0); opacity: 1; } }
   @keyframes fxSpin { 0% { transform: perspective(500px) rotateY(0) scale(.1); } 60% { transform: perspective(500px) rotateY(720deg) scale(1.25); } 100% { transform: perspective(500px) rotateY(720deg) scale(1); } }
