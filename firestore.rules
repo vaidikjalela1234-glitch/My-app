@@ -93,7 +93,13 @@ service cloud.firestore {
         allow create: if request.auth != null
                       && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.members
                       && request.resource.data.from == request.auth.uid
-                      && request.resource.data.keys().hasOnly(['from', 'text', 'at'])
+                      && request.resource.data.keys().hasOnly(['from', 'text', 'at', 'kind', 'fid', 'name', 'mime', 'size', 'n', 'lat', 'lng', 'phone'])
+                      && (!('kind' in request.resource.data)
+                          || (request.resource.data.kind in ['image', 'video', 'audio', 'file', 'location', 'contact']
+                              && get(/databases/$(database)/documents/chats/$(chatId)).data.get('accepted', true) == true))
+                      && request.resource.data.get('name', '').size() <= 120
+                      && request.resource.data.get('phone', '').size() <= 25
+                      && request.resource.data.get('n', 1) <= 12
                       && request.resource.data.text is string
                       && request.resource.data.text.size() > 0
                       && request.resource.data.text.size() <= 2000
@@ -102,6 +108,48 @@ service cloud.firestore {
                       && request.resource.data.at == request.time
                       && !isBlockedBy(otherOf(get(/databases/$(database)/documents/chats/$(chatId)).data.members), request.auth.uid);
       }
+
+      match /files/{part} {
+        allow read: if request.auth != null
+                    && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.members;
+        allow create: if request.auth != null
+                      && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.members
+                      && get(/databases/$(database)/documents/chats/$(chatId)).data.get('accepted', true) == true
+                      && request.resource.data.keys().hasOnly(['from', 'd', 'at'])
+                      && request.resource.data.from == request.auth.uid
+                      && request.resource.data.d is string
+                      && request.resource.data.d.size() <= 700000
+                      && request.resource.data.at == request.time
+                      && !isBlockedBy(otherOf(get(/databases/$(database)/documents/chats/$(chatId)).data.members), request.auth.uid);
+        allow delete: if request.auth != null && resource.data.from == request.auth.uid;
+      }
+    }
+
+    match /calls/{callId} {
+      allow read, delete: if request.auth != null
+                    && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if request.auth != null
+                    && request.resource.data.from == request.auth.uid
+                    && request.resource.data.to != request.auth.uid
+                    && request.resource.data.keys().hasOnly(['from', 'to', 'chatId', 'fromName', 'video', 'offer', 'state', 'at'])
+                    && request.auth.uid in get(/databases/$(database)/documents/chats/$(request.resource.data.chatId)).data.members
+                    && request.resource.data.to in get(/databases/$(database)/documents/chats/$(request.resource.data.chatId)).data.members
+                    && get(/databases/$(database)/documents/chats/$(request.resource.data.chatId)).data.get('accepted', true) == true
+                    && request.resource.data.fromName.size() <= 60
+                    && request.resource.data.offer.size() <= 20000
+                    && request.resource.data.state == 'ringing'
+                    && request.resource.data.at == request.time
+                    && !isBlockedBy(request.resource.data.to, request.auth.uid);
+      allow update: if request.auth != null
+                    && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid)
+                    && resource.data.state != 'ended'
+                    && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state'])
+                         && request.resource.data.state == 'ended')
+                        || (resource.data.to == request.auth.uid
+                            && resource.data.state == 'ringing'
+                            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'answer'])
+                            && request.resource.data.state == 'accepted'
+                            && request.resource.data.answer.size() <= 20000));
     }
 
     match /stories/{sid} {

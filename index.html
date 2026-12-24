@@ -323,7 +323,32 @@
   .composer { display: flex; gap: 8px; padding: 10px 12px; background: #fff; box-shadow: 0 -1px 6px rgba(0,0,0,.08); }
   .composer input { flex: 1; border: 2px solid var(--ac-line); border-radius: 22px; padding: 10px 16px; font-size: 16px; background: inherit; color: inherit; }
   .composer input:focus { outline: none; border-color: var(--ac); }
-  .composer .send { width: 46px; height: 46px; border-radius: 50%; }
+  .composer .send { width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; }
+  .composer input { min-width: 0; }
+  .cbtn { border: 0; background: none; font-size: 22px; padding: 0 2px; cursor: pointer; flex-shrink: 0; color: inherit; }
+  .hbtn { border: 0; background: none; color: var(--ac); padding: 6px; cursor: pointer; flex-shrink: 0; }
+  .hbtn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; display: block; }
+  #convName { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #attSheet { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; }
+  #attSheet button { border: 1px solid var(--ac-line); border-radius: 16px; background: var(--ac-soft); color: var(--ac-ink); padding: 10px 4px; cursor: pointer; font-size: 13px; }
+  #attSheet i { display: block; font-style: normal; font-size: 26px; }
+  #upBar { text-align: center; font-size: 13px; padding: 6px; background: var(--ac-soft); color: var(--ac-ink); }
+  .matt { display: block; border: 0; background: rgba(127,127,127,.18); color: inherit; border-radius: 12px; padding: 10px 12px; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; overflow-wrap: anywhere; }
+  .matt small { display: block; font-size: 12px; opacity: .8; }
+  .mimg { display: block; width: 220px; max-width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; }
+  .bub audio { width: 220px; max-width: 100%; }
+  #imgView { display: none; position: fixed; inset: 0; z-index: 60; background: #000e; align-items: center; justify-content: center; }
+  #imgView img { max-width: 100%; max-height: 100%; }
+  #callScr { display: none; position: fixed; inset: 0; z-index: 70; background: #120d2b; color: #fff; flex-direction: column; align-items: center; justify-content: flex-end; }
+  #remoteV { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #localV { position: absolute; right: 14px; top: 90px; width: 100px; height: 140px; object-fit: cover; border-radius: 14px; transform: scaleX(-1); }
+  #callScr .cinfo { position: absolute; top: 28px; left: 0; right: 0; text-align: center; text-shadow: 0 1px 6px #000; }
+  #callScr .cinfo b { display: block; font-size: 24px; }
+  #callScr .cbar { position: relative; display: flex; gap: 14px; padding: 0 10px 40px; }
+  #callScr .cbar button { width: 58px; height: 58px; border-radius: 50%; border: 0; font-size: 24px; background: #ffffff33; color: #fff; cursor: pointer; }
+  #callScr .cbar button.off { background: #fff; }
+  #callScr #callYes { background: #1fae5b; }
+  #callScr #callNo { background: #e0334c; }
   body.dark #nav, body.dark .chatrow, body.dark .convhead, body.dark .composer, body.dark .bub.them { background: #231f33; color: #eceaff; }
   body.dark .avatar { background: #3a3358; }
   body.dark #nav button { color: #8d88b5; } body.dark #nav button.on { color: var(--ac-lite); }
@@ -747,7 +772,9 @@
     <button class="back" onclick="show('chatlist')">←</button>
     <div class="avatar" id="convAv"></div>
     <b id="convName"></b>
-    <button class="dots" style="margin-left:auto" onclick="fbConvMenu(event)" aria-label="menu">⋮</button>
+    <button class="hbtn" style="margin-left:auto" onclick="fbCall(true)" aria-label="video call"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg></button>
+    <button class="hbtn" onclick="fbCall(false)" aria-label="audio call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></svg></button>
+    <button class="dots" onclick="fbConvMenu(event)" aria-label="menu">⋮</button>
     <div id="convMenu">
       <div id="cmBlock" onclick="fbBlock()"></div>
       <div id="cmReport" onclick="fbReportOpen()"></div>
@@ -758,9 +785,37 @@
   <div id="reqBar" style="display:none;background:#efeaff;padding:10px;text-align:center"><div id="reqTxt" style="margin-bottom:8px"></div><button class="btn" data-i18n="reqAccept" onclick="fbReqAccept()"></button> <button class="btn dangerbtn" data-i18n="reqDecline" onclick="fbReqDecline()"></button></div>
   <div id="waitBar" data-i18n="reqWait" style="display:none;background:#fff6dd;color:#6b5200;text-align:center;padding:8px 10px;font-size:13px"></div>
   <div id="msgs"></div>
+  <div id="upBar" style="display:none"></div>
+  <div id="attSheet">
+    <button type="button" onclick="fbPick('doc')"><i>📄</i><span data-i18n="aDoc"></span></button>
+    <button type="button" onclick="fbPick('cam')"><i>📷</i><span data-i18n="aCam"></span></button>
+    <button type="button" onclick="fbPick('gal')"><i>🖼️</i><span data-i18n="aGal"></span></button>
+    <button type="button" onclick="fbPick('aud')"><i>🎵</i><span data-i18n="aAudio"></span></button>
+    <button type="button" onclick="fbPick('location')"><i>📍</i><span data-i18n="aLoc"></span></button>
+    <button type="button" onclick="fbPick('contact')"><i>👤</i><span data-i18n="aContact"></span></button>
+  </div>
+  <input type="file" id="att_doc" style="display:none" onchange="fbPicked(this)">
+  <input type="file" id="att_cam" accept="image/*" capture="environment" style="display:none" onchange="fbPicked(this)">
+  <input type="file" id="att_gal" accept="image/*,video/*" style="display:none" onchange="fbPicked(this)">
+  <input type="file" id="att_aud" accept="audio/*" style="display:none" onchange="fbPicked(this)">
   <div class="composer" id="composer">
+    <button type="button" class="cbtn" onclick="fbAttach(event)" aria-label="attach">📎</button>
     <input type="text" id="msgIn" maxlength="1000" data-i18n-ph="typeMsg" onkeydown="if(event.key==='Enter')sendMsg()">
+    <button type="button" class="cbtn" id="micBtn" onclick="fbVoice()" aria-label="voice message">🎤</button>
     <button class="send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+<div id="imgView" onclick="this.style.display='none'"><img id="imgViewImg" alt=""></div>
+<div id="callScr">
+  <video id="remoteV" autoplay playsinline></video>
+  <video id="localV" autoplay playsinline muted></video>
+  <div class="cinfo"><b id="callName"></b><span id="callState"></span></div>
+  <div class="cbar">
+    <button type="button" id="callMute" onclick="fbCallMute()" aria-label="mute">🎙️</button>
+    <button type="button" id="callCam" onclick="fbCallCam()" aria-label="camera">📹</button>
+    <button type="button" id="callFlip" onclick="fbCallFlip()" aria-label="switch camera">🔄</button>
+    <button type="button" id="callYes" onclick="fbCallAccept()" aria-label="accept">📞</button>
+    <button type="button" id="callNo" onclick="fbCallEnd()" aria-label="end">✖</button>
   </div>
 </div>
 
@@ -1083,6 +1138,7 @@ function L() { var l = loadSettings().lang; return T[l] ? l : 'en'; }
  ['hi', ['मेरी रचनाएँ', 'सब देखें', 'कम दिखाएँ', 'पोस्ट', 'रील्स', 'रचनाएँ', 'उपलब्धियाँ', 'सब देखें', 'दिन लगातार पोस्ट', 'कुल लाइक', 'कुल पोस्ट', 'क्रिएटर लेवल', 'नए', 'उभरते', 'टॉप', 'लगातार दिन: रोज़ पोस्ट वाले दिन. लाइक और पोस्ट: आखिरी 30 पोस्ट से. लेवल: 10 फ़ॉलोअर पर उभरते, 100 पर टॉप.']]].forEach(function (l) {
   'pfCreations viewAll showLess tabPosts tabReels tabIdeas achTitle seeAll achStreak achLikes achPosts achLevel lvNew lvRising lvTop achHow'.split(' ').forEach(function (k, i) { T[l[0]][k] = l[1][i]; });
 });
+(function (x) { var k = 'aDoc aCam aGal aAudio aLoc aContact aPhoto aVideo openMap needRules needAccept upWait upSending tooBig locQ locFail cName cPhone micFail recording calling connecting callOn callEnded noAnswer callFail inVideo inAudio'.split(' '); Object.keys(x).forEach(function (l) { k.forEach(function (n, i) { T[l][n] = x[l][i]; }); }); })({"en": ["Document", "Camera", "Gallery", "Audio", "Location", "Contact", "Photo", "Video", "Open in Maps", "This is not switched on yet: the new Firebase rules need to be published.", "You can share and call after the message request is accepted.", "Please wait for the current file to finish.", "Sending...", "File is too big. The limit is 5 MB.", "Share your current location in this chat?", "Could not get your location.", "Contact name", "Phone number", "Could not use the microphone or camera. Please allow permission.", "Recording... tap ⏹ to send", "Calling...", "Connecting...", "Connected", "Call ended", "No answer. The other person needs to have the app open.", "The call could not connect on this network. Try Wi-Fi.", "Incoming video call", "Incoming audio call"], "gu": ["ડૉક્યુમેન્ટ", "કૅમેરા", "ગૅલેરી", "ઑડિયો", "લોકેશન", "કોન્ટેક્ટ", "ફોટો", "વીડિયો", "મેપમાં ખોલો", "આ હજી ચાલુ નથી: Firebase માં નવા rules પબ્લિશ કરવાના બાકી છે.", "મેસેજ રિક્વેસ્ટ સ્વીકારાય પછી શેર અને કૉલ થઈ શકશે.", "ચાલુ ફાઇલ પૂરી થાય ત્યાં સુધી રાહ જુઓ.", "મોકલાય છે...", "ફાઇલ મોટી છે. મર્યાદા 5 MB છે.", "તમારું હાલનું લોકેશન આ ચેટમાં મોકલવું છે?", "લોકેશન મળ્યું નહીં.", "કોન્ટેક્ટનું નામ", "ફોન નંબર", "માઇક કે કૅમેરા ચાલુ ન થયો. પરવાનગી આપો.", "રેકોર્ડિંગ... મોકલવા ⏹ દબાવો", "કૉલ થાય છે...", "જોડાય છે...", "જોડાયેલ", "કૉલ પૂરો થયો", "જવાબ ન મળ્યો. સામેવાળાની ઍપ ખુલ્લી હોવી જોઈએ.", "આ નેટવર્ક પર કૉલ જોડાયો નહીં. Wi-Fi પર પ્રયત્ન કરો.", "વીડિયો કૉલ આવે છે", "ઑડિયો કૉલ આવે છે"], "hi": ["दस्तावेज़", "कैमरा", "गैलरी", "ऑडियो", "लोकेशन", "कॉन्टैक्ट", "फ़ोटो", "वीडियो", "मैप में खोलें", "यह अभी चालू नहीं है: Firebase में नए rules पब्लिश करने बाकी हैं।", "मैसेज रिक्वेस्ट स्वीकार होने के बाद शेयर और कॉल कर सकेंगे।", "मौजूदा फ़ाइल पूरी होने तक रुकें।", "भेजा जा रहा है...", "फ़ाइल बड़ी है। सीमा 5 MB है।", "अपनी मौजूदा लोकेशन इस चैट में भेजें?", "लोकेशन नहीं मिली।", "कॉन्टैक्ट का नाम", "फ़ोन नंबर", "माइक या कैमरा चालू नहीं हुआ। अनुमति दें।", "रिकॉर्डिंग... भेजने के लिए ⏹ दबाएँ", "कॉल हो रही है...", "जुड़ रहा है...", "जुड़ गया", "कॉल खत्म हुई", "जवाब नहीं मिला। सामने वाले की ऐप खुली होनी चाहिए।", "इस नेटवर्क पर कॉल नहीं जुड़ी। Wi-Fi पर कोशिश करें।", "वीडियो कॉल आ रही है", "ऑडियो कॉल आ रही है"]});
 function t(k) { return T[L()][k]; }
 
 function loadHist() {
@@ -2433,6 +2489,7 @@ function openChat(otherUid, otherName) {
   $('convName').textContent = otherName;
   ensureMsgSub(); renderMsgs(); updateBlockUi();
   show('conv');
+  $('msgs').scrollTop = $('msgs').scrollHeight; $('attSheet').style.display = 'none';
   markSeen();
 }
 function ensureMsgSub() {
@@ -2478,11 +2535,23 @@ function msgTime(m) {
 function renderMsgs() {
   if (!cur) return;
   const box = $('msgs'), chatDoc = chats.filter(function (c) { return c.id === cur.id; })[0];
-  box.innerHTML = serverMsgs.concat(localMsgs).map(function (x) {
-    const mine = me && x.from === me.uid;
-    return '<div class="bub ' + (mine ? 'me' : 'them') + '"><span>' + esc(x.text) + '</span><div class="mmeta">' + msgTime(x) + tickFor(x, chatDoc) + '</div></div>';
-  }).join('');
-  box.scrollTop = box.scrollHeight;
+  const list = serverMsgs.concat(localMsgs), have = {}, chatId = cur.id;
+  Array.prototype.slice.call(box.children).forEach(function (el) { have[el.dataset.id] = el; });
+  let added = false;
+  list.forEach(function (x, i) {
+    const mine = me && x.from === me.uid, key = chatId + '/' + x.id, body = msgBody(x);
+    let el = have[key];
+    if (!el) { el = document.createElement('div'); el.dataset.id = key; added = true; }
+    delete have[key];
+    el.className = 'bub ' + (mine ? 'me' : 'them');
+    if (el._body !== body) { el._body = body; el.innerHTML = body + '<div class="mmeta"></div>'; }
+    el.lastChild.innerHTML = msgTime(x) + tickFor(x, chatDoc);
+    const lb = el.querySelector('[data-load]'); if (lb) lb.onclick = function () { delete MEDIA['x' + x.fid]; loadMedia(x, chatId); };
+    if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null);
+    if (x.kind === 'image' && MEDIA[x.fid] === undefined && !MEDIA['x' + x.fid]) setTimeout(function () { if (cur && cur.id === chatId) loadMedia(x, chatId); }, 0);
+  });
+  Object.keys(have).forEach(function (k) { have[k].remove(); });
+  if (added) box.scrollTop = box.scrollHeight;
   updateReqUi();
 }
 
@@ -2527,6 +2596,277 @@ window.fbSend = function () {
     entry.failed = true; renderMsgs(); alert(t('sendFail') + ' (' + (e.code || e.message) + ')');
   });
 };
+
+/* ---- Chat attachments: kept as small base64 pieces in Firestore (no paid file storage needed) ---- */
+const MAX_FILE = 5 * 1024 * 1024, CHUNK = 700000;
+const MEDIA = {};
+const validFid = (f) => /^[A-Za-z0-9]{10,40}$/.test(f || '');
+/* never trust the sender's file type: anything that is not plain picture/video/sound becomes a download */
+function safeMime(kind, mime) {
+  const m = String(mime || '').split(';')[0].toLowerCase();
+  if (kind === 'image' && /^image\/(jpeg|png|webp|gif)$/.test(m)) return m;
+  if (kind === 'video' && /^video\/[\w.+-]+$/.test(m)) return m;
+  if (kind === 'audio' && /^audio\/[\w.+-]+$/.test(m)) return m;
+  return 'application/octet-stream';
+}
+const kb = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round((n || 0) / 1024)) + ' KB');
+const cloudErr = (e) => alert(e && e.code === 'permission-denied' ? t('needRules') : t('sendFail') + ' (' + ((e && (e.code || e.message)) || '') + ')');
+function mediaChat() {
+  const c = curChat();
+  if (!me || !cur) return null;
+  if (blocked[cur.otherUid]) { alert(t('blockBar')); return null; }
+  if (!c || c.accepted === false) { alert(t('needAccept')); return null; }
+  return c;
+}
+function busy(msg) { const b = $('upBar'); b.textContent = msg || ''; b.style.display = msg ? 'block' : 'none'; }
+async function postMsg(chatId, otherUid, otherName, data) {
+  const names = {}; names[me.uid] = myName(); names[otherUid] = otherName;
+  await setDoc(doc(db, 'chats', chatId), { members: [me.uid, otherUid].sort(), names: names, lastMessage: data.text.slice(0, 100), lastFrom: me.uid, lastAt: serverTimestamp() }, { merge: true });
+  await setDoc(doc(collection(db, 'chats', chatId, 'messages')), Object.assign({ from: me.uid, at: serverTimestamp() }, data));
+  ensureMsgSub();
+}
+const readUrl = (blob) => new Promise(function (ok, no) { const r = new FileReader(); r.onload = function () { ok(String(r.result)); }; r.onerror = no; r.readAsDataURL(blob); });
+let uploading = false;
+async function sendFile(kind, file) {
+  if (!mediaChat()) return;
+  if (uploading) { alert(t('upWait')); return; }
+  if (!navigator.onLine) { alert(t('waitNet')); return; }
+  const chatId = cur.id, otherUid = cur.otherUid, otherName = cur.otherName;
+  uploading = true; busy(t('upSending'));
+  try {
+    let url, mime = file.type || 'application/octet-stream';
+    if (kind === 'image' && mime !== 'image/gif') { url = await resizeImg(file, 1280, 0.75); mime = 'image/jpeg'; }
+    else { if (file.size > MAX_FILE) { alert(t('tooBig')); return; } url = await readUrl(file); }
+    const b64 = url.slice(url.indexOf(',') + 1), size = Math.floor(b64.length * 3 / 4);
+    if (size > MAX_FILE) { alert(t('tooBig')); return; }
+    const fid = doc(collection(db, 'chats', chatId, 'files')).id, n = Math.max(1, Math.ceil(b64.length / CHUNK));
+    for (let i = 0; i < n; i++) {
+      busy(t('upSending') + ' ' + Math.round(i / n * 100) + '%');
+      await setDoc(doc(db, 'chats', chatId, 'files', fid + '_' + i), { from: me.uid, d: b64.slice(i * CHUNK, (i + 1) * CHUNK), at: serverTimestamp() });
+    }
+    const label = { image: '📷 ' + t('aPhoto'), video: '🎬 ' + t('aVideo'), audio: '🎤 ' + t('aAudio'), file: '📄 ' + String(file.name || t('aDoc')).slice(0, 80) }[kind];
+    MEDIA[fid] = URL.createObjectURL(await (await fetch('data:' + safeMime(kind, mime) + ';base64,' + b64)).blob());
+    await postMsg(chatId, otherUid, otherName, { text: label, kind: kind, fid: fid, name: String(file.name || kind).slice(0, 120), mime: mime.slice(0, 100), size: size, n: n });
+  } catch (e) { cloudErr(e); }
+  finally { uploading = false; busy(''); }
+}
+async function loadMedia(m, chatId) {
+  if (MEDIA[m.fid] !== undefined || !validFid(m.fid)) return;
+  MEDIA[m.fid] = ''; renderMsgs();   /* '' = loading */
+  try {
+    const n = Math.min(12, Math.max(1, m.n | 0)), parts = [];
+    for (let i = 0; i < n; i++) { const s = await getDoc(doc(db, 'chats', chatId, 'files', m.fid + '_' + i)); if (!s.exists()) throw new Error('missing'); parts.push(s.data().d); }
+    MEDIA[m.fid] = URL.createObjectURL(await (await fetch('data:' + safeMime(m.kind, m.mime) + ';base64,' + parts.join(''))).blob());
+  } catch (e) { console.log(e); delete MEDIA[m.fid]; MEDIA['x' + m.fid] = 1; }
+  renderMsgs();
+}
+function msgBody(m) {
+  const k = m.kind, text = '<span>' + esc(m.text) + '</span>';
+  if (k === 'location') {
+    const la = Number(m.lat), ln = Number(m.lng);
+    return isFinite(la) && isFinite(ln) ? '<a class="matt" target="_blank" rel="noopener" href="https://maps.google.com/?q=' + la + ',' + ln + '">📍 ' + esc(t('aLoc')) + '<small>' + esc(t('openMap')) + '</small></a>' : text;
+  }
+  if (k === 'contact') {
+    const ph = String(m.phone || '').replace(/[^0-9+ ]/g, '');
+    return '<a class="matt" href="tel:' + ph.replace(/ /g, '') + '">👤 ' + esc(m.name || '') + '<small>' + esc(ph) + '</small></a>';
+  }
+  if ((k === 'image' || k === 'video' || k === 'audio' || k === 'file') && validFid(m.fid)) {
+    const u = MEDIA[m.fid];
+    if (u) {
+      if (k === 'image') return '<img class="mimg" src="' + u + '" alt="" onclick="fbImgOpen(this.src)">';
+      if (k === 'video') return '<video class="mimg" src="' + u + '" controls playsinline></video>';
+      if (k === 'audio') return '<audio src="' + u + '" controls></audio>';
+      return '<a class="matt" href="' + u + '" download="' + esc(m.name || 'file') + '">📄 ' + esc(m.name || '') + '<small>⬇ ' + kb(m.size) + '</small></a>';
+    }
+    const state = u === '' ? '…' : MEDIA['x' + m.fid] ? '⚠️ ↻' : '⬇';
+    return '<button type="button" class="matt" data-load="' + m.fid + '">' + esc(m.text) + '<small>' + state + ' ' + kb(m.size) + '</small></button>';
+  }
+  return text;
+}
+window.fbImgOpen = function (src) { $('imgViewImg').src = src; $('imgView').style.display = 'flex'; };
+window.fbAttach = function (ev) { ev.stopPropagation(); if (!mediaChat()) return; const s = $('attSheet'); s.style.display = s.style.display === 'grid' ? 'none' : 'grid'; };
+window.fbPick = function (which) {
+  $('attSheet').style.display = 'none';
+  if (which === 'location') return sendLocation();
+  if (which === 'contact') return sendContact();
+  $('att_' + which).click();
+};
+window.fbPicked = function (inp) {
+  const f = inp.files && inp.files[0]; inp.value = '';
+  if (!f) return;
+  const type = f.type || '';
+  const kind = inp.id === 'att_doc' ? 'file' : /^image\//.test(type) ? 'image' : /^video\//.test(type) ? 'video' : /^audio\//.test(type) ? 'audio' : 'file';
+  sendFile(kind, f);
+};
+function sendLocation() {
+  if (!mediaChat() || !confirm(t('locQ'))) return;
+  const chatId = cur.id, otherUid = cur.otherUid, otherName = cur.otherName;
+  busy('📍 …');
+  navigator.geolocation.getCurrentPosition(function (p) {
+    busy('');
+    postMsg(chatId, otherUid, otherName, { text: '📍 ' + t('aLoc'), kind: 'location', lat: p.coords.latitude, lng: p.coords.longitude }).catch(cloudErr);
+  }, function () { busy(''); alert(t('locFail')); }, { enableHighAccuracy: true, timeout: 15000 });
+}
+async function sendContact() {
+  if (!mediaChat()) return;
+  const chatId = cur.id, otherUid = cur.otherUid, otherName = cur.otherName;
+  let name = '', phone = '';
+  if (navigator.contacts && navigator.contacts.select) {
+    try { const r = await navigator.contacts.select(['name', 'tel'], { multiple: false }); if (!r.length) return; name = (r[0].name || [''])[0]; phone = (r[0].tel || [''])[0]; } catch (e) { return; }
+  } else { name = prompt(t('cName')) || ''; if (!name) return; phone = prompt(t('cPhone')) || ''; }
+  phone = String(phone).replace(/[^0-9+ ]/g, '').slice(0, 25); name = String(name || phone).slice(0, 80);
+  if (!phone) return;
+  postMsg(chatId, otherUid, otherName, { text: '👤 ' + name, kind: 'contact', name: name, phone: phone }).catch(cloudErr);
+}
+let rec = null;
+window.fbVoice = async function () {
+  if (rec) { rec.stop(); return; }
+  if (!mediaChat()) return;
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { alert(t('micFail')); return; }
+  const parts = [], chat = cur.id, r = new MediaRecorder(stream, { audioBitsPerSecond: 32000 });
+  rec = r;
+  r.ondataavailable = function (e) { parts.push(e.data); };
+  const limitT = setTimeout(function () { if (r.state !== 'inactive') r.stop(); }, 180000);
+  r.onstop = function () {
+    clearTimeout(limitT); rec = null; stream.getTracks().forEach(function (x) { x.stop(); });
+    $('micBtn').textContent = '🎤'; busy('');
+    if (r.cancelled || !cur || cur.id !== chat || !$('conv').classList.contains('active')) return;
+    const blob = new Blob(parts, { type: (r.mimeType || 'audio/webm').split(';')[0] });
+    blob.name = 'voice';
+    sendFile('audio', blob);
+  };
+  r.start(); $('micBtn').textContent = '⏹'; busy('🔴 ' + t('recording'));
+};
+
+/* ---- Audio / video calls (WebRTC, phone to phone; Firestore only carries the invitation) ---- */
+const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+let call = null, unsubRing = null;
+function callUi(state, text) {
+  $('callScr').style.display = state ? 'flex' : 'none';
+  if (!state) return;
+  $('callName').textContent = call.name; $('callState').textContent = text;
+  $('callYes').style.display = state === 'incoming' ? '' : 'none';
+  $('callMute').style.display = state === 'incoming' ? 'none' : '';
+  $('callCam').style.display = $('callFlip').style.display = state !== 'incoming' && call.video ? '' : 'none';
+}
+function endCall(note, keepDoc) {
+  const c = call; if (!c) return;
+  call = null;
+  clearTimeout(c.timer); if (c.unsub) c.unsub();
+  if (c.pc) c.pc.close();
+  if (c.stream) c.stream.getTracks().forEach(function (x) { x.stop(); });
+  $('remoteV').srcObject = null; $('localV').srcObject = null;
+  $('callMute').classList.remove('off'); $('callCam').classList.remove('off');
+  callUi(null);
+  if (c.ref && !keepDoc) updateDoc(c.ref, { state: 'ended' }).catch(function () {});
+  if (note) alert(note);
+}
+async function openMedia(c) {
+  const s = await navigator.mediaDevices.getUserMedia({ audio: true, video: c.video ? { facingMode: 'user' } : false });
+  if (call !== c) { s.getTracks().forEach(function (x) { x.stop(); }); throw new Error('cancelled'); }
+  c.stream = s; $('localV').srcObject = s; $('localV').style.display = c.video ? '' : 'none';
+}
+function makePeer(c) {
+  const pc = new RTCPeerConnection(ICE); c.pc = pc;
+  c.stream.getTracks().forEach(function (x) { pc.addTrack(x, c.stream); });
+  pc.ontrack = function (e) { $('remoteV').srcObject = e.streams[0]; };
+  pc.onconnectionstatechange = function () {
+    if (call !== c) return;
+    if (pc.connectionState === 'connected') { clearTimeout(c.timer); $('callState').textContent = t('callOn'); }
+    if (pc.connectionState === 'failed') endCall(t('callFail'));
+  };
+  return pc;
+}
+/* wait until the network addresses are collected, so one message is enough */
+const gathered = (pc) => new Promise(function (ok) {
+  if (pc.iceGatheringState === 'complete') return ok();
+  const tm2 = setTimeout(ok, 3000);
+  pc.addEventListener('icegatheringstatechange', function () { if (pc.iceGatheringState === 'complete') { clearTimeout(tm2); ok(); } });
+});
+window.fbCall = async function (video) {
+  if (call || !mediaChat()) return;
+  if (!window.RTCPeerConnection) { alert(t('callFail')); return; }
+  const c = { video: !!video, name: cur.otherName }; call = c;
+  const chatId = cur.id, to = cur.otherUid;
+  callUi('out', t('calling'));
+  try {
+    await openMedia(c);
+    const pc = makePeer(c);
+    await pc.setLocalDescription(await pc.createOffer());
+    await gathered(pc);
+    if (call !== c) return;
+    const ref = doc(collection(db, 'calls'));
+    await setDoc(ref, { from: me.uid, to: to, chatId: chatId, fromName: myName(), video: c.video, offer: pc.localDescription.sdp, state: 'ringing', at: serverTimestamp() });
+    c.ref = ref;
+    if (call !== c) { updateDoc(ref, { state: 'ended' }).catch(function () {}); return; }
+    c.timer = setTimeout(function () { if (call === c) endCall(t('noAnswer')); }, 45000);
+    c.unsub = onSnapshot(ref, function (s) {
+      const d = s.data(); if (call !== c || !d) return;
+      if (d.state === 'ended') { endCall(t('callEnded'), true); return; }
+      if (d.answer && !pc.currentRemoteDescription) {
+        clearTimeout(c.timer); $('callState').textContent = t('connecting');
+        c.timer = setTimeout(function () { if (call === c) endCall(t('callFail')); }, 25000);
+        pc.setRemoteDescription({ type: 'answer', sdp: d.answer }).catch(function () { endCall(t('callFail')); });
+      }
+    });
+  } catch (e) {
+    if (call !== c) return;
+    endCall();
+    if (e && e.code) cloudErr(e); else alert(t('micFail'));
+  }
+};
+window.fbCallAccept = async function () {
+  const c = call; if (!c || !c.offer || c.pc) return;
+  clearTimeout(c.timer); callUi('in', t('connecting'));
+  try {
+    await openMedia(c);
+    const pc = makePeer(c);
+    await pc.setRemoteDescription({ type: 'offer', sdp: c.offer });
+    await pc.setLocalDescription(await pc.createAnswer());
+    await gathered(pc);
+    if (call !== c) return;
+    await updateDoc(c.ref, { answer: pc.localDescription.sdp, state: 'accepted' });
+    c.timer = setTimeout(function () { if (call === c) endCall(t('callFail')); }, 25000);
+  } catch (e) { if (call === c) { endCall(); alert(t('micFail')); } }
+};
+window.fbCallEnd = function () { endCall(); };
+window.fbCallMute = function () { if (!call || !call.stream) return; const a = call.stream.getAudioTracks()[0]; a.enabled = !a.enabled; $('callMute').classList.toggle('off', !a.enabled); };
+window.fbCallCam = function () { if (!call || !call.stream) return; const v = call.stream.getVideoTracks()[0]; if (!v) return; v.enabled = !v.enabled; $('callCam').classList.toggle('off', !v.enabled); };
+window.fbCallFlip = async function () {
+  const c = call; if (!c || !c.stream || !c.pc) return;
+  const old = c.stream.getVideoTracks()[0]; if (!old) return;
+  const want = c.back ? 'user' : 'environment';
+  old.stop();
+  try {
+    const nv = (await navigator.mediaDevices.getUserMedia({ video: { facingMode: want } })).getVideoTracks()[0];
+    if (call !== c) { nv.stop(); return; }
+    c.back = !c.back; c.stream.removeTrack(old); c.stream.addTrack(nv);
+    const s = c.pc.getSenders().filter(function (x) { return x.track === old || (x.track && x.track.kind === 'video'); })[0];
+    if (s) await s.replaceTrack(nv);
+    $('localV').srcObject = c.stream;
+  } catch (e) { console.log(e); }
+};
+/* incoming calls ring while the app is open */
+function listenCalls() {
+  if (unsubRing) unsubRing();
+  unsubRing = onSnapshot(query(collection(db, 'calls'), where('to', '==', me.uid)), function (snap) {
+    snap.docChanges().forEach(function (ch) {
+      const d = ch.doc.data({ serverTimestamps: 'estimate' }), id = ch.doc.id;
+      if (call && call.ref && call.ref.id === id) { if (d.state === 'ended' || ch.type === 'removed') endCall('', true); return; }
+      if (call || ch.type === 'removed' || d.state !== 'ringing' || blocked[d.from] || Date.now() - tm(d.at) > 90000) return;
+      const c = { ref: ch.doc.ref, video: !!d.video, name: String(d.fromName || 'User'), offer: d.offer };
+      call = c;
+      callUi('incoming', t(c.video ? 'inVideo' : 'inAudio'));
+      try { if (navigator.vibrate) navigator.vibrate([500, 300, 500, 300, 500]); } catch (e) {}
+      c.timer = setTimeout(function () { if (call === c) endCall('', true); }, 45000);
+    });
+  }, function (e) { console.log(e); unsubRing = null; });
+}
+onAuthStateChanged(auth, function (u) {
+  if (u) listenCalls();
+  else { if (unsubRing) { unsubRing(); unsubRing = null; } endCall('', true); }
+});
 
 window.fbRender();
 </script>
