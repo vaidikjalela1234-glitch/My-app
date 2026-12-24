@@ -323,7 +323,32 @@
   .composer { display: flex; gap: 8px; padding: 10px 12px; background: #fff; box-shadow: 0 -1px 6px rgba(0,0,0,.08); }
   .composer input { flex: 1; border: 2px solid var(--ac-line); border-radius: 22px; padding: 10px 16px; font-size: 16px; background: inherit; color: inherit; }
   .composer input:focus { outline: none; border-color: var(--ac); }
-  .composer .send { width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; }
+  .composer { align-items: flex-end; gap: 6px; padding: 6px 8px 10px; }
+  #conv .composer { background: transparent; box-shadow: none; }
+  .wpill { flex: 1; min-width: 0; display: flex; align-items: center; background: #fff; border-radius: 26px; padding: 0 6px; min-height: 50px; box-shadow: 0 1px 3px rgba(0,0,0,.22); }
+  .composer .wpill input { flex: 1; border: 0; border-radius: 0; background: transparent; padding: 10px 4px; font-size: 17px; color: inherit; outline: none; }
+  body.dark .wpill { background: #2b2640; color: #eceaff; }
+  .wpill .cbtn { color: #7d7a92; padding: 8px 6px; }
+  .cbtn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .wbtn { width: 50px; height: 50px; border: 0; border-radius: 50%; background: var(--ac); color: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .wbtn svg { width: 24px; height: 24px; fill: currentColor; }
+  .wbtn.rec { background: #e0334c; }
+  #emoBox { display: none; grid-template-columns: repeat(8, 1fr); max-height: 170px; overflow-y: auto; padding: 4px 8px; }
+  #emoBox button { border: 0; background: none; font-size: 24px; padding: 5px 0; cursor: pointer; }
+  #msgs .bub { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .mcap { display: block; margin-top: 4px; max-width: 220px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .mdel { font-style: italic; opacity: .75; }
+  #preview { display: none; position: fixed; inset: 0; z-index: 55; background: #000; flex-direction: column; }
+  .pvx { align-self: flex-start; border: 0; background: none; color: #fff; font-size: 26px; padding: 14px 18px; cursor: pointer; }
+  #pvMedia { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  #pvMedia img, #pvMedia video { max-width: 100%; max-height: 100%; }
+  .pvbar { display: flex; gap: 8px; padding: 10px 8px 16px; }
+  .pvbar input { flex: 1; min-width: 0; border: 0; border-radius: 26px; padding: 12px 18px; font-size: 17px; background: #2b2b33; color: #fff; }
+  #delBg { display: none; position: fixed; inset: 0; z-index: 56; background: #0007; align-items: flex-end; justify-content: center; }
+  #delBox { width: 100%; max-width: 480px; background: #fff; border-radius: 20px 20px 0 0; padding: 8px 0 14px; }
+  #delBox button { display: block; width: 100%; border: 0; background: none; color: inherit; font-size: 17px; text-align: left; padding: 14px 22px; cursor: pointer; }
+  #delBox #delMe, #delBox #delAll { color: #d22c45; }
+  body.dark #delBox { background: #231f33; color: #eceaff; }
   .composer input { min-width: 0; }
   .cbtn { border: 0; background: none; font-size: 22px; padding: 0 2px; cursor: pointer; flex-shrink: 0; color: inherit; }
   .hbtn { border: 0; background: none; color: var(--ac); padding: 6px; cursor: pointer; flex-shrink: 0; }
@@ -798,11 +823,31 @@
   <input type="file" id="att_cam" accept="image/*" capture="environment" style="display:none" onchange="fbPicked(this)">
   <input type="file" id="att_gal" accept="image/*,video/*" style="display:none" onchange="fbPicked(this)">
   <input type="file" id="att_aud" accept="audio/*" style="display:none" onchange="fbPicked(this)">
+  <div id="emoBox"></div>
   <div class="composer" id="composer">
-    <button type="button" class="cbtn" onclick="fbAttach(event)" aria-label="attach">📎</button>
-    <input type="text" id="msgIn" maxlength="1000" data-i18n-ph="typeMsg" onkeydown="if(event.key==='Enter')sendMsg()">
-    <button type="button" class="cbtn" id="micBtn" onclick="fbVoice()" aria-label="voice message">🎤</button>
-    <button class="send" onclick="sendMsg()">➤</button>
+    <div class="wpill">
+      <button type="button" class="cbtn" onclick="fbEmo(event)" aria-label="emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.500 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></button>
+      <input type="text" id="msgIn" maxlength="1000" autocomplete="off" data-i18n-ph="typeMsg" oninput="composerState()" onfocus="document.getElementById('emoBox').style.display='none'" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button type="button" class="cbtn" onclick="fbAttach(event)" aria-label="attach"><svg viewBox="0 0 24 24"><path d="M20 11.500l-8 8a5 5 0 01-7-7l9-9a3.300 3.300 0 014.700 4.700l-9 9a1.600 1.600 0 01-2.300-2.300l8-8"/></svg></button>
+      <button type="button" class="cbtn" id="camBtn" onclick="fbPick('cam')" aria-label="camera"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button>
+    </div>
+    <button type="button" class="wbtn" id="micBtn" onclick="composerGo()" aria-label="voice message"></button>
+  </div>
+</div>
+<div id="preview">
+  <button type="button" class="pvx" onclick="fbPrevClose()" aria-label="cancel">✕</button>
+  <div id="pvMedia"></div>
+  <div class="pvbar">
+    <input type="text" id="pvCap" maxlength="1000" autocomplete="off" data-i18n-ph="addCap" onkeydown="if(event.key==='Enter')fbPrevSend()">
+    <button type="button" class="wbtn" onclick="fbPrevSend()" aria-label="send"><svg viewBox="0 0 24 24"><path d="M3 20l19-8L3 4v6l12 2-12 2z"/></svg></button>
+  </div>
+</div>
+<div id="delBg" onclick="if(event.target===this)this.style.display='none'">
+  <div id="delBox">
+    <button type="button" id="delCopy" data-i18n="copyMsg" onclick="fbMsgCopy()"></button>
+    <button type="button" id="delMe" data-i18n="delMe" onclick="fbMsgDelete(false)"></button>
+    <button type="button" id="delAll" data-i18n="delAll" onclick="fbMsgDelete(true)"></button>
+    <button type="button" data-i18n="cancel" onclick="document.getElementById('delBg').style.display='none'"></button>
   </div>
 </div>
 <div id="imgView" onclick="this.style.display='none'"><img id="imgViewImg" alt=""></div>
@@ -1139,6 +1184,7 @@ function L() { var l = loadSettings().lang; return T[l] ? l : 'en'; }
   'pfCreations viewAll showLess tabPosts tabReels tabIdeas achTitle seeAll achStreak achLikes achPosts achLevel lvNew lvRising lvTop achHow'.split(' ').forEach(function (k, i) { T[l[0]][k] = l[1][i]; });
 });
 (function (x) { var k = 'aDoc aCam aGal aAudio aLoc aContact aPhoto aVideo openMap needRules needAccept upWait upSending tooBig locQ locFail cName cPhone micFail recording calling connecting callOn callEnded noAnswer callFail inVideo inAudio'.split(' '); Object.keys(x).forEach(function (l) { k.forEach(function (n, i) { T[l][n] = x[l][i]; }); }); })({"en": ["Document", "Camera", "Gallery", "Audio", "Location", "Contact", "Photo", "Video", "Open in Maps", "This is not switched on yet: the new Firebase rules need to be published.", "You can share and call after the message request is accepted.", "Please wait for the current file to finish.", "Sending...", "File is too big. The limit is 5 MB.", "Share your current location in this chat?", "Could not get your location.", "Contact name", "Phone number", "Could not use the microphone or camera. Please allow permission.", "Recording... tap ⏹ to send", "Calling...", "Connecting...", "Connected", "Call ended", "No answer. The other person needs to have the app open.", "The call could not connect on this network. Try Wi-Fi.", "Incoming video call", "Incoming audio call"], "gu": ["ડૉક્યુમેન્ટ", "કૅમેરા", "ગૅલેરી", "ઑડિયો", "લોકેશન", "કોન્ટેક્ટ", "ફોટો", "વીડિયો", "મેપમાં ખોલો", "આ હજી ચાલુ નથી: Firebase માં નવા rules પબ્લિશ કરવાના બાકી છે.", "મેસેજ રિક્વેસ્ટ સ્વીકારાય પછી શેર અને કૉલ થઈ શકશે.", "ચાલુ ફાઇલ પૂરી થાય ત્યાં સુધી રાહ જુઓ.", "મોકલાય છે...", "ફાઇલ મોટી છે. મર્યાદા 5 MB છે.", "તમારું હાલનું લોકેશન આ ચેટમાં મોકલવું છે?", "લોકેશન મળ્યું નહીં.", "કોન્ટેક્ટનું નામ", "ફોન નંબર", "માઇક કે કૅમેરા ચાલુ ન થયો. પરવાનગી આપો.", "રેકોર્ડિંગ... મોકલવા ⏹ દબાવો", "કૉલ થાય છે...", "જોડાય છે...", "જોડાયેલ", "કૉલ પૂરો થયો", "જવાબ ન મળ્યો. સામેવાળાની ઍપ ખુલ્લી હોવી જોઈએ.", "આ નેટવર્ક પર કૉલ જોડાયો નહીં. Wi-Fi પર પ્રયત્ન કરો.", "વીડિયો કૉલ આવે છે", "ઑડિયો કૉલ આવે છે"], "hi": ["दस्तावेज़", "कैमरा", "गैलरी", "ऑडियो", "लोकेशन", "कॉन्टैक्ट", "फ़ोटो", "वीडियो", "मैप में खोलें", "यह अभी चालू नहीं है: Firebase में नए rules पब्लिश करने बाकी हैं।", "मैसेज रिक्वेस्ट स्वीकार होने के बाद शेयर और कॉल कर सकेंगे।", "मौजूदा फ़ाइल पूरी होने तक रुकें।", "भेजा जा रहा है...", "फ़ाइल बड़ी है। सीमा 5 MB है।", "अपनी मौजूदा लोकेशन इस चैट में भेजें?", "लोकेशन नहीं मिली।", "कॉन्टैक्ट का नाम", "फ़ोन नंबर", "माइक या कैमरा चालू नहीं हुआ। अनुमति दें।", "रिकॉर्डिंग... भेजने के लिए ⏹ दबाएँ", "कॉल हो रही है...", "जुड़ रहा है...", "जुड़ गया", "कॉल खत्म हुई", "जवाब नहीं मिला। सामने वाले की ऐप खुली होनी चाहिए।", "इस नेटवर्क पर कॉल नहीं जुड़ी। Wi-Fi पर कोशिश करें।", "वीडियो कॉल आ रही है", "ऑडियो कॉल आ रही है"]});
+(function (x) { Object.keys(x).forEach(function (l) { 'addCap copyMsg delMe delAll delAllQ wasDeleted'.split(' ').forEach(function (n, i) { T[l][n] = x[l][i]; }); }); })({"en": ["Add a caption...", "Copy", "Delete for me", "Delete for everyone", "Delete this message for everyone?", "This message was deleted"], "gu": ["કૅપ્શન લખો...", "કૉપી કરો", "મારા માટે ડિલીટ", "બધા માટે ડિલીટ", "આ મેસેજ બધા માટે ડિલીટ કરવો છે?", "આ મેસેજ ડિલીટ કર્યો છે"], "hi": ["कैप्शन लिखें...", "कॉपी करें", "मेरे लिए हटाएँ", "सबके लिए हटाएँ", "यह मैसेज सबके लिए हटाएँ?", "यह मैसेज हटा दिया गया"]});
 function t(k) { return T[L()][k]; }
 
 function loadHist() {
@@ -1157,7 +1203,30 @@ function renderHist() {
 /* ---------- Chat: real chat lives in the Firebase module script below ---------- */
 function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function renderChatList() { if (window.fbRender) window.fbRender(); }
-function sendMsg() { if (window.fbSend) window.fbSend(); }
+function sendMsg() { if (window.fbSend) window.fbSend(); composerState(); }
+/* one round button: microphone when the box is empty, send when there is text */
+function composerState() {
+  var b = document.getElementById('micBtn'), rec = b.classList.contains('rec'), typed = !!document.getElementById('msgIn').value.trim();
+  b.innerHTML = rec ? '<svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg>' : typed ? '<svg viewBox="0 0 24 24"><path d="M3 20l19-8L3 4v6l12 2-12 2z"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M12 15a3.500 3.500 0 003.500-3.500v-5a3.500 3.500 0 00-7 0v5A3.500 3.500 0 0012 15zm6-3.500a6 6 0 01-12 0H4.200a7.800 7.800 0 006.800 7.700V22h2v-2.800a7.800 7.800 0 006.800-7.700z"/></svg>';
+  b.setAttribute('aria-label', typed ? 'send' : 'voice message');
+  document.getElementById('camBtn').style.display = typed ? 'none' : '';
+}
+function composerGo() {
+  if (!document.getElementById('micBtn').classList.contains('rec') && document.getElementById('msgIn').value.trim()) sendMsg();
+  else if (window.fbVoice) window.fbVoice();
+}
+function fbEmo(ev) {
+  ev.preventDefault();
+  var box = document.getElementById('emoBox'), inp = document.getElementById('msgIn');
+  if (!box.children.length) '😀 😂 🤣 😊 😍 🥰 😘 😎 🤔 🙄 😴 😢 😭 😡 🥳 😅 😇 🤩 😋 🤗 👍 👎 👌 🙏 👏 🤝 💪 ✌️ 🔥 ✨ 🎉 ❤️ 💔 💯 🌹 🌞 🌙 ☕ 🎂 🎁'.split(' ').forEach(function (e) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = e;
+    b.onclick = function () { if (inp.value.length < 990) inp.value += e; composerState(); };
+    box.appendChild(b);
+  });
+  box.style.display = box.style.display === 'grid' ? 'none' : 'grid';
+}
+composerState();
 
 function show(id) {
   var s = document.querySelectorAll('.screen');
@@ -2489,7 +2558,7 @@ function openChat(otherUid, otherName) {
   $('convName').textContent = otherName;
   ensureMsgSub(); renderMsgs(); updateBlockUi();
   show('conv');
-  $('msgs').scrollTop = $('msgs').scrollHeight; $('attSheet').style.display = 'none';
+  $('msgs').scrollTop = $('msgs').scrollHeight; $('attSheet').style.display = 'none'; $('emoBox').style.display = 'none'; $('delBg').style.display = 'none'; window.fbPrevClose();
   markSeen();
 }
 function ensureMsgSub() {
@@ -2535,7 +2604,7 @@ function msgTime(m) {
 function renderMsgs() {
   if (!cur) return;
   const box = $('msgs'), chatDoc = chats.filter(function (c) { return c.id === cur.id; })[0];
-  const list = serverMsgs.concat(localMsgs), have = {}, chatId = cur.id;
+  const chatId = cur.id, gone = hidden(), list = serverMsgs.concat(localMsgs).filter(function (x) { return !gone[chatId + '/' + x.id]; }), have = {};
   Array.prototype.slice.call(box.children).forEach(function (el) { have[el.dataset.id] = el; });
   let added = false;
   list.forEach(function (x, i) {
@@ -2545,10 +2614,10 @@ function renderMsgs() {
     delete have[key];
     el.className = 'bub ' + (mine ? 'me' : 'them');
     if (el._body !== body) { el._body = body; el.innerHTML = body + '<div class="mmeta"></div>'; }
-    el.lastChild.innerHTML = msgTime(x) + tickFor(x, chatDoc);
+    el.lastChild.innerHTML = msgTime(x) + (x.deleted ? '' : tickFor(x, chatDoc));
     const lb = el.querySelector('[data-load]'); if (lb) lb.onclick = function () { delete MEDIA['x' + x.fid]; loadMedia(x, chatId); };
     if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null);
-    if (x.kind === 'image' && MEDIA[x.fid] === undefined && !MEDIA['x' + x.fid]) setTimeout(function () { if (cur && cur.id === chatId) loadMedia(x, chatId); }, 0);
+    if (x.kind === 'image' && !x.deleted && MEDIA[x.fid] === undefined && !MEDIA['x' + x.fid]) setTimeout(function () { if (cur && cur.id === chatId) loadMedia(x, chatId); }, 0);
   });
   Object.keys(have).forEach(function (k) { have[k].remove(); });
   if (added) box.scrollTop = box.scrollHeight;
@@ -2627,7 +2696,7 @@ async function postMsg(chatId, otherUid, otherName, data) {
 }
 const readUrl = (blob) => new Promise(function (ok, no) { const r = new FileReader(); r.onload = function () { ok(String(r.result)); }; r.onerror = no; r.readAsDataURL(blob); });
 let uploading = false;
-async function sendFile(kind, file) {
+async function sendFile(kind, file, caption) {
   if (!mediaChat()) return;
   if (uploading) { alert(t('upWait')); return; }
   if (!navigator.onLine) { alert(t('waitNet')); return; }
@@ -2646,7 +2715,7 @@ async function sendFile(kind, file) {
     }
     const label = { image: '📷 ' + t('aPhoto'), video: '🎬 ' + t('aVideo'), audio: '🎤 ' + t('aAudio'), file: '📄 ' + String(file.name || t('aDoc')).slice(0, 80) }[kind];
     MEDIA[fid] = URL.createObjectURL(await (await fetch('data:' + safeMime(kind, mime) + ';base64,' + b64)).blob());
-    await postMsg(chatId, otherUid, otherName, { text: label, kind: kind, fid: fid, name: String(file.name || kind).slice(0, 120), mime: mime.slice(0, 100), size: size, n: n });
+    await postMsg(chatId, otherUid, otherName, { text: String(caption || '').slice(0, 1000) || label, kind: kind, fid: fid, name: String(file.name || kind).slice(0, 120), mime: mime.slice(0, 100), size: size, n: n });
   } catch (e) { cloudErr(e); }
   finally { uploading = false; busy(''); }
 }
@@ -2661,6 +2730,7 @@ async function loadMedia(m, chatId) {
   renderMsgs();
 }
 function msgBody(m) {
+  if (m.deleted) return '<span class="mdel">🚫 ' + esc(t('wasDeleted')) + '</span>';
   const k = m.kind, text = '<span>' + esc(m.text) + '</span>';
   if (k === 'location') {
     const la = Number(m.lat), ln = Number(m.lng);
@@ -2673,8 +2743,8 @@ function msgBody(m) {
   if ((k === 'image' || k === 'video' || k === 'audio' || k === 'file') && validFid(m.fid)) {
     const u = MEDIA[m.fid];
     if (u) {
-      if (k === 'image') return '<img class="mimg" src="' + u + '" alt="" onclick="fbImgOpen(this.src)">';
-      if (k === 'video') return '<video class="mimg" src="' + u + '" controls playsinline></video>';
+      if (k === 'image') return '<img class="mimg" src="' + u + '" alt="" onclick="fbImgOpen(this.src)">' + captionOf(m);
+      if (k === 'video') return '<video class="mimg" src="' + u + '" controls playsinline></video>' + captionOf(m);
       if (k === 'audio') return '<audio src="' + u + '" controls></audio>';
       return '<a class="matt" href="' + u + '" download="' + esc(m.name || 'file') + '">📄 ' + esc(m.name || '') + '<small>⬇ ' + kb(m.size) + '</small></a>';
     }
@@ -2696,8 +2766,76 @@ window.fbPicked = function (inp) {
   if (!f) return;
   const type = f.type || '';
   const kind = inp.id === 'att_doc' ? 'file' : /^image\//.test(type) ? 'image' : /^video\//.test(type) ? 'video' : /^audio\//.test(type) ? 'audio' : 'file';
-  sendFile(kind, f);
+  if (inp.id !== 'att_doc' && (kind === 'image' || kind === 'video')) openPreview(kind, f);
+  else sendFile(kind, f);
 };
+/* photos and videos: look first, add a caption, then send */
+let pending = null;
+function openPreview(kind, file) {
+  if (kind === 'video' && file.size > MAX_FILE) { alert(t('tooBig')); return; }
+  const url = URL.createObjectURL(file), el = document.createElement(kind === 'image' ? 'img' : 'video');
+  el.src = url; if (kind === 'video') { el.controls = true; el.playsInline = true; }
+  pending = { kind: kind, file: file, url: url, chat: cur.id };
+  $('pvMedia').innerHTML = ''; $('pvMedia').appendChild(el); $('pvCap').value = ''; $('preview').style.display = 'flex';
+}
+window.fbPrevClose = function () { if (pending) URL.revokeObjectURL(pending.url); pending = null; $('pvMedia').innerHTML = ''; $('preview').style.display = 'none'; };
+window.fbPrevSend = function () {
+  const p = pending; if (!p) return;
+  if (uploading) { alert(t('upWait')); return; }
+  const cap = $('pvCap').value.trim();
+  window.fbPrevClose();
+  if (cur && cur.id === p.chat) sendFile(p.kind, p.file, cap);
+};
+/* the automatic label ("📷 Photo") is not a caption */
+function captionOf(m) {
+  const plain = Object.keys(T).some(function (l) { return m.text === '📷 ' + T[l].aPhoto || m.text === '🎬 ' + T[l].aVideo; });
+  return plain ? '' : '<span class="mcap">' + esc(m.text) + '</span>';
+}
+
+/* ---- Delete a message: long-press it ---- */
+const hidKey = () => 'hid_' + (me ? me.uid : '');
+function hidden() { try { return JSON.parse(localStorage.getItem(hidKey()) || '{}'); } catch (e) { return {}; } }
+let picked = null;
+function msgMenu(id) {
+  const m = serverMsgs.filter(function (x) { return x.id === id; })[0];
+  if (!m || !me || !cur) return;
+  picked = { m: m, chatId: cur.id };
+  $('delAll').style.display = m.from === me.uid && !m.deleted && !m.pending ? '' : 'none';
+  $('delCopy').style.display = !m.kind && !m.deleted ? '' : 'none';
+  $('delBg').style.display = 'flex';
+  try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
+}
+window.fbMsgCopy = function () { if (picked) navigator.clipboard.writeText(picked.m.text).catch(function () {}); $('delBg').style.display = 'none'; };
+window.fbMsgDelete = async function (all) {
+  $('delBg').style.display = 'none';
+  const p = picked; if (!p || !me) return;
+  const m = p.m, key = p.chatId + '/' + m.id;
+  if (!all) {
+    const h = hidden(); h[key] = 1; try { localStorage.setItem(hidKey(), JSON.stringify(h)); } catch (e) {}
+    renderMsgs(); return;
+  }
+  if (!confirm(t('delAllQ'))) return;
+  const last = serverMsgs.length && serverMsgs[serverMsgs.length - 1].id === m.id;
+  try {
+    /* the message is replaced by a "deleted" note; its text and file details are removed */
+    await setDoc(doc(db, 'chats', p.chatId, 'messages', m.id), { from: m.from, at: m.at, text: '🚫', deleted: true });
+    if (validFid(m.fid)) {
+      for (let i = 0; i < Math.min(12, Math.max(1, m.n | 0)); i++) deleteDoc(doc(db, 'chats', p.chatId, 'files', m.fid + '_' + i)).catch(function () {});
+      if (MEDIA[m.fid]) URL.revokeObjectURL(MEDIA[m.fid]);
+      delete MEDIA[m.fid];
+    }
+    if (last) setDoc(doc(db, 'chats', p.chatId), { lastMessage: '🚫' }, { merge: true }).catch(function () {});
+  } catch (e) { cloudErr(e); }
+};
+(function () {
+  const box = $('msgs'); let timer = null, x0 = 0, y0 = 0;
+  const idOf = function (ev) { const b = ev.target.closest('.bub'); return b ? b.dataset.id.split('/')[1] : ''; };
+  const stop = function () { clearTimeout(timer); timer = null; };
+  box.addEventListener('contextmenu', function (ev) { const id = idOf(ev); if (!id) return; ev.preventDefault(); stop(); msgMenu(id); });
+  box.addEventListener('touchstart', function (ev) { const id = idOf(ev); stop(); if (!id) return; x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; timer = setTimeout(function () { msgMenu(id); }, 600); }, { passive: true });
+  box.addEventListener('touchmove', function (ev) { if (Math.abs(ev.touches[0].clientX - x0) + Math.abs(ev.touches[0].clientY - y0) > 12) stop(); }, { passive: true });
+  box.addEventListener('touchend', stop); box.addEventListener('touchcancel', stop);
+})();
 function sendLocation() {
   if (!mediaChat() || !confirm(t('locQ'))) return;
   const chatId = cur.id, otherUid = cur.otherUid, otherName = cur.otherName;
@@ -2730,13 +2868,13 @@ window.fbVoice = async function () {
   const limitT = setTimeout(function () { if (r.state !== 'inactive') r.stop(); }, 180000);
   r.onstop = function () {
     clearTimeout(limitT); rec = null; stream.getTracks().forEach(function (x) { x.stop(); });
-    $('micBtn').textContent = '🎤'; busy('');
+    $('micBtn').classList.remove('rec'); composerState(); busy('');
     if (r.cancelled || !cur || cur.id !== chat || !$('conv').classList.contains('active')) return;
     const blob = new Blob(parts, { type: (r.mimeType || 'audio/webm').split(';')[0] });
     blob.name = 'voice';
     sendFile('audio', blob);
   };
-  r.start(); $('micBtn').textContent = '⏹'; busy('🔴 ' + t('recording'));
+  r.start(); $('micBtn').classList.add('rec'); composerState(); busy('🔴 ' + t('recording'));
 };
 
 /* ---- Audio / video calls (WebRTC, phone to phone; Firestore only carries the invitation) ---- */

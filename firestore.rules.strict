@@ -99,6 +99,14 @@ service cloud.firestore {
                         || (request.auth.uid != resource.data.get('starter', '') && request.resource.data.get('accepted', true) == true));
 
       match /messages/{mid} {
+        // delete for everyone: the sender may only turn the message into a "deleted" note
+        allow update: if request.auth != null
+                      && resource.data.from == request.auth.uid
+                      && request.resource.data.keys().hasOnly(['from', 'at', 'text', 'deleted'])
+                      && request.resource.data.from == resource.data.from
+                      && request.resource.data.at == resource.data.at
+                      && request.resource.data.text == '🚫'
+                      && request.resource.data.deleted == true;
         allow read: if request.auth != null
                     && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.members;
         allow create: if request.auth != null
