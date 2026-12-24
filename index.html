@@ -2484,16 +2484,22 @@ function tttMini(b, p) {
 var TLVL = 2;
 try { var sv = parseInt(localStorage.getItem('tttLvl'), 10); if (sv >= 1 && sv <= 3) TLVL = sv; } catch (e) {}
 function tttLevel(n) { TLVL = n; try { localStorage.setItem('tttLvl', n); } catch (e) {} tttStart(); gCtlDraw(); }
+/* the board keeps X = player, O = computer; only the signs shown can be swapped */
+var TSYM = 'X';
+try { if (localStorage.getItem('tttSym') === 'O') TSYM = 'O'; } catch (e) {}
+function tttSide(v) { TSYM = v; try { localStorage.setItem('tttSym', v); } catch (e) {} tttStart(); gCtlDraw(); }
 function tttStart() { G.st = { b: ['', '', '', '', '', '', '', '', ''], over: false, hist: [], redo: [] }; tttDraw(); }
 function tttUndo() { var s = G.st; if (!s || s.busy || s.over || !s.hist.length) return; s.redo.push(s.b.slice()); s.b = s.hist.pop(); s.last = -1; tttDraw(); gCtlDraw(); }
 function tttRedo() { var s = G.st; if (!s || s.busy || s.over || !s.redo.length) return; s.hist.push(s.b.slice()); s.b = s.redo.pop(); s.last = -1; tttDraw(); gCtlDraw(); }
 function tttDraw() {
+  var me = TSYM === 'X' ? '❌' : '⭕', cpu = TSYM === 'X' ? '⭕' : '❌';
+  var pick = '<div class="chips" style="justify-content:center">' + [['X', '❌'], ['O', '⭕']].map(function (x) { return '<button class="chip' + (TSYM === x[0] ? ' on' : '') + '" style="min-width:76px;font-size:22px" aria-label="' + x[0] + '" onclick="tttSide(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>';
   var b = G.st.b, h = '<div style="display:grid;grid-template-columns:repeat(3,88px);gap:8px;justify-content:center">';
-  for (var i = 0; i < 9; i++) h += '<button onclick="tttTap(' + i + ')" style="height:88px;font-size:40px;border:0;border-radius:14px;background:var(--ac-soft)"><span style="display:inline-block' + (G.st.last === i ? ';animation:cellPop .35s ease-out' : '') + '">' + (b[i] === 'X' ? '❌' : b[i] === 'O' ? '⭕' : '') + '</span></button>';
+  for (var i = 0; i < 9; i++) h += '<button onclick="tttTap(' + i + ')" style="height:88px;font-size:40px;border:0;border-radius:14px;background:var(--ac-soft)"><span style="display:inline-block' + (G.st.last === i ? ';animation:cellPop .35s ease-out' : '') + '">' + (b[i] === 'X' ? me : b[i] === 'O' ? cpu : '') + '</span></button>';
   var lv = '<div class="chips" style="justify-content:center">' + [['gEasy', 1], ['gMedium', 2], ['gHard', 3]].map(function (x) { return '<button class="chip' + (TLVL === x[1] ? ' on' : '') + '" onclick="tttLevel(' + x[1] + ')">' + t(x[0]) + '</button>'; }).join('') + '</div>';
-  gEl('gBoard').innerHTML = lv + h + '</div>';
+  gEl('gBoard').innerHTML = lv + pick + h + '</div>';
   var w = tttWin(b);
-  gEl('gInfo').textContent = w === 'X' ? t('gWin') : w === 'O' ? t('gLose') : w === 'D' ? t('gDraw') : (G.st.busy ? t('gThink') : t('gYourTurn'));
+  gEl('gInfo').textContent = w === 'X' ? t('gWin') : w === 'O' ? t('gLose') : w === 'D' ? t('gDraw') : (G.st.busy ? t('gThink') : t('gYourTurn').replace('❌', me));
 }
 function tttFind(b, p) {
   for (var j = 0; j < 9; j++) if (!b[j]) { b[j] = p; var w = tttWin(b) === p; b[j] = ''; if (w) return j; }
