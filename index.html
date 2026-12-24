@@ -344,8 +344,15 @@
   .sty.on::after { content: '✓'; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--ac); color: #fff; font-size: 14px; line-height: 22px; }
   .pv-plain { background: linear-gradient(#d9d5ee, #d9d5ee) 10px 12px / 60% 8px no-repeat, linear-gradient(#d9d5ee, #d9d5ee) 10px 28px / 80% 8px no-repeat, linear-gradient(#d9d5ee, #d9d5ee) 10px 44px / 70% 8px no-repeat, #fff; }
   .pv-color { background: linear-gradient(135deg, #ffd7a8, #ff9ad5 40%, #7ab8ff 75%, #a98bff); }
-  .pv-motion { background: radial-gradient(120% 60% at 20% 100%, #4b12c9 40%, transparent 42%), radial-gradient(130% 70% at 80% 95%, #2f6bff 45%, transparent 47%), radial-gradient(140% 80% at 30% 90%, #e57bff 50%, transparent 52%), linear-gradient(#cbb6ff, #8f9eff); }
-  #colorOpt, #glassOpt { display: none; }
+  .pv-motion { background: radial-gradient(120% 60% at 20% 100%, var(--wave4, #1fa8ff) 40%, transparent 42%), radial-gradient(130% 70% at 80% 95%, var(--wave3, #db4dff) 45%, transparent 47%), radial-gradient(140% 80% at 30% 90%, var(--wave2, #145cff) 50%, transparent 52%), var(--wave1, #8514fa); }
+  #colorOpt, #glassOpt, #waveOpt { display: none; }
+  body.th-motion #waveOpt { display: block; }
+  .counts { display: flex; gap: 8px; margin-top: 8px; }
+  .counts button { flex: 1; height: 40px; border: 2px solid var(--ac-line); border-radius: 12px; background: none; color: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .counts button.on { background: var(--ac); border-color: var(--ac); color: #fff; }
+  .slots { display: flex; gap: 14px; margin: 10px 4px; }
+  .slot { width: 50px; height: 50px; border-radius: 14px; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); color: #fff; font-size: 17px; font-weight: 700; text-shadow: 0 1px 3px #000; cursor: pointer; }
+  .slot.on { box-shadow: 0 0 0 3px var(--ac); transform: scale(1.08); }
   body.th-color #colorOpt { display: block; }
   body.th-motion #glassOpt { display: flex; }
   .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; }
@@ -372,17 +379,19 @@
   #waves, #veil { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; display: none; pointer-events: none; }
   body.th-motion #waves, body.th-motion #veil { display: block; }
   body.th-motion { --glass: rgba(255,255,255,var(--ga)); }
-  body.th-motion.dark { --glass: rgba(28,22,52,var(--ga)); }
-  body.th-motion:not(.dark) { background: linear-gradient(160deg, #cbb6ff, #8f9eff 50%, #d9a8ff) fixed; }
-  body.th-motion.dark { background: #15102e; }
+  body.th-motion.dark { --glass: rgba(var(--grgb),var(--ga)); }
+  body.th-motion:not(.dark) { background: linear-gradient(160deg, var(--wave1), var(--wave2) 35%, var(--wave3) 65%, var(--wave4)) fixed; }
+  body.th-motion.dark { background: var(--dbg); }
   body.th-motion:not(.dark) #veil { background: rgba(255,255,255,var(--va)); }
   body.th-motion.dark #veil { background: rgba(10,7,24,var(--va)); }
   body.th-motion:not(.dark) .card, body.th-motion.dark .card, body.th-motion:not(.dark) .topbar, body.th-motion.dark .topbar, body.th-motion #nav, body.th-motion.dark #nav, body.th-motion .chatrow, body.th-motion.dark .chatrow, body.th-motion .convhead, body.th-motion.dark .convhead, body.th-motion .composer, body.th-motion.dark .composer, body.th-motion .bub.them, body.th-motion.dark .bub.them, body.th-motion .mood, body.th-motion.dark .mood, body.th-motion .aibox textarea, body.th-motion.dark .aibox textarea, body.th-motion .sbox, body.th-motion.dark .sbox, body.th-motion .bl-row, body.th-motion.dark .bl-row, body.th-motion .st, body.th-motion.dark .st, body.th-motion .moodcard, body.th-motion.dark .moodcard, body.th-motion .xsearch, body.th-motion.dark .xsearch, body.th-motion.dark #storyRail { background: var(--glass); }
   body.th-motion #storyRail { background: none; }
   body.th-motion .screen > .back, body.th-motion .screen > h1, body.th-motion .screen > h2, body.th-motion .screen > p.sub, body.th-motion .screen > .note, body.th-motion .screen .vmeta { background: var(--glass); border-radius: 12px; padding: 4px 10px; }
   body.th-motion .screen > .back, body.th-motion .screen > h1, body.th-motion .screen > h2 { width: fit-content; }
-  body.th-motion:not(.dark) .topbar, body.th-motion:not(.dark) #nav { background: #fbf9ff; }
-  body.th-motion.dark .topbar, body.th-motion.dark #nav { background: #1c1634; }
+  body.th-motion:not(.dark) .topbar, body.th-motion:not(.dark) #nav { background: var(--ac-wash); }
+  body.th-motion.dark .topbar, body.th-motion.dark #nav { background: var(--dsurf); }
+  body.th-motion.dark #menu, body.th-motion.dark #sheet, body.th-motion.dark #convMenu, body.th-motion.dark #langMenu { background: var(--dsurf); }
+  body.th-motion.dark .chip:not(.on), body.th-motion.dark .avatar, body.th-motion.dark .pbar button:not(.sub), body.th-motion.dark .mood.more, body.th-motion.dark #sheet .close { background-color: var(--dsurf2); }
   body.dark.th-color .topbar .logo, body.dark.th-motion .topbar .logo { color: var(--ac-lite); }
   body.th-motion:not(.dark) h1, body.th-motion:not(.dark) h2, body.th-motion:not(.dark) p.sub, body.th-motion:not(.dark) .sec b, body.th-motion:not(.dark) .back, body.th-motion:not(.dark) .note { text-shadow: 0 0 4px #fff, 0 0 10px #fff; }
   body.th-motion:not(.dark) p.sub, body.th-motion:not(.dark) .note, body.th-motion:not(.dark) #nav button { color: #3d376b; }
@@ -503,6 +512,27 @@
         <button type="button" class="sw" data-c="#00875c" style="background:#00875c" aria-label="#00875c" onclick="saveTheme({color:'#00875c'})"></button>
       </div>
       <label class="customc"><input type="color" id="setColor" oninput="saveTheme({color:this.value})"><span data-i18n="customColor"></span></label>
+    </div>
+    <div id="waveOpt">
+      <p class="note" data-i18n="waveCountT"></p>
+      <div class="counts"><button type="button" data-n="1" onclick="setWaveCount(1)">1</button><button type="button" data-n="2" onclick="setWaveCount(2)">2</button><button type="button" data-n="3" onclick="setWaveCount(3)">3</button><button type="button" data-n="4" onclick="setWaveCount(4)">4</button></div>
+      <p class="note" data-i18n="waveColorT"></p>
+      <div class="slots"><button type="button" class="slot" data-i="0" onclick="pickSlot(0)">1</button><button type="button" class="slot" data-i="1" onclick="pickSlot(1)">2</button><button type="button" class="slot" data-i="2" onclick="pickSlot(2)">3</button><button type="button" class="slot" data-i="3" onclick="pickSlot(3)">4</button></div>
+      <div class="swatches">
+        <button type="button" class="sw wsw" data-c="#ff2d55" style="background:#ff2d55" aria-label="#ff2d55" onclick="setWave('#ff2d55')"></button>
+        <button type="button" class="sw wsw" data-c="#ff7a00" style="background:#ff7a00" aria-label="#ff7a00" onclick="setWave('#ff7a00')"></button>
+        <button type="button" class="sw wsw" data-c="#ffc400" style="background:#ffc400" aria-label="#ffc400" onclick="setWave('#ffc400')"></button>
+        <button type="button" class="sw wsw" data-c="#00c853" style="background:#00c853" aria-label="#00c853" onclick="setWave('#00c853')"></button>
+        <button type="button" class="sw wsw" data-c="#00bfa5" style="background:#00bfa5" aria-label="#00bfa5" onclick="setWave('#00bfa5')"></button>
+        <button type="button" class="sw wsw" data-c="#1fa8ff" style="background:#1fa8ff" aria-label="#1fa8ff" onclick="setWave('#1fa8ff')"></button>
+        <button type="button" class="sw wsw" data-c="#145cff" style="background:#145cff" aria-label="#145cff" onclick="setWave('#145cff')"></button>
+        <button type="button" class="sw wsw" data-c="#4705d1" style="background:#4705d1" aria-label="#4705d1" onclick="setWave('#4705d1')"></button>
+        <button type="button" class="sw wsw" data-c="#8514fa" style="background:#8514fa" aria-label="#8514fa" onclick="setWave('#8514fa')"></button>
+        <button type="button" class="sw wsw" data-c="#db4dff" style="background:#db4dff" aria-label="#db4dff" onclick="setWave('#db4dff')"></button>
+        <button type="button" class="sw wsw" data-c="#ff3d9a" style="background:#ff3d9a" aria-label="#ff3d9a" onclick="setWave('#ff3d9a')"></button>
+        <button type="button" class="sw wsw" data-c="#15152a" style="background:#15152a" aria-label="#15152a" onclick="setWave('#15152a')"></button>
+      </div>
+      <label class="customc"><input type="color" id="setWaveColor" oninput="setWave(this.value)"><span data-i18n="customColor"></span></label>
     </div>
     <div class="row" id="glassOpt"><span data-i18n="glassT"></span><input type="range" id="setGlass" min="0" max="100" step="5" oninput="saveTheme({glass:+this.value})"><b id="glassVal"></b></div>
     <div class="row"><span data-i18n="dark"></span><input type="checkbox" id="setDark" onchange="saveSettings()"></div>
@@ -827,7 +857,7 @@ var T = {
     menuHistory: '🕘 Mood history', menuSettings: '⚙️ Settings', menuHelp: '🆘 Help and helpline',
     menuPrivacy: '🔒 Privacy', menuAbout: 'ℹ️ About the app',
     historySub: 'Your latest moods', none: 'Nothing yet', clearHist: 'Clear history',
-    language: 'Language', name: 'Your name', namePh: 'Enter name', dark: 'Dark mode 🌙', apTitle: 'Appearance & theme', stPlain: 'Simple', stPlainS: 'Clean', stColor: 'Colourful', stColorS: 'Your colour', stMotion: '3D Motion', stMotionS: 'Moving waves', colorT: 'Choose your colour', customColor: 'Any other colour', glassT: 'Transparency',
+    language: 'Language', name: 'Your name', namePh: 'Enter name', dark: 'Dark mode 🌙', apTitle: 'Appearance & theme', stPlain: 'Simple', stPlainS: 'Clean', stColor: 'Colourful', stColorS: 'Your colour', stMotion: '3D Motion', stMotionS: 'Moving waves', colorT: 'Choose your colour', customColor: 'Any other colour', glassT: 'Transparency', waveCountT: 'How many colours in the waves?', waveColorT: 'Tap a number, then pick its colour',
     notif: 'Notifications 🔔', saveHist: 'Save mood history', deleteAll: 'Delete all my data',
     settingsNote: 'Everything is stored only on your phone.', confirmDelete: 'Delete all data?',
     help1: 'If you feel very sad, anxious or lonely, talk to someone close to you.',
@@ -858,7 +888,7 @@ var T = {
     menuHistory: '🕘 મૂડ ઇતિહાસ', menuSettings: '⚙️ સેટિંગ્સ', menuHelp: '🆘 મદદ અને હેલ્પલાઇન',
     menuPrivacy: '🔒 ગોપનીયતા', menuAbout: 'ℹ️ એપ વિશે',
     historySub: 'તમારા છેલ્લા મૂડ', none: 'હજી કંઈ નથી', clearHist: 'ઇતિહાસ સાફ કરો',
-    language: 'ભાષા', name: 'તમારું નામ', namePh: 'નામ લખો', dark: 'ડાર્ક મોડ 🌙', apTitle: 'દેખાવ અને થીમ', stPlain: 'સાદી', stPlainS: 'સાફ અને સરળ', stColor: 'રંગીન', stColorS: 'તમારો રંગ', stMotion: '3D મોશન', stMotionS: 'ચાલતી લહેરો', colorT: 'રંગ પસંદ કરો', customColor: 'બીજો કોઈ રંગ', glassT: 'પારદર્શકતા',
+    language: 'ભાષા', name: 'તમારું નામ', namePh: 'નામ લખો', dark: 'ડાર્ક મોડ 🌙', apTitle: 'દેખાવ અને થીમ', stPlain: 'સાદી', stPlainS: 'સાફ અને સરળ', stColor: 'રંગીન', stColorS: 'તમારો રંગ', stMotion: '3D મોશન', stMotionS: 'ચાલતી લહેરો', colorT: 'રંગ પસંદ કરો', customColor: 'બીજો કોઈ રંગ', glassT: 'પારદર્શકતા', waveCountT: 'લહેરોમાં કેટલા રંગ રાખવા છે?', waveColorT: 'નંબર દબાવો, પછી તેનો રંગ પસંદ કરો',
     notif: 'સૂચનાઓ 🔔', saveHist: 'મૂડ ઇતિહાસ સાચવો', deleteAll: 'મારો બધો ડેટા કાઢી નાખો',
     settingsNote: 'આ બધું ફક્ત તમારા ફોનમાં સચવાય છે.', confirmDelete: 'બધો ડેટા કાઢી નાખવો છે?',
     help1: 'જો તમને ખૂબ દુઃખ, ચિંતા કે એકલતા લાગતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો.',
@@ -889,7 +919,7 @@ var T = {
     menuHistory: '🕘 मूड इतिहास', menuSettings: '⚙️ सेटिंग्स', menuHelp: '🆘 मदद और हेल्पलाइन',
     menuPrivacy: '🔒 गोपनीयता', menuAbout: 'ℹ️ ऐप के बारे में',
     historySub: 'आपके पिछले मूड', none: 'अभी कुछ नहीं', clearHist: 'इतिहास साफ़ करें',
-    language: 'भाषा', name: 'आपका नाम', namePh: 'नाम लिखें', dark: 'डार्क मोड 🌙', apTitle: 'रूप और थीम', stPlain: 'सादी', stPlainS: 'साफ़ और सरल', stColor: 'रंगीन', stColorS: 'आपका रंग', stMotion: '3D मोशन', stMotionS: 'चलती लहरें', colorT: 'रंग चुनें', customColor: 'कोई और रंग', glassT: 'पारदर्शिता',
+    language: 'भाषा', name: 'आपका नाम', namePh: 'नाम लिखें', dark: 'डार्क मोड 🌙', apTitle: 'रूप और थीम', stPlain: 'सादी', stPlainS: 'साफ़ और सरल', stColor: 'रंगीन', stColorS: 'आपका रंग', stMotion: '3D मोशन', stMotionS: 'चलती लहरें', colorT: 'रंग चुनें', customColor: 'कोई और रंग', glassT: 'पारदर्शिता', waveCountT: 'लहरों में कितने रंग रखने हैं?', waveColorT: 'नंबर दबाएँ, फिर उसका रंग चुनें',
     notif: 'सूचनाएँ 🔔', saveHist: 'मूड इतिहास सहेजें', deleteAll: 'मेरा सारा डेटा हटाएँ',
     settingsNote: 'यह सब केवल आपके फ़ोन में सहेजा जाता है।', confirmDelete: 'सारा डेटा हटाना है?',
     help1: 'अगर आपको बहुत दुख, चिंता या अकेलापन लगे तो किसी करीबी से बात करें।',
@@ -955,7 +985,7 @@ var DEFAULT_FEED = {en:['Trending reels','Music',"Friends' posts"], gu:['ટ્�
 var LANGIDX = { en: 1, gu: 2, hi: 3 };
 
 /* ---------- Settings (default language: English) ---------- */
-var DEF = { lang: 'en', name: '', dark: false, notif: true, saveHist: true, style: 'plain', color: '#6d4aff', glass: 70 };
+var DEF = { lang: 'en', name: '', dark: false, notif: true, saveHist: true, style: 'plain', color: '#6d4aff', glass: 70, waveN: 4, waves: ['#8514fa', '#145cff', '#db4dff', '#1fa8ff'] };
 var MEM = { settings: null, moods: null, chats: null };
 function loadSettings() {
   if (MEM.settings) return MEM.settings;
@@ -1205,14 +1235,23 @@ function applyTheme() {
   var col = /^#[0-9a-f]{6}$/i.test(st.color) ? st.color.toLowerCase() : DEF.color;
   b.classList.toggle('th-color', style === 'color');
   b.classList.toggle('th-motion', style === 'motion');
-  var v = colorVars(col);
-  Object.keys(v).forEach(function (k) { if (style === 'color') root.style.setProperty(k, v[k]); else root.style.removeProperty(k); });
+  var waves = waveList(st), n = waveCount(st), used = waves.slice(0, n);
+  /* in 3D motion the buttons follow the first wave colour */
+  var v = colorVars(style === 'motion' ? used[0] : col);
+  Object.keys(v).forEach(function (k) { if (style !== 'plain') root.style.setProperty(k, v[k]); else root.style.removeProperty(k); });
+  for (var i = 0; i < 4; i++) root.style.setProperty('--wave' + (i + 1), used[i % n]);
+  root.style.setProperty('--grgb', rgbOf(mix('#100e1a', used[0], .14)).join(','));
+  if (WSLOT >= n) WSLOT = n - 1;
+  WV.pal = wavePalette(used);
+  document.querySelectorAll('.counts button').forEach(function (e) { e.classList.toggle('on', +e.getAttribute('data-n') === n); });
+  document.querySelectorAll('.slot').forEach(function (e) { var k = +e.getAttribute('data-i'); e.style.display = k < n ? '' : 'none'; e.style.background = waves[k]; e.classList.toggle('on', k === WSLOT); });
+  document.getElementById('setWaveColor').value = waves[WSLOT];
   var g = Math.min(100, Math.max(0, +st.glass || 0)) / 100;
   root.style.setProperty('--va', (.45 * (1 - g)).toFixed(3));
   root.style.setProperty('--ga', (.95 - .3 * g).toFixed(3));
-  document.querySelector('meta[name=theme-color]').content = style === 'color' ? v['--ac'] : '#6d4aff';
+  document.querySelector('meta[name=theme-color]').content = style === 'plain' ? '#6d4aff' : v['--ac'];
   document.querySelectorAll('.sty').forEach(function (e) { e.classList.toggle('on', e.getAttribute('data-s') === style); });
-  document.querySelectorAll('.sw').forEach(function (e) { e.classList.toggle('on', e.getAttribute('data-c') === col); });
+  document.querySelectorAll('.sw').forEach(function (e) { e.classList.toggle('on', e.getAttribute('data-c') === (e.classList.contains('wsw') ? waves[WSLOT] : col)); });
   document.getElementById('setColor').value = col;
   document.getElementById('setGlass').value = Math.round(g * 100);
   document.getElementById('glassVal').textContent = Math.round(g * 100) + '%';
@@ -1225,15 +1264,31 @@ function saveTheme(patch) {
   applyTheme();
 }
 
+/* wave colours chosen by the user: 1 to 4 of them */
+var WSLOT = 0;
+function waveList(st) { return DEF.waves.map(function (d, i) { var c = (st.waves || [])[i]; return /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : d; }); }
+function waveCount(st) { return Math.min(4, Math.max(1, Math.round(+st.waveN) || 4)); }
+function setWaveCount(n) { saveTheme({ waveN: n }); }
+function pickSlot(i) { WSLOT = i; applyTheme(); }
+function setWave(c) { var w = waveList(loadSettings()); w[WSLOT] = c.toLowerCase(); saveTheme({ waves: w }); }
+/* 7 ribbons share the chosen colours; with few colours, lighter and darker shades keep the layers apart */
+function wavePalette(c) {
+  var n = c.length, shade = n === 1 ? [0, .32, -.25, -.42, .16, .45, -.14] : n === 2 ? [0, 0, -.3, -.3, .22, .22, 0] : [0, 0, 0, 0, -.25, .2, -.15];
+  var list = shade.map(function (p, i) { return p ? mix(c[i % n], p > 0 ? '#ffffff' : '#000000', Math.abs(p)) : c[i % n]; });
+  var f = function (h) { return rgbOf(h).map(function (x) { return x / 255; }); };
+  return { c: new Float32Array([].concat.apply([], list.map(f))), lo: f(mix(c[0], '#ffffff', .4)), hi: f(mix(c[1 % n], '#ffffff', .5)) };
+}
+
 /* 3D waves drawn with WebGL at half resolution, 30 fps, paused when the app is hidden */
 var WV = { gl: null, raf: 0, last: 0, u: null };
 var WAVE_FS = [
   'precision mediump float;',
   'uniform vec2 r; uniform float t; uniform float dk;',
+  'uniform vec3 cs[7]; uniform vec3 lo; uniform vec3 hi;',
   'void main(){',
   '  vec2 uv = gl_FragCoord.xy / r;',
   '  float x = uv.x * r.x / r.y;',
-  '  vec3 col = mix(vec3(.82,.60,1.), vec3(.50,.55,1.), uv.y);',
+  '  vec3 col = mix(lo, hi, uv.y);',
   '  for (int i = 0; i < 7; i++) {',
   '    float f = float(i), depth = f / 6.;',
   '    float sp = .25 + .35 * depth;',
@@ -1243,11 +1298,7 @@ var WAVE_FS = [
   '      + .065 * sin(x * 2.6 - t * sp + f * 1.3)',
   '      + .16 * (uv.x - .5) * sin(f * 2.4 + t * .15);',
   '    float d = uv.y - y;',
-  '    vec3 c = vec3(.52,.08,.98);',
-  '    if (i == 1 || i == 5) c = vec3(.08,.36,1.);',
-  '    if (i == 2) c = vec3(.86,.30,1.);',
-  '    if (i == 3) c = vec3(.28,.02,.82);',
-  '    if (i == 4) c = vec3(.12,.66,1.);',
+  '    vec3 c = cs[i];',
   '    float a = smoothstep(.003, -.003, d) * exp(min(d, 0.) * 4.5);',
   '    float fold = .5 + .5 * sin(x * 7. + d * 30. + t * sp + f);',
   '    vec3 silk = mix(c, vec3(1.), clamp(exp(-abs(d) * 38.) * .62 + .2 * fold * fold, 0., 1.));',
@@ -1255,7 +1306,7 @@ var WAVE_FS = [
   '    col = mix(col, silk, a * .96);',
   '    col += exp(-abs(d) * 230.) * .38;',
   '  }',
-  '  col = mix(col, col * vec3(.34,.28,.52), dk);',
+  '  col = mix(col, col * vec3(.34,.32,.42), dk);',
   '  gl_FragColor = vec4(col, 1.);',
   '}'].join('\n');
 function wavesInit() {
@@ -1275,7 +1326,7 @@ function wavesInit() {
   gl.enableVertexAttribArray(p);
   gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
   WV.gl = gl;
-  WV.u = { r: gl.getUniformLocation(pr, 'r'), t: gl.getUniformLocation(pr, 't'), dk: gl.getUniformLocation(pr, 'dk') };
+  WV.u = { r: gl.getUniformLocation(pr, 'r'), t: gl.getUniformLocation(pr, 't'), dk: gl.getUniformLocation(pr, 'dk'), cs: gl.getUniformLocation(pr, 'cs[0]'), lo: gl.getUniformLocation(pr, 'lo'), hi: gl.getUniformLocation(pr, 'hi') };
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); wavesStop(); WV.gl = null; });
   cv.addEventListener('webglcontextrestored', function () { applyTheme(); });
   return true;
@@ -1289,6 +1340,9 @@ function wavesFrame(now) {
   gl.uniform2f(WV.u.r, w, h);
   gl.uniform1f(WV.u.t, (now / 1000) % 1000);
   gl.uniform1f(WV.u.dk, document.body.classList.contains('dark') ? 1 : 0);
+  gl.uniform3fv(WV.u.cs, WV.pal.c);
+  gl.uniform3fv(WV.u.lo, WV.pal.lo);
+  gl.uniform3fv(WV.u.hi, WV.pal.hi);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 function wavesStart() { if (WV.raf || document.hidden) return; if (!WV.gl && !wavesInit()) return; WV.raf = requestAnimationFrame(wavesFrame); }
@@ -1321,13 +1375,13 @@ function applyAll() {
 function saveSettings() {
   var old = loadSettings();
   var st = {
-    style: old.style, color: old.color, glass: old.glass,
     lang: document.getElementById('setLang').value,
     name: document.getElementById('setName').value.trim(),
     dark: document.getElementById('setDark').checked,
     notif: document.getElementById('setNotif').checked,
     saveHist: document.getElementById('setSaveHist').checked
   };
+  st = Object.assign({}, old, st);   /* keep theme choices */
   MEM.settings = st;
   try { localStorage.setItem('settings', JSON.stringify(st)); } catch (e) {}
   var typing = document.activeElement && document.activeElement.id === 'setName';
