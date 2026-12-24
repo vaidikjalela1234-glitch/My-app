@@ -2341,15 +2341,25 @@ function subscribeMsgs() {
     },
     function () { unsubMsgs = null; });
 }
+/* round ticks: one = sent, two = delivered, two filled = read */
+function tickIcon(n, read) {
+  const one = function (x) {
+    return read
+      ? '<circle cx="' + x + '" cy="8" r="7" fill="#4fc3f7" stroke="var(--ac)" stroke-width="1.4"/><path d="M' + (x - 3.4) + ' 8.2l2.3 2.3 4.4-4.6" fill="none" stroke="#06283d" stroke-width="1.8"/>'
+      : '<circle cx="' + x + '" cy="8" r="7" fill="var(--ac)" stroke="currentColor" stroke-width="1.4"/><path d="M' + (x - 3.4) + ' 8.2l2.3 2.3 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.6"/>';
+  };
+  const w = n === 2 ? 24 : 16;
+  return '<span class="tick' + (read ? ' read' : '') + '" role="img" aria-label="' + (read ? 'read' : n === 2 ? 'delivered' : 'sent') + '"><svg width="' + w + '" height="16" viewBox="0 0 ' + w + ' 16" style="display:block">' + one(8) + (n === 2 ? one(16) : '') + '</svg></span>';
+}
 function tickFor(m, chatDoc) {
   if (!me || m.from !== me.uid) return '';
   if (m.failed) return '<span class="tick">⚠️</span>';
   if (m.local || m.pending || !m.at) return '<span class="tick">🕓</span>';
   const at = tm(m.at), o = cur.otherUid;
   const dlv = tm(chatDoc && chatDoc.dlv && chatDoc.dlv[o]), rd = tm(chatDoc && chatDoc.rd && chatDoc.rd[o]);
-  if (rd >= at) return '<span class="tick read">✓✓</span>';
-  if (dlv >= at) return '<span class="tick">✓✓</span>';
-  return '<span class="tick">✓</span>';
+  if (rd >= at) return tickIcon(2, true);
+  if (dlv >= at) return tickIcon(2, false);
+  return tickIcon(1, false);
 }
 function msgTime(m) {
   const ms = m.at ? tm(m.at) : m.t;
