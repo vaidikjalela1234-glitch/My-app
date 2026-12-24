@@ -1899,7 +1899,7 @@ function chatRow(c, isReq) {
   const d = document.createElement('div');
   d.className = 'chatrow';
   const pend = c.accepted === false && c.starter === me.uid;
-  d.innerHTML = '<div class="avatar">' + esc(initial(name)) + '</div><div><div class="nm">' + (blocked[oid] ? '🚫 ' : '') + esc(name) + '</div><div class="pv">' + esc(pend ? t('reqPending') : (c.lastMessage || '')) + '</div></div>';
+  d.innerHTML = '<div class="avatar">' + esc(initial(name)) + '</div><div><div class="nm">' + (blocked[oid] ? '🚫 ' : '') + esc(name) + '</div><div class="pv">' + esc(pend ? t('reqPending') : c.lastMessage === '🚫' ? '🚫 ' + t('wasDeleted') : (c.lastMessage || '')) + '</div></div>';
   d.onclick = function () { openChat(oid, name); };
   (function (el, nme) { getUser(oid).then(function (u) { if (u && u.name) { el.querySelector('.nm').textContent = (blocked[oid] ? '🚫 ' : '') + u.name; nme = u.name; } if (u && (u.avatar || u.photo)) setAv(el.querySelector('.avatar'), nme, u); }); })(d, name);
   return d;
@@ -2576,7 +2576,7 @@ function openChat(otherUid, otherName) {
   $('convName').textContent = otherName;
   ensureMsgSub(); renderMsgs(); updateBlockUi();
   show('conv');
-  $('msgs').scrollTop = $('msgs').scrollHeight; $('attSheet').style.display = 'none'; $('emoBox').style.display = 'none'; $('delBg').style.display = 'none'; window.fbPrevClose();
+  $('msgs').scrollTop = $('msgs').scrollHeight; dayStick(); $('attSheet').style.display = 'none'; $('emoBox').style.display = 'none'; $('delBg').style.display = 'none'; window.fbPrevClose();
   markSeen();
 }
 function ensureMsgSub() {
@@ -2625,6 +2625,15 @@ function dayLabel(d) {
   if (d.toDateString() === y.toDateString()) return t('yesterday');
   return d.toLocaleDateString({ gu: 'gu-IN', hi: 'hi-IN' }[L()] || 'en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
+/* hide an older date label once the next one reaches the top, so they never pile up */
+function dayStick() {
+  const box = $('msgs'), top = box.getBoundingClientRect().top, chips = box.querySelectorAll('.daychip');
+  for (let i = 0; i < chips.length; i++) {
+    const next = chips[i + 1], first = next && next.nextElementSibling;
+    chips[i].style.visibility = first && first.getBoundingClientRect().top - top < 85 ? 'hidden' : '';
+  }
+}
+$('msgs').addEventListener('scroll', dayStick, { passive: true });
 function renderMsgs() {
   if (!cur) return;
   const box = $('msgs'), chatDoc = chats.filter(function (c) { return c.id === cur.id; })[0];
@@ -2658,6 +2667,7 @@ function renderMsgs() {
   });
   Object.keys(have).forEach(function (k) { have[k].remove(); });
   if (added) box.scrollTop = box.scrollHeight;
+  dayStick();
   updateReqUi();
 }
 
