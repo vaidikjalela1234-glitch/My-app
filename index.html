@@ -2701,7 +2701,8 @@ function startTrack(i) {
 function miniTick() {
   var nm = TRK[AU.idx || 0][1], el = !AU.playing ? 0 : AU.paused ? AU.pausedAt : Date.now() - AU.t0;
   var onList = curEx === 'M' && gEl('videos').classList.contains('active');   /* the list has its own buttons */
-  gEl('mini').style.display = onList ? 'none' : 'block'; document.body.classList.toggle('hasmini', !onList);
+  if (onList) AU.hidden = false;   /* opening the list brings the bar back */
+  var bar = !onList && !AU.hidden; gEl('mini').style.display = bar ? 'block' : 'none'; document.body.classList.toggle('hasmini', bar);
   if (AU.playing && !AU.paused && el >= TDUR) { startTrack((AU.idx || 0) + 1); return; }
   document.getElementById('miniName').textContent = t(nm);
   var sec = Math.floor(el / 1000), tot = TDUR / 1000;
@@ -2720,9 +2721,8 @@ function miniToggle() {
 function miniRestart() { startTrack(AU.idx || 0); }
 function miniNext() { startTrack((AU.idx || 0) + 1); }
 function miniPrev() { startTrack((AU.idx || 0) - 1); }
-function miniClose() {
-  audioStop(); if (AU.tick) { clearInterval(AU.tick); AU.tick = null; }
-  document.getElementById('mini').style.display = 'none'; document.body.classList.remove('hasmini');
+function miniClose() {   /* only hides the bar; the music keeps playing */
+  AU.hidden = true; miniTick();
 }
 </script>
 
