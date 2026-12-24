@@ -328,7 +328,13 @@
   .wpill { flex: 1; min-width: 0; display: flex; align-items: center; background: #fff; border-radius: 26px; padding: 0 6px; min-height: 50px; box-shadow: 0 1px 3px rgba(0,0,0,.22); }
   .composer .wpill input { flex: 1; border: 0; border-radius: 0; background: transparent; padding: 10px 4px; font-size: 17px; color: inherit; outline: none; }
   body.dark .wpill { background: #2b2640; color: #eceaff; }
-  .wpill .cbtn { color: #7d7a92; padding: 8px 6px; }
+  .wpill .cbtn { color: #5f6368; padding: 10px 9px; flex-shrink: 0; }
+  body.dark .wpill .cbtn { color: #aaa6c0; }
+  .wpill .cbtn svg { width: 27px; height: 27px; }
+  .composer .wpill input::placeholder { color: #75777b; font-size: 19px; }
+  #conv .composer .wbtn, .pvbar .wbtn { background: #1fab61; }
+  #conv .composer .wbtn.rec { background: #e0334c; }
+  .wbtn svg { width: 27px; height: 27px; }
   .cbtn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; display: block; }
   .wbtn { width: 50px; height: 50px; border: 0; border-radius: 50%; background: var(--ac); color: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
   .wbtn svg { width: 24px; height: 24px; fill: currentColor; }
@@ -826,10 +832,10 @@
   <div id="emoBox"></div>
   <div class="composer" id="composer">
     <div class="wpill">
-      <button type="button" class="cbtn" onclick="fbEmo(event)" aria-label="emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.500 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></button>
-      <input type="text" id="msgIn" maxlength="1000" autocomplete="off" data-i18n-ph="typeMsg" oninput="composerState()" onfocus="document.getElementById('emoBox').style.display='none'" onkeydown="if(event.key==='Enter')sendMsg()">
-      <button type="button" class="cbtn" onclick="fbAttach(event)" aria-label="attach"><svg viewBox="0 0 24 24"><path d="M20 11.500l-8 8a5 5 0 01-7-7l9-9a3.300 3.300 0 014.700 4.700l-9 9a1.600 1.600 0 01-2.300-2.300l8-8"/></svg></button>
-      <button type="button" class="cbtn" id="camBtn" onclick="fbPick('cam')" aria-label="camera"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button>
+      <button type="button" class="cbtn" onclick="fbEmo(event)" aria-label="emoji"><svg viewBox="0 0 24 24"><path d="M14.500 3H8a5 5 0 00-5 5v8a5 5 0 005 5h8a5 5 0 005-5V9.500z"/><path d="M14.500 3v3a3.500 3.500 0 003.500 3.500h3M8 14.500s1.300 2 4 2 4-2 4-2M8.500 10h.01M13 10h.01"/></svg></button>
+      <input type="text" id="msgIn" maxlength="1000" autocomplete="off" data-i18n-ph="msgPh" oninput="composerState()" onfocus="document.getElementById('emoBox').style.display='none'" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button type="button" class="cbtn" onclick="fbAttach(event)" aria-label="attach"><svg viewBox="0 0 24 24"><path d="M17 6.500v10a5 5 0 01-10 0V6a3.500 3.500 0 017 0v10a1.800 1.800 0 01-3.600 0V7"/></svg></button>
+      <button type="button" class="cbtn" id="camBtn" onclick="fbPick('cam')" aria-label="camera"><svg viewBox="0 0 24 24"><path d="M5 7h2.500L9 4.500h6L16.500 7H19a2 2 0 012 2v8.500a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2z"/><circle cx="12" cy="13" r="3.800"/></svg></button>
     </div>
     <button type="button" class="wbtn" id="micBtn" onclick="composerGo()" aria-label="voice message"></button>
   </div>
@@ -1185,6 +1191,7 @@ function L() { var l = loadSettings().lang; return T[l] ? l : 'en'; }
 });
 (function (x) { var k = 'aDoc aCam aGal aAudio aLoc aContact aPhoto aVideo openMap needRules needAccept upWait upSending tooBig locQ locFail cName cPhone micFail recording calling connecting callOn callEnded noAnswer callFail inVideo inAudio'.split(' '); Object.keys(x).forEach(function (l) { k.forEach(function (n, i) { T[l][n] = x[l][i]; }); }); })({"en": ["Document", "Camera", "Gallery", "Audio", "Location", "Contact", "Photo", "Video", "Open in Maps", "This is not switched on yet: the new Firebase rules need to be published.", "You can share and call after the message request is accepted.", "Please wait for the current file to finish.", "Sending...", "File is too big. The limit is 5 MB.", "Share your current location in this chat?", "Could not get your location.", "Contact name", "Phone number", "Could not use the microphone or camera. Please allow permission.", "Recording... tap ⏹ to send", "Calling...", "Connecting...", "Connected", "Call ended", "No answer. The other person needs to have the app open.", "The call could not connect on this network. Try Wi-Fi.", "Incoming video call", "Incoming audio call"], "gu": ["ડૉક્યુમેન્ટ", "કૅમેરા", "ગૅલેરી", "ઑડિયો", "લોકેશન", "કોન્ટેક્ટ", "ફોટો", "વીડિયો", "મેપમાં ખોલો", "આ હજી ચાલુ નથી: Firebase માં નવા rules પબ્લિશ કરવાના બાકી છે.", "મેસેજ રિક્વેસ્ટ સ્વીકારાય પછી શેર અને કૉલ થઈ શકશે.", "ચાલુ ફાઇલ પૂરી થાય ત્યાં સુધી રાહ જુઓ.", "મોકલાય છે...", "ફાઇલ મોટી છે. મર્યાદા 5 MB છે.", "તમારું હાલનું લોકેશન આ ચેટમાં મોકલવું છે?", "લોકેશન મળ્યું નહીં.", "કોન્ટેક્ટનું નામ", "ફોન નંબર", "માઇક કે કૅમેરા ચાલુ ન થયો. પરવાનગી આપો.", "રેકોર્ડિંગ... મોકલવા ⏹ દબાવો", "કૉલ થાય છે...", "જોડાય છે...", "જોડાયેલ", "કૉલ પૂરો થયો", "જવાબ ન મળ્યો. સામેવાળાની ઍપ ખુલ્લી હોવી જોઈએ.", "આ નેટવર્ક પર કૉલ જોડાયો નહીં. Wi-Fi પર પ્રયત્ન કરો.", "વીડિયો કૉલ આવે છે", "ઑડિયો કૉલ આવે છે"], "hi": ["दस्तावेज़", "कैमरा", "गैलरी", "ऑडियो", "लोकेशन", "कॉन्टैक्ट", "फ़ोटो", "वीडियो", "मैप में खोलें", "यह अभी चालू नहीं है: Firebase में नए rules पब्लिश करने बाकी हैं।", "मैसेज रिक्वेस्ट स्वीकार होने के बाद शेयर और कॉल कर सकेंगे।", "मौजूदा फ़ाइल पूरी होने तक रुकें।", "भेजा जा रहा है...", "फ़ाइल बड़ी है। सीमा 5 MB है।", "अपनी मौजूदा लोकेशन इस चैट में भेजें?", "लोकेशन नहीं मिली।", "कॉन्टैक्ट का नाम", "फ़ोन नंबर", "माइक या कैमरा चालू नहीं हुआ। अनुमति दें।", "रिकॉर्डिंग... भेजने के लिए ⏹ दबाएँ", "कॉल हो रही है...", "जुड़ रहा है...", "जुड़ गया", "कॉल खत्म हुई", "जवाब नहीं मिला। सामने वाले की ऐप खुली होनी चाहिए।", "इस नेटवर्क पर कॉल नहीं जुड़ी। Wi-Fi पर कोशिश करें।", "वीडियो कॉल आ रही है", "ऑडियो कॉल आ रही है"]});
 (function (x) { Object.keys(x).forEach(function (l) { 'addCap copyMsg delMe delAll delAllQ wasDeleted'.split(' ').forEach(function (n, i) { T[l][n] = x[l][i]; }); }); })({"en": ["Add a caption...", "Copy", "Delete for me", "Delete for everyone", "Delete this message for everyone?", "This message was deleted"], "gu": ["કૅપ્શન લખો...", "કૉપી કરો", "મારા માટે ડિલીટ", "બધા માટે ડિલીટ", "આ મેસેજ બધા માટે ડિલીટ કરવો છે?", "આ મેસેજ ડિલીટ કર્યો છે"], "hi": ["कैप्शन लिखें...", "कॉपी करें", "मेरे लिए हटाएँ", "सबके लिए हटाएँ", "यह मैसेज सबके लिए हटाएँ?", "यह मैसेज हटा दिया गया"]});
+T.en.msgPh = 'Message'; T.gu.msgPh = 'મેસેજ'; T.hi.msgPh = 'मैसेज';
 function t(k) { return T[L()][k]; }
 
 function loadHist() {
