@@ -317,9 +317,12 @@
   .convhead { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
   .convhead .back { margin: 0; font-size: 22px; }
   #msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .bub { max-width: 78%; padding: 10px 14px; border-radius: 18px; font-size: 16px; word-wrap: break-word; }
-  .bub.me { align-self: flex-end; background: var(--ac); color: #fff; border-bottom-right-radius: 4px; }
-  .bub.them { align-self: flex-start; background: #fff; border-bottom-left-radius: 4px; }
+  .bub { max-width: 78%; font-size: 16px; word-wrap: break-word; }
+  .btxt { padding: 10px 14px; border-radius: 18px; }
+  .bub.me { align-self: flex-end; }
+  .bub.me .btxt { align-self: flex-end; background: var(--ac); color: #fff; border-bottom-right-radius: 4px; }
+  .bub.them { align-self: flex-start; }
+  .bub.them .btxt { align-self: flex-start; background: #fff; border-bottom-left-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
   .composer { display: flex; gap: 8px; padding: 10px 12px; background: #fff; box-shadow: 0 -1px 6px rgba(0,0,0,.08); }
   .composer input { flex: 1; border: 2px solid var(--ac-line); border-radius: 22px; padding: 10px 16px; font-size: 16px; background: inherit; color: inherit; }
   .composer input:focus { outline: none; border-color: var(--ac); }
@@ -380,7 +383,7 @@
   #callScr .cbar button.off { background: #fff; }
   #callScr #callYes { background: #1fae5b; }
   #callScr #callNo { background: #e0334c; }
-  body.dark #nav, body.dark .chatrow, body.dark .convhead, body.dark .composer, body.dark .bub.them { background: #231f33; color: #eceaff; }
+  body.dark #nav, body.dark .chatrow, body.dark .convhead, body.dark .composer, body.dark .bub.them .btxt { background: #231f33; color: #eceaff; }
   body.dark .avatar { background: #3a3358; }
   body.dark #nav button { color: #8d88b5; } body.dark #nav button.on { color: var(--ac-lite); }
 
@@ -422,10 +425,15 @@
   body.dark .sbox { background: #231f33; }
   .chatrow .chatgo { margin-left: auto; font-size: 13px; color: var(--ac); }
   .bub, .bub.me { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .bub > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-  .mmeta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; }
+  .btxt { min-width: 0; overflow-wrap: anywhere; }
+  .mmeta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; padding: 2px 4px 0; color: #6f6c80; }
+  .bub.them .mmeta { justify-content: flex-start; }
+  body.dark .mmeta { color: #b4b0c8; }
+  body.th-motion .mmeta { text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
+  body.th-motion.dark .mmeta { text-shadow: 0 0 4px #000, 0 0 4px #000; }
   .mtime { font-size: 11px; opacity: .7; white-space: nowrap; line-height: 1.6; }
-  .tick { font-size: 12px; color: rgba(255,255,255,.75); white-space: nowrap; line-height: 1.6; }
+  .tick { font-size: 12px; white-space: nowrap; line-height: 1.6; --tickbg: #fff; }
+  body.dark .tick { --tickbg: #17142a; }
   .tick.read { color: #4fc3f7; font-weight: 700; }
   .netbar { display: none; background: #fff3cd; color: #664d03; text-align: center; padding: 6px 10px; font-size: 13px; }
   .convhead { position: relative; }
@@ -475,7 +483,7 @@
   body.th-color:not(.dark) .card .card, body.th-color:not(.dark) #aiReply { background: var(--ac-wash); }
   body.th-color:not(.dark) .topbar, body.th-color:not(.dark) #nav { background: var(--bar); }
   body.th-color.dark { background: var(--dbg); }
-  body.th-color.dark .card, body.th-color.dark .topbar, body.th-color.dark #menu, body.th-color.dark #sheet, body.th-color.dark .mood, body.th-color.dark .aibox textarea, body.th-color.dark .sbox, body.th-color.dark #nav, body.th-color.dark .chatrow, body.th-color.dark .convhead, body.th-color.dark .composer, body.th-color.dark .bub.them, body.th-color.dark .bl-row, body.th-color.dark #convMenu, body.th-color.dark #storyRail, body.th-color.dark .dangerbtn, body.th-color.dark #langMenu { background: var(--dsurf); }
+  body.th-color.dark .card, body.th-color.dark .topbar, body.th-color.dark #menu, body.th-color.dark #sheet, body.th-color.dark .mood, body.th-color.dark .aibox textarea, body.th-color.dark .sbox, body.th-color.dark #nav, body.th-color.dark .chatrow, body.th-color.dark .convhead, body.th-color.dark .composer, body.th-color.dark .bub.them .btxt, body.th-color.dark .bl-row, body.th-color.dark #convMenu, body.th-color.dark #storyRail, body.th-color.dark .dangerbtn, body.th-color.dark #langMenu { background: var(--dsurf); }
   body.th-color.dark .mood.more, body.th-color.dark #sheet .close, body.th-color.dark .st, body.th-color.dark .avatar, body.th-color.dark .chip, body.th-color.dark .pbar button, body.th-color.dark .moodcard, body.th-color.dark .moodbtn, body.th-color.dark .xsearch, body.th-color.dark .cptxt, body.th-color.dark .pen { background-color: var(--dsurf2); }
   body.th-color.dark .heroCard { background: var(--dsurf2); }
   body.th-color.dark .chip.on { background-color: var(--ac); }
@@ -507,7 +515,7 @@
   body.th-motion.dark { background: var(--dbg); }
   body.th-motion:not(.dark) #veil { background: rgba(255,255,255,var(--va)); }
   body.th-motion.dark #veil { background: rgba(10,7,24,var(--va)); }
-  body.th-motion:not(.dark) .card, body.th-motion.dark .card, body.th-motion:not(.dark) .topbar, body.th-motion.dark .topbar, body.th-motion #nav, body.th-motion.dark #nav, body.th-motion .chatrow, body.th-motion.dark .chatrow, body.th-motion .convhead, body.th-motion.dark .convhead, body.th-motion .composer, body.th-motion.dark .composer, body.th-motion .bub.them, body.th-motion.dark .bub.them, body.th-motion .mood, body.th-motion.dark .mood, body.th-motion .aibox textarea, body.th-motion.dark .aibox textarea, body.th-motion .sbox, body.th-motion.dark .sbox, body.th-motion .bl-row, body.th-motion.dark .bl-row, body.th-motion .st, body.th-motion.dark .st, body.th-motion .moodcard, body.th-motion.dark .moodcard, body.th-motion .xsearch, body.th-motion.dark .xsearch, body.th-motion.dark #storyRail { background: var(--glass); }
+  body.th-motion:not(.dark) .card, body.th-motion.dark .card, body.th-motion:not(.dark) .topbar, body.th-motion.dark .topbar, body.th-motion #nav, body.th-motion.dark #nav, body.th-motion .chatrow, body.th-motion.dark .chatrow, body.th-motion .convhead, body.th-motion.dark .convhead, body.th-motion .composer, body.th-motion.dark .composer, body.th-motion .bub.them .btxt, body.th-motion.dark .bub.them .btxt, body.th-motion .mood, body.th-motion.dark .mood, body.th-motion .aibox textarea, body.th-motion.dark .aibox textarea, body.th-motion .sbox, body.th-motion.dark .sbox, body.th-motion .bl-row, body.th-motion.dark .bl-row, body.th-motion .st, body.th-motion.dark .st, body.th-motion .moodcard, body.th-motion.dark .moodcard, body.th-motion .xsearch, body.th-motion.dark .xsearch, body.th-motion.dark #storyRail { background: var(--glass); }
   body.th-motion #storyRail { background: none; }
   body.th-motion .screen > .back, body.th-motion .screen > h1, body.th-motion .screen > h2, body.th-motion .screen > p.sub, body.th-motion .screen > .note, body.th-motion .screen .vmeta { background: var(--glass); border-radius: 12px; padding: 4px 10px; }
   body.th-motion .screen > .back, body.th-motion .screen > h1, body.th-motion .screen > h2 { width: fit-content; }
@@ -2585,8 +2593,8 @@ function subscribeMsgs() {
 function tickIcon(n, read) {
   const one = function (x) {
     return read
-      ? '<circle cx="' + x + '" cy="8" r="7" fill="#4fc3f7" stroke="var(--ac)" stroke-width="1.4"/><path d="M' + (x - 3.4) + ' 8.2l2.3 2.3 4.4-4.6" fill="none" stroke="#06283d" stroke-width="1.8"/>'
-      : '<circle cx="' + x + '" cy="8" r="7" fill="var(--ac)" stroke="currentColor" stroke-width="1.4"/><path d="M' + (x - 3.4) + ' 8.2l2.3 2.3 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.6"/>';
+      ? '<circle cx="' + x + '" cy="8" r="7" fill="#4fc3f7" stroke="var(--tickbg)" stroke-width="1.4"/><path d="M' + (x - 3.4) + ' 8.2l2.3 2.3 4.4-4.6" fill="none" stroke="#06283d" stroke-width="1.8"/>'
+      : '<circle cx="' + x + '" cy="8" r="7" fill="var(--tickbg)" stroke="currentColor" stroke-width="1.4"/><path d="M' + (x - 3.4) + ' 8.2l2.3 2.3 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.6"/>';
   };
   const w = n === 2 ? 24 : 16;
   return '<span class="tick' + (read ? ' read' : '') + '" role="img" aria-label="' + (read ? 'read' : n === 2 ? 'delivered' : 'sent') + '"><svg width="' + w + '" height="16" viewBox="0 0 ' + w + ' 16" style="display:block">' + one(8) + (n === 2 ? one(16) : '') + '</svg></span>';
@@ -2620,7 +2628,7 @@ function renderMsgs() {
     if (!el) { el = document.createElement('div'); el.dataset.id = key; added = true; }
     delete have[key];
     el.className = 'bub ' + (mine ? 'me' : 'them');
-    if (el._body !== body) { el._body = body; el.innerHTML = body + '<div class="mmeta"></div>'; }
+    if (el._body !== body) { el._body = body; el.innerHTML = '<div class="btxt">' + body + '</div><div class="mmeta"></div>'; }
     el.lastChild.innerHTML = msgTime(x) + (x.deleted ? '' : tickFor(x, chatDoc));
     const lb = el.querySelector('[data-load]'); if (lb) lb.onclick = function () { delete MEDIA['x' + x.fid]; loadMedia(x, chatId); };
     if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null);
