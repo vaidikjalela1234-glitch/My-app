@@ -43,6 +43,12 @@
   #mini .mrow button { background: none; border: 0; color: #fff; font-size: 19px; padding: 4px 7px; cursor: pointer; }
   #mini .mbar { height: 3px; background: rgba(255,255,255,.25); margin: 0 -10px; }
   #mini .mbar i { display: block; height: 3px; width: 0; background: #ffd24a; }
+  .trk .trow { display: flex; align-items: center; gap: 10px; }
+  .trk .trow b { flex: 1; min-width: 0; }
+  .trk button { border: 0; border-radius: 50%; width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--ac); color: #fff; cursor: pointer; }
+  .trk button svg { width: 22px; height: 22px; fill: currentColor; }
+  .trk .tmore { display: none; justify-content: center; gap: 22px; margin-top: 12px; }
+  .trk.on .tmore { display: flex; }
   body.hasmini { padding-top: 42px; }
   body.hasmini .topbar { top: 42px; }
   #gFx { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; flex-direction: column; background: rgba(20,12,60,.55); }
@@ -439,9 +445,6 @@
 </div>
 <div id="menu">
   <div data-i18n="shareApp" onclick="document.getElementById('menu').style.display='none';shareApp()"></div>
-  <div class="lg" onclick="document.getElementById('menu').style.display='none';pickLang('en')">🌐 English</div>
-  <div class="lg" onclick="document.getElementById('menu').style.display='none';pickLang('gu')">🌐 ગુજરાતી</div>
-  <div class="lg" onclick="document.getElementById('menu').style.display='none';pickLang('hi')">🌐 हिन्दी</div>
   <div data-i18n="menuProfile" onclick="document.getElementById('menu').style.display='none';window.fbProfileMe&&fbProfileMe()"></div>
   <div data-i18n="menuSaved" onclick="document.getElementById('menu').style.display='none';window.fbSavedOpen&&fbSavedOpen()"></div>
   <div data-i18n="menuHistory" onclick="go('history')"></div>
@@ -515,6 +518,14 @@
     <button type="button" class="m3row" onclick="window.fbProfileMe&&fbProfileMe()"><span>👤</span><b data-i18n="editProf"></b><i>›</i></button>
     <button type="button" class="m3row" onclick="show('privacy')"><span>🔒</span><b data-i18n="privT"></b><i>›</i></button>
   </div>
+  <div class="card">
+    <div class="row"><span>🌐 <span data-i18n="language"></span></span>
+      <select id="setLang" onchange="saveSettings()">
+        <option value="en">English</option>
+        <option value="gu">ગુજરાતી</option>
+        <option value="hi">हिन्दी</option>
+      </select></div>
+  </div>
   <div class="card apcard">
     <b>🎨 <span data-i18n="apTitle"></span></b>
     <div class="styles">
@@ -562,12 +573,6 @@
   <button type="button" class="btn m3done" onclick="show('home')">✓ <span data-i18n="doneT"></span></button>
   <div class="card">
     <div class="row"><span id="acctTxt"></span><button class="chip" id="acctBtn" onclick="fbToggleAuth()"></button></div>
-    <div class="row"><span data-i18n="language"></span>
-      <select id="setLang" onchange="saveSettings()">
-        <option value="en">English</option>
-        <option value="gu">ગુજરાતી</option>
-        <option value="hi">हिन्दी</option>
-      </select></div>
     <div class="row"><span data-i18n="name"></span><input type="text" id="setName" data-i18n-ph="namePh" oninput="saveSettings()"></div>
     <div class="row"><span data-i18n="notif"></span><input type="checkbox" id="setNotif" onchange="saveSettings()"></div>
     <div class="row"><span data-i18n="saveHist"></span><input type="checkbox" id="setSaveHist" onchange="saveSettings()"></div>
@@ -622,12 +627,8 @@
     <div id="vlist"></div>
   </div>
   <div id="exM" style="display:none">
-    <h1 data-i18n="exMusic"></h1>
     <p class="note" data-i18n="musicNote"></p>
     <div id="mList"></div>
-    <label style="display:block;margin:12px 0 4px" data-i18n="mVol"></label>
-    <input type="range" id="mVol" min="0" max="100" value="60" style="width:100%" oninput="musicVol(this.value)">
-    <button class="btn dangerbtn" data-i18n="mStop" onclick="miniStop()"></button>
   </div>
   <div id="exG" style="display:none">
     <div id="gMenu">
@@ -1055,7 +1056,7 @@ function show(id) {
 }
 function m3Me() {
   var a = document.getElementById('topAvI'), b = document.getElementById('m3Av');
-  b.style.cssText = a.style.cssText; b.textContent = a.textContent || '👤';
+  b.style.cssText = a.style.cssText; b.textContent = a.style.backgroundImage ? '' : (a.textContent || '👤');
   document.getElementById('m3Name').textContent = loadSettings().name || window.__myName || 'My App';
 }
 var ICX = '<svg viewBox="0 0 24 24" class="ico"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', ICM = '<svg viewBox="0 0 24 24" class="ico"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
@@ -2622,20 +2623,38 @@ function g48Move(d) {
 document.addEventListener('keydown', function (e) { var m = { ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2, ArrowDown: 3 }[e.key]; if (m !== undefined && G.name === 'g2048') { e.preventDefault(); g48Move(m); } });
 /* Relaxing sounds made with Web Audio (original, no files) */
 var AU = { ctx: null, master: null, nodes: [], timer: null, playing: '' };
+var IC = {
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  prev: '<svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
+  next: '<svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg>',
+  again: '<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg>'
+};
 function musicBuild() {
-  var box = gEl('mList'); if (box.children.length) return;
+  var box = gEl('mList'); if (box.children.length) { musicDraw(); return; }
   [['rain', 'mRain'], ['waves', 'mWaves'], ['pad', 'mPad'], ['focus', 'mFocus']].forEach(function (m) {
-    var d = document.createElement('div'); d.className = 'card'; d.style.cursor = 'pointer'; d.dataset.k = m[0];
-    d.innerHTML = '<b>' + t(m[1]) + '</b>'; d.onclick = function () { musicPlay(m[0]); };
+    var d = document.createElement('div'); d.className = 'card trk'; d.dataset.k = m[0];
+    d.innerHTML = '<div class="trow"><b data-i18n="' + m[1] + '">' + t(m[1]) + '</b><button type="button" class="tpp" aria-label="play/pause"></button></div>' +
+      '<div class="tmore"><button type="button" aria-label="previous" onclick="miniPrev()">' + IC.prev + '</button><button type="button" aria-label="restart" onclick="miniRestart()">' + IC.again + '</button><button type="button" aria-label="next" onclick="miniNext()">' + IC.next + '</button></div>';
+    d.querySelector('.tpp').onclick = function () { musicPlay(m[0]); };
     box.appendChild(d);
   });
+  musicDraw();
+}
+function musicDraw() {
+  var cs = gEl('mList').children;
+  for (var i = 0; i < cs.length; i++) {
+    var on = AU.playing === cs[i].dataset.k;
+    cs[i].classList.toggle('on', on);
+    cs[i].style.outline = on ? '3px solid var(--ac)' : '';
+    cs[i].querySelector('.tpp').innerHTML = on && !AU.paused ? IC.pause : IC.play;
+  }
 }
 function audioStop() {
   AU.nodes.forEach(function (n) { try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
-  AU.nodes = []; if (AU.timer) { clearInterval(AU.timer); AU.timer = null; } AU.playing = '';
-  var cs = gEl('mList').children; for (var i = 0; i < cs.length; i++) cs[i].style.outline = '';
+  AU.nodes = []; if (AU.timer) { clearInterval(AU.timer); AU.timer = null; } AU.playing = ''; AU.paused = false;
+  musicDraw();
 }
-function musicVol(v) { if (AU.master) AU.master.gain.value = v / 100; }
 function noiseSrc(c, brown) {
   var len = c.sampleRate * 2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), last = 0;
   for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w; }
@@ -2645,7 +2664,7 @@ function audioStart(k) {
   try {
     if (!AU.ctx) { AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); AU.master = AU.ctx.createGain(); AU.master.connect(AU.ctx.destination); }
     var c = AU.ctx; if (c.state === 'suspended') c.resume();
-    AU.master.gain.value = gEl('mVol').value / 100;
+    AU.master.gain.value = 1;   /* loudness: phone's volume buttons */
     if (k === 'rain') {
       var n = noiseSrc(c), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 0.5;
       var g = c.createGain(); g.gain.value = 0.5; n.connect(f); f.connect(g); g.connect(AU.master); n.start(); AU.nodes.push(n);
@@ -2661,15 +2680,15 @@ function audioStart(k) {
       for (var i = 0; i < 3; i++) { var o = c.createOscillator(); o.type = 'sine'; o.frequency.value = chords[0][i]; o.connect(pg); o.start(); oscs.push(o); AU.nodes.push(o); }
       AU.timer = setInterval(function () { ci = (ci + 1) % chords.length; oscs.forEach(function (o, i) { o.frequency.setTargetAtTime(chords[ci][i], c.currentTime, 1.5); }); }, 6000);
     }
-    AU.playing = k;
-    var cs = gEl('mList').children; for (var i2 = 0; i2 < cs.length; i2++) cs[i2].style.outline = cs[i2].dataset.k === k ? '3px solid var(--ac)' : '';
+    AU.playing = k; AU.paused = false;
+    musicDraw();
   } catch (e) { console.log(e); }
 }
 
 var TRK = [['rain', 'mRain'], ['waves', 'mWaves'], ['pad', 'mPad'], ['focus', 'mFocus']], TDUR = 180000;
 function musicPlay(k) {
   var i = 0; TRK.forEach(function (x, j) { if (x[0] === k) i = j; });
-  if (AU.playing === k) { miniStop(); return; }
+  if (AU.playing === k) { miniToggle(); return; }
   startTrack(i);
 }
 function startTrack(i) {
@@ -2680,17 +2699,25 @@ function startTrack(i) {
   miniTick();
 }
 function miniTick() {
-  var nm = TRK[AU.idx || 0][1], el = AU.playing ? Date.now() - AU.t0 : 0;
-  if (AU.playing && el >= TDUR) { startTrack((AU.idx || 0) + 1); return; }
+  var nm = TRK[AU.idx || 0][1], el = !AU.playing ? 0 : AU.paused ? AU.pausedAt : Date.now() - AU.t0;
+  var onList = curEx === 'M' && gEl('videos').classList.contains('active');   /* the list has its own buttons */
+  gEl('mini').style.display = onList ? 'none' : 'block'; document.body.classList.toggle('hasmini', !onList);
+  if (AU.playing && !AU.paused && el >= TDUR) { startTrack((AU.idx || 0) + 1); return; }
   document.getElementById('miniName').textContent = t(nm);
   var sec = Math.floor(el / 1000), tot = TDUR / 1000;
   function f(x) { return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
   document.getElementById('miniTime').textContent = f(sec) + ' / ' + f(tot);
   document.getElementById('miniFill').style.width = (el / TDUR * 100) + '%';
-  document.getElementById('miniPP').textContent = AU.playing ? '⏹' : '▶';
+  document.getElementById('miniPP').textContent = AU.playing && !AU.paused ? '⏸' : '▶';
 }
 function miniStop() { audioStop(); miniTick(); }
-function miniToggle() { if (AU.playing) miniStop(); else startTrack(AU.idx || 0); }
+function miniToggle() {
+  if (!AU.playing) { startTrack(AU.idx || 0); return; }
+  if (AU.paused) { AU.ctx.resume(); AU.t0 = Date.now() - AU.pausedAt; AU.paused = false; }
+  else { AU.pausedAt = Date.now() - AU.t0; AU.ctx.suspend(); AU.paused = true; }
+  musicDraw(); miniTick();
+}
+function miniRestart() { startTrack(AU.idx || 0); }
 function miniNext() { startTrack((AU.idx || 0) + 1); }
 function miniPrev() { startTrack((AU.idx || 0) - 1); }
 function miniClose() {
