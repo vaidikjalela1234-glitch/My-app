@@ -237,6 +237,47 @@
   .chatrow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; border-radius: 16px; margin-bottom: 10px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
   .avatar { background-size: cover; background-position: center; }
   .avatar.big { width: 90px; height: 90px; font-size: 36px; margin: 8px auto; }
+  body.onprofile .topbar { display: none; }
+  #profile { position: relative; }
+  #profile > :not(.pfwave) { position: relative; }
+  .pfwave { position: absolute; top: 0; left: 0; width: 100%; height: 220px; fill: var(--ac); pointer-events: none; }
+  .pfwave .w1 { opacity: .14; } .pfwave .w2 { opacity: .85; } .pfwave .w3 { opacity: .25; }
+  .pftop { display: flex; justify-content: space-between; }
+  .pfround { width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; color: #17123a; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(60,30,180,.2); cursor: pointer; }
+  .pfround svg, .pfcam svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pfhead { text-align: center; margin-top: -26px; position: relative; }
+  .pfcrown { width: 48px; height: 30px; fill: var(--ac); display: block; margin: 0 auto 2px; }
+  .pfspark { position: absolute; color: var(--ac); font-style: normal; font-size: 18px; }
+  .pfring { position: relative; width: 112px; height: 112px; margin: 0 auto; border-radius: 50%; padding: 4px; border: 3px solid var(--ac); background: #fff; box-sizing: border-box; box-shadow: 0 6px 18px rgba(90,50,230,.3); }
+  #profile .pfring .avatar.big { width: 98px; height: 98px; margin: 0; }
+  .pfcam { position: absolute; right: -6px; bottom: 0; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; background: #17123a; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .pfcam svg { width: 18px; height: 18px; }
+  .pfedit { position: absolute; right: -6px; top: 98px; max-width: 34%; border: 2px solid #fff; border-radius: 20px; padding: 7px 9px; font-size: 12px; font-weight: bold; background: var(--ac); color: #fff; cursor: pointer; }
+  #pfHName { margin: 10px 0 2px; font-size: 25px; overflow-wrap: anywhere; }
+  #pfHBio { margin: 0 24px 4px; white-space: pre-line; overflow-wrap: anywhere; font-size: 15px; }
+  #pfFollow .frow { gap: 10px; }
+  #pfFollow .frow span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left; padding: 10px; border-radius: 18px; background: var(--ac-soft); border: 1px solid var(--ac-line); color: inherit; }
+  #pfFollow .frow svg { width: 32px; height: 32px; fill: var(--ac); }
+  .pfbox { border: 1px solid var(--ac-line); border-radius: 20px; padding: 10px; margin-top: 12px; }
+  .pfbh { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pfbh > span { font-size: 24px; }
+  .pfbh b { flex: 1; font-size: 17px; }
+  .pfbh button { border: 0; background: none; color: var(--ac); font-weight: bold; font-size: 13px; cursor: pointer; }
+  .pftabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .pftabs button { flex: 1; min-width: 0; border: 1px solid var(--ac-line); border-radius: 16px; padding: 9px 2px; font-size: 13px; font-weight: bold; background: var(--ac-soft); color: var(--ac-ink); cursor: pointer; }
+  .pftabs button.on { background: var(--ac); color: #fff; }
+  #pfGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  #pfGrid button { position: relative; aspect-ratio: 1 / 1.05; border: 0; border-radius: 12px; background: #17123a center / cover no-repeat; color: #fff; cursor: pointer; overflow: hidden; padding: 0; }
+  #pfGrid button span { position: absolute; left: 7px; bottom: 6px; font-size: 12px; font-weight: bold; text-shadow: 0 1px 4px #000; }
+  #pfGrid .note { grid-column: 1 / -1; text-align: center; }
+  #pfAch { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  #pfAch div { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: var(--ac-soft); border: 1px solid var(--ac-line); }
+  #pfAch i { font-style: normal; font-size: 26px; }
+  #pfAch b { display: block; font-size: 16px; } #pfAch small { font-size: 12px; }
+  body.dark .pfround { background: #231f33; color: #eceaff; }
+  body.th-motion .pfbox, body.th-motion .pfhead { background: rgba(255,255,255,.8); border-radius: 20px; }
+  body.th-motion.dark .pfbox, body.th-motion.dark .pfhead { background: rgba(25,20,45,.8); }
+  body.th-motion .pfhead { margin-top: 4px; padding: 6px 0; }
   .post { padding: 0; overflow: hidden; }
   .phead { display: flex; align-items: center; gap: 12px; padding: 12px 12px 6px; cursor: pointer; }
   .phead .avatar { width: 44px; height: 44px; font-size: 20px; }
@@ -802,12 +843,20 @@
 
 <!-- Profile -->
 <div id="profile" class="screen">
-  <button class="back" data-i18n="back" onclick="show('posts')"></button>
-  <div style="text-align:center;position:relative">
-    <button class="smallbtn" id="pfEditTop" style="display:none;position:absolute;right:0;top:10px" onclick="fbPfEdit()">✏️ <span data-i18n="editProfile"></span></button>
-    <div id="pfAv" class="avatar big"></div>
+  <svg class="pfwave" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 0H400V150C350 120 330 40 250 30S110 90 0 40z"/><path class="w2" d="M400 0V95C360 90 345 35 285 0z"/><path class="w3" d="M0 0H120C90 60 30 80 0 160z"/></svg>
+  <div class="pftop">
+    <button type="button" class="pfround" aria-label="back" onclick="show('posts')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="pfround" id="pfGear" aria-label="settings" onclick="show('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10.3 3h3.4l.5 2.4 1.7 1 2.3-.8 1.7 3-1.8 1.6v2l1.8 1.6-1.7 3-2.3-.8-1.7 1-.5 2.4h-3.4l-.5-2.4-1.7-1-2.3.8-1.7-3 1.8-1.6v-2L4.1 8.6l1.7-3 2.3.8 1.7-1z"/></svg></button>
+  </div>
+  <div class="pfhead">
+    <svg class="pfcrown" viewBox="0 0 48 30" aria-hidden="true"><path d="M8 27L4 8l11 8 9-14 9 14 11-8-4 19z"/><circle cx="4" cy="7" r="3"/><circle cx="24" cy="3" r="3"/><circle cx="44" cy="7" r="3"/></svg>
+    <i class="pfspark" style="left:20%;top:44px">✦</i><i class="pfspark" style="left:10%;top:130px">✦</i>
+    <div class="pfring"><div id="pfAv" class="avatar big"></div>
+      <button type="button" class="pfcam" id="pfChange" aria-label="change photo" onclick="document.getElementById('pfFile').click()"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
     <input type="file" id="pfFile" accept="image/*" style="display:none" onchange="fbPfPhoto(this)">
-    <button class="back" id="pfChange" data-i18n="pfChange" onclick="document.getElementById('pfFile').click()"></button>
+    <button type="button" class="pfedit" id="pfEditTop" style="display:none" onclick="fbPfEdit()">✏️ <span data-i18n="editProfile"></span></button>
+    <h2 id="pfHName"></h2>
+    <p id="pfHBio"></p>
   </div>
   <div id="pfFollow" style="text-align:center"></div>
   <div id="pfOwn" class="card">
@@ -817,20 +866,27 @@
     <textarea id="pfBio" class="sbox" rows="3" maxlength="200"></textarea>
     <button class="btn" data-i18n="pfSave" onclick="fbPfSave()"></button>
     <button class="btn" id="pfCancel" style="display:none;background:var(--ac-soft);color:var(--ac-ink)" data-i18n="cancel" onclick="fbPfCancel()"></button>
-    <button class="btn" style="background:var(--ac-soft);color:var(--ac-ink)" data-i18n="newPost" onclick="fbNewPostOpen()"></button>
   </div>
- <div id="pfView" class="card" style="display:none;text-align:center">
-    <h2 id="pfViewName" style="margin:0"></h2>
-    <p id="pfViewBio" class="note"></p>
-    <button class="btn" style="background:var(--ac-soft);color:var(--ac-ink)" data-i18n="newPost" onclick="fbNewPostOpen()"></button>
-  </div>
-  <div id="pfOther" class="card" style="display:none;text-align:center">
-    <h2 id="pfNameView" style="margin:0"></h2>
-    <p id="pfBioView" class="note"></p>
+  <div id="pfOther" style="display:none;text-align:center">
     <button class="btn" id="pfChat" data-i18n="pfChat"></button>
   </div>
-  <h2 data-i18n="pfPosts"></h2>
-  <div id="pfPosts"></div>
+  <div class="pfbox">
+    <div class="pfbh"><span>⭐</span><b data-i18n="pfCreations"></b><button type="button" id="pfAll" onclick="fbPfAll()"></button></div>
+    <div class="pftabs">
+      <button type="button" data-tab="posts" onclick="fbPfTab('posts')">🖼️ <span data-i18n="tabPosts"></span></button>
+      <button type="button" data-tab="reels" onclick="fbPfTab('reels')">🎬 <span data-i18n="tabReels"></span></button>
+      <button type="button" data-tab="ideas" onclick="fbPfTab('ideas')">💡 <span data-i18n="tabIdeas"></span></button>
+    </div>
+    <div id="pfGrid"></div>
+    <div id="pfPosts" style="display:none"></div>
+    <p class="note" id="pfSoon" data-i18n="soon" style="display:none;text-align:center"></p>
+    <button class="btn" id="pfNew" style="background:var(--ac-soft);color:var(--ac-ink)" data-i18n="newPost" onclick="fbNewPostOpen()"></button>
+  </div>
+  <div class="pfbox">
+    <div class="pfbh"><span>🏆</span><b data-i18n="achTitle"></b><button type="button" onclick="var n=document.getElementById('pfHow');n.style.display=n.style.display==='none'?'block':'none'"><span data-i18n="seeAll"></span> →</button></div>
+    <div id="pfAch"></div>
+    <p class="note" id="pfHow" data-i18n="achHow" style="display:none"></p>
+  </div>
 </div>
 
 <!-- Blocked users -->
@@ -1022,6 +1078,11 @@ function loadSettings() {
   return MEM.settings;
 }
 function L() { var l = loadSettings().lang; return T[l] ? l : 'en'; }
+[['en', ['My Creations', 'View All', 'Show less', 'Posts', 'Reels', 'Creations', 'Achievements', 'See All', 'Day post streak', 'Total likes', 'Total posts', 'Creator level', 'New', 'Rising', 'Top', 'Streak: days in a row with a post. Likes and posts: your latest 30 posts. Level: Rising at 10 followers, Top at 100.']],
+ ['gu', ['મારાં સર્જન', 'બધું જુઓ', 'ઓછું બતાવો', 'પોસ્ટ', 'રીલ્સ', 'સર્જન', 'સિદ્ધિઓ', 'બધી જુઓ', 'દિવસ સળંગ પોસ્ટ', 'કુલ લાઇક', 'કુલ પોસ્ટ', 'ક્રિએટર લેવલ', 'નવા', 'ઊભરતા', 'ટોપ', 'સળંગ દિવસ: રોજ પોસ્ટ કરેલા દિવસો. લાઇક અને પોસ્ટ: છેલ્લી 30 પોસ્ટમાંથી. લેવલ: 10 ફૉલોઅર્સે ઊભરતા, 100 પર ટોપ.']],
+ ['hi', ['मेरी रचनाएँ', 'सब देखें', 'कम दिखाएँ', 'पोस्ट', 'रील्स', 'रचनाएँ', 'उपलब्धियाँ', 'सब देखें', 'दिन लगातार पोस्ट', 'कुल लाइक', 'कुल पोस्ट', 'क्रिएटर लेवल', 'नए', 'उभरते', 'टॉप', 'लगातार दिन: रोज़ पोस्ट वाले दिन. लाइक और पोस्ट: आखिरी 30 पोस्ट से. लेवल: 10 फ़ॉलोअर पर उभरते, 100 पर टॉप.']]].forEach(function (l) {
+  'pfCreations viewAll showLess tabPosts tabReels tabIdeas achTitle seeAll achStreak achLikes achPosts achLevel lvNew lvRising lvTop achHow'.split(' ').forEach(function (k, i) { T[l[0]][k] = l[1][i]; });
+});
 function t(k) { return T[L()][k]; }
 
 function loadHist() {
@@ -1047,6 +1108,7 @@ function show(id) {
   for (var i = 0; i < s.length; i++) s[i].classList.remove('active');
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('inconv', id === 'conv');
+  document.body.classList.toggle('onprofile', id === 'profile');
   document.body.classList.toggle('inreels', id === 'reels');
   document.body.classList.toggle('onhome', id === 'home');
   var grp = (id === 'chatlist' || id === 'conv') ? 'Chat' : (id === 'reels') ? 'Reels' : (id === 'videos' || id === 'player') ? 'Explore' : (id === 'profile' && window.profOwn) ? 'Profile' : 'Home';
@@ -1971,7 +2033,7 @@ function postCard(p, minimal) {
     bx.textContent = t('deletePost');
     bx.onclick = function () {
       if (!confirm(t('delPostQ'))) return;
-      deleteDoc(doc(db, col, p.id)).then(function () { feed = feed.filter(function (x) { return x.id !== p.id; }); card.remove(); }).catch(function () {});
+      deleteDoc(doc(db, col, p.id)).then(function () { feed = feed.filter(function (x) { return x.id !== p.id; }); card.remove(); pfDrop(p.id); }).catch(function () {});
     };
   } else {
     bx.textContent = t('reportPost');
@@ -2080,7 +2142,8 @@ async function renderFollow(uid, box) {
   const frs = r[0], fgs = r[1], reqs = r[2], mine = r[3], theirs = r[4];
   const row = document.createElement('div'); row.className = 'frow';
   [[frs.length, 'folrs', 'followers'], [fgs.length, 'folng', 'following']].forEach(function (x) {
-    const sp = document.createElement('span'); sp.innerHTML = '<b>' + x[0] + '</b>' + esc(t(x[1])); sp.onclick = function () { openFollowList(uid, x[2]); }; row.appendChild(sp);
+    const sp = document.createElement('span'); sp.innerHTML = '<b>' + x[0] + '</b>' + esc(t(x[1]));
+    if (box.id === 'pfFollow') sp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (x[2] === 'followers' ? '<circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.5 3.500-7.500 8-7.500s8 3 8 7.500z"/><circle cx="4" cy="10" r="2.500"/><circle cx="20" cy="10" r="2.500"/>' : '<circle cx="9" cy="7" r="4"/><path d="M1 21c0-4.500 3.500-7.500 8-7.500s8 3 8 7.500z"/><path d="M18 6h2v3h3v2h-3v3h-2v-3h-3V9h3z"/>') + '</svg><div>' + sp.innerHTML + '</div>'; sp.onclick = function () { openFollowList(uid, x[2]); }; row.appendChild(sp);
   });
   box.appendChild(row);
   const act = document.createElement('div'); act.className = 'fbtns';
@@ -2161,26 +2224,70 @@ async function openProfile(uid) {
   setAv($('pfAv'), name, u);
   const done = own && !!(u && u.profileDone);
   $('pfOwn').style.display = own && !done ? 'block' : 'none';
-  $('pfView').style.display = done ? 'block' : 'none';
   $('pfCancel').style.display = 'none';
-  $('pfEditTop').style.display = done ? 'inline-block' : 'none';
-  if (done) { $('pfViewName').textContent = name; $('pfViewBio').textContent = (u && u.bio) || ''; }
+  $('pfEditTop').style.display = done ? 'block' : 'none';
+  $('pfGear').style.visibility = own ? '' : 'hidden';
+  $('pfHName').textContent = name; $('pfHBio').textContent = (u && u.bio) || '';
   $('pfOther').style.display = own ? 'none' : 'block';
-  $('pfChange').style.display = own ? 'inline-block' : 'none';
+  $('pfChange').style.display = own ? '' : 'none';
+  $('pfNew').style.display = own ? 'block' : 'none';
   if (own) { $('pfName').value = name; $('pfBio').value = (u && u.bio) || ''; }
-  else {
-    $('pfNameView').textContent = name; $('pfBioView').textContent = (u && u.bio) || '';
-    $('pfChat').onclick = function () { openChat(uid, name); };
-  }
-  $('pfPosts').innerHTML = '';
+  else { $('pfChat').onclick = function () { openChat(uid, name); }; }
+  const run = ++PF.run;
+  PF.uid = uid; PF.list = []; PF.folrs = 0; PF.all = false; PF.tab = 'posts'; PF.failed = false; PF.loading = true;
+  $('pfHow').style.display = 'none';
+  pfDraw();
   renderFollow(uid, $('pfFollow'));
+  fList('target', uid, 'accepted').then(function (r) { if (run === PF.run) { PF.folrs = r.length; pfDraw(); } });
   show('profile');
   try {
     const snap = await getDocs(query(collection(db, 'posts'), where('uid', '==', uid), limit(30)));
-    const list = snap.docs.map(function (d) { const o = d.data(); o.id = d.id; return o; }).sort(function (a, b) { return tm(b.at) - tm(a.at); });
-    renderList($('pfPosts'), list);
-  } catch (e) { console.log(e); $('pfPosts').innerHTML = '<p class="note">' + esc(t('loadFail')) + '</p>'; }
+    if (run !== PF.run) return;
+    PF.list = snap.docs.map(function (d) { const o = d.data(); o.id = d.id; return o; }).sort(function (a, b) { return tm(b.at) - tm(a.at); });
+  } catch (e) { console.log(e); if (run !== PF.run) return; PF.failed = true; }
+  PF.loading = false; pfDraw();
 }
+const PF = { run: 0, uid: '', list: [], folrs: 0, all: false, tab: 'posts', failed: false, loading: false };
+/* days in a row (ending today or yesterday) with at least one post */
+function pfStreak(list) {
+  const days = {}; list.forEach(function (p) { const ms = tm(p.at); if (ms) days[new Date(ms).toDateString()] = 1; });
+  const d = new Date(); if (!days[d.toDateString()]) d.setDate(d.getDate() - 1);
+  let n = 0; while (days[d.toDateString()]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function pfDraw() {
+  const posts = PF.tab === 'posts', list = PF.list.filter(function (p) { return !blocked[p.uid]; });
+  document.querySelectorAll('.pftabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === PF.tab); });
+  $('pfSoon').style.display = posts ? 'none' : 'block';
+  $('pfGrid').style.display = posts && !PF.all ? 'grid' : 'none';
+  $('pfPosts').style.display = posts && PF.all ? 'block' : 'none';
+  $('pfAll').style.visibility = posts && list.length ? '' : 'hidden';
+  $('pfAll').textContent = t(PF.all ? 'showLess' : 'viewAll') + ' →';
+  const g = $('pfGrid'); g.innerHTML = '';
+  if (!list.length) g.innerHTML = '<p class="note">' + esc(PF.loading ? '…' : t(PF.failed ? 'loadFail' : 'noPosts')) + '</p>';
+  list.slice(0, 3).forEach(function (p) {
+    const b = document.createElement('button'); b.type = 'button';
+    if (p.img) b.style.backgroundImage = 'url("' + String(p.img).replace(/"/g, '') + '")';
+    b.setAttribute('aria-label', p.caption || 'post');
+    b.innerHTML = '<span>❤ ' + (p.likedBy || []).length + '</span>';
+    b.onclick = function () { window.fbPfAll(p.id); };
+    g.appendChild(b);
+  });
+  const likes = list.reduce(function (n, p) { return n + (p.likedBy || []).length; }, 0);
+  const lv = PF.folrs >= 100 ? 'lvTop' : PF.folrs >= 10 ? 'lvRising' : 'lvNew';
+  const n = function (v) { return PF.loading ? '…' : v; };
+  $('pfAch').innerHTML = [['🔥', n(pfStreak(list)), 'achStreak'], ['⭐', n(likes), 'achLikes'], ['🖼️', n(list.length >= 30 ? '30+' : list.length), 'achPosts'], ['👑', t(lv), 'achLevel']]
+    .map(function (x) { return '<div><i>' + x[0] + '</i><span><b>' + esc(String(x[1])) + '</b><small>' + esc(t(x[2])) + '</small></span></div>'; }).join('');
+}
+window.fbPfTab = function (tab) { PF.tab = tab; pfDraw(); };
+/* no id: switch between the 3 tiles and all posts; with an id: open the list at that post */
+window.fbPfAll = function (id) {
+  PF.all = id ? true : !PF.all;
+  if (PF.all) renderList($('pfPosts'), PF.list);
+  pfDraw();
+  if (id) { const i = PF.list.filter(function (p) { return !blocked[p.uid]; }).map(function (p) { return p.id; }).indexOf(id), el = $('pfPosts').children[i]; if (el) el.scrollIntoView(); }
+};
+function pfDrop(id) { PF.list = PF.list.filter(function (p) { return p.id !== id; }); pfDraw(); }
 window.fbPfSave = async function () {
   if (!me) return;
   const name = $('pfName').value.trim().slice(0, 40) || myName();
@@ -2188,16 +2295,16 @@ window.fbPfSave = async function () {
   try {
     await setDoc(doc(db, 'users', me.uid), { name: name, nameLower: name.toLowerCase(), bio: bio, profileDone: true }, { merge: true });
     myProfile.name = name; myProfile.bio = bio; myProfile.profileDone = true; delete userCache[me.uid]; renderMine();
-    $('pfViewName').textContent = name; $('pfViewBio').textContent = bio;
-    $('pfOwn').style.display = 'none'; $('pfView').style.display = 'block'; $('pfEditTop').style.display = 'inline-block';
+    $('pfHName').textContent = name; $('pfHBio').textContent = bio;
+    $('pfOwn').style.display = 'none'; $('pfEditTop').style.display = 'block';
   } catch (e) { alert(t('postFail')); }
 };
 window.fbPfEdit = function () {
   $('pfName').value = myName(); $('pfBio').value = myProfile.bio || '';
-  $('pfView').style.display = 'none'; $('pfOwn').style.display = 'block';
+  $('pfOwn').style.display = 'block';
   $('pfCancel').style.display = 'block'; $('pfEditTop').style.display = 'none';
 };
-window.fbPfCancel = function () { $('pfOwn').style.display = 'none'; $('pfView').style.display = 'block'; $('pfEditTop').style.display = 'inline-block'; };
+window.fbPfCancel = function () { $('pfOwn').style.display = 'none'; $('pfEditTop').style.display = 'block'; };
 window.fbPfPhoto = async function (inp) {
   const f = inp.files && inp.files[0]; if (!f || !me) return;
   try {
