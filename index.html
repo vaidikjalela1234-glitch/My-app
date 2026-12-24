@@ -376,6 +376,23 @@
   body.dark.th-color .seeall, body.dark.th-color .back, body.dark.th-color #nav button.on, body.dark.th-motion .seeall, body.dark.th-motion .back, body.dark.th-motion #nav button.on { color: var(--ac-lite); }
 
   /* ---------- 3D મોશન થીમ ---------- */
+  .m3, .m3done { display: none; }
+  body.th-motion .m3, body.th-motion .m3done { display: block; }
+  .m3 button { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; font-family: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .m3me { padding: 12px 14px; border-radius: 28px; margin-bottom: 10px; }
+  .m3me .avatar { width: 68px; height: 68px; border: 3px solid #fff; box-shadow: 0 0 0 3px var(--ac), 0 8px 18px rgba(40,0,120,.35); }
+  .m3nm { flex: 1; min-width: 0; } .m3nm b { display: block; font-size: 19px; } .m3nm small { font-size: 13px; opacity: .8; }
+  .m3row { padding: 12px 18px; border-radius: 30px; margin-bottom: 8px; font-size: 16px; }
+  .m3row span { font-size: 20px; } .m3row b { flex: 1; }
+  .m3 i { font-style: normal; font-size: 26px; line-height: 1; color: var(--ac); }
+  body.th-motion .m3 button, body.th-motion .card, body.th-motion .chatrow, body.th-motion .st, body.th-motion .moodcard, body.th-motion .heroCard { background: linear-gradient(160deg, rgba(255,255,255,.5), rgba(255,255,255,0) 55%), var(--glass); border: 1px solid rgba(255,255,255,.75); box-shadow: 0 10px 24px rgba(40,0,120,.22), inset 0 1px 0 #fff, inset 0 -8px 18px rgba(255,255,255,.18); }
+  body.th-motion.dark .m3 button, body.th-motion.dark .card, body.th-motion.dark .chatrow, body.th-motion.dark .st, body.th-motion.dark .moodcard, body.th-motion.dark .heroCard { background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,0) 55%), var(--glass); border-color: rgba(255,255,255,.22); box-shadow: 0 10px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.25); }
+  body.th-motion .card { border-radius: 24px; }
+  body.th-motion .btn:not(.dangerbtn), body.th-motion .heroBtn, body.th-motion .send, body.th-motion .chip.on, body.th-motion .counts button.on { background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 50%), linear-gradient(100deg, var(--wave1), var(--ac) 45%, var(--wave2)) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.8); box-shadow: 0 8px 18px rgba(40,0,120,.35); text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+  body.th-motion .btn:not(.dangerbtn) { border-radius: 30px; }
+  body.th-motion .apcard > b { display: block; margin: -14px -14px 6px; padding: 14px 16px; border-radius: 23px 23px 16px 16px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); background: radial-gradient(90% 140% at 85% 0, rgba(255,255,255,.45), transparent 55%), linear-gradient(105deg, var(--ac-deep), var(--wave2) 60%, var(--wave3)); }
+  body.th-motion .sty { border-radius: 16px; background: rgba(255,255,255,.35); box-shadow: 0 6px 14px rgba(40,0,120,.2); }
+  body.th-motion .sty.on { box-shadow: 0 0 0 2px var(--ac), 0 8px 16px rgba(40,0,120,.3); }
   #waves, #veil { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; display: none; pointer-events: none; }
   body.th-motion #waves, body.th-motion #veil { display: block; }
   body.th-motion { --glass: rgba(255,255,255,var(--ga)); }
@@ -493,6 +510,11 @@
 <div id="settings" class="screen">
   <button class="back" data-i18n="back" onclick="show('home')"></button>
   <h1 data-i18n="menuSettings"></h1>
+  <div class="m3">
+    <button type="button" class="m3me" onclick="window.fbProfileMe&&fbProfileMe()"><span class="avatar" id="m3Av"></span><span class="m3nm"><b id="m3Name"></b><small data-i18n="acctSub"></small></span><i>›</i></button>
+    <button type="button" class="m3row" onclick="window.fbProfileMe&&fbProfileMe()"><span>👤</span><b data-i18n="editProf"></b><i>›</i></button>
+    <button type="button" class="m3row" onclick="show('privacy')"><span>🔒</span><b data-i18n="privT"></b><i>›</i></button>
+  </div>
   <div class="card apcard">
     <b>🎨 <span data-i18n="apTitle"></span></b>
     <div class="styles">
@@ -537,6 +559,7 @@
     <div class="row" id="glassOpt"><span data-i18n="glassT"></span><input type="range" id="setGlass" min="0" max="100" step="5" oninput="saveTheme({glass:+this.value})"><b id="glassVal"></b></div>
     <div class="row"><span data-i18n="dark"></span><input type="checkbox" id="setDark" onchange="saveSettings()"></div>
   </div>
+  <button type="button" class="btn m3done" onclick="show('home')">✓ <span data-i18n="doneT"></span></button>
   <div class="card">
     <div class="row"><span id="acctTxt"></span><button class="chip" id="acctBtn" onclick="fbToggleAuth()"></button></div>
     <div class="row"><span data-i18n="language"></span>
@@ -857,7 +880,7 @@ var T = {
     menuHistory: '🕘 Mood history', menuSettings: '⚙️ Settings', menuHelp: '🆘 Help and helpline',
     menuPrivacy: '🔒 Privacy', menuAbout: 'ℹ️ About the app',
     historySub: 'Your latest moods', none: 'Nothing yet', clearHist: 'Clear history',
-    language: 'Language', name: 'Your name', namePh: 'Enter name', dark: 'Dark mode 🌙', apTitle: 'Appearance & theme', stPlain: 'Simple', stPlainS: 'Clean', stColor: 'Colourful', stColorS: 'Your colour', stMotion: '3D Motion', stMotionS: 'Moving waves', colorT: 'Choose your colour', customColor: 'Any other colour', glassT: 'Transparency', waveCountT: 'How many colours in the waves?', waveColorT: 'Tap a number, then pick its colour',
+    language: 'Language', name: 'Your name', namePh: 'Enter name', dark: 'Dark mode 🌙', apTitle: 'Appearance & theme', stPlain: 'Simple', stPlainS: 'Clean', stColor: 'Colourful', stColorS: 'Your colour', stMotion: '3D Motion', stMotionS: 'Moving waves', colorT: 'Choose your colour', customColor: 'Any other colour', glassT: 'Transparency', acctSub: 'Manage your account', editProf: 'Edit profile', privT: 'Account privacy', doneT: 'Done', waveCountT: 'How many colours in the waves?', waveColorT: 'Tap a number, then pick its colour',
     notif: 'Notifications 🔔', saveHist: 'Save mood history', deleteAll: 'Delete all my data',
     settingsNote: 'Everything is stored only on your phone.', confirmDelete: 'Delete all data?',
     help1: 'If you feel very sad, anxious or lonely, talk to someone close to you.',
@@ -888,7 +911,7 @@ var T = {
     menuHistory: '🕘 મૂડ ઇતિહાસ', menuSettings: '⚙️ સેટિંગ્સ', menuHelp: '🆘 મદદ અને હેલ્પલાઇન',
     menuPrivacy: '🔒 ગોપનીયતા', menuAbout: 'ℹ️ એપ વિશે',
     historySub: 'તમારા છેલ્લા મૂડ', none: 'હજી કંઈ નથી', clearHist: 'ઇતિહાસ સાફ કરો',
-    language: 'ભાષા', name: 'તમારું નામ', namePh: 'નામ લખો', dark: 'ડાર્ક મોડ 🌙', apTitle: 'દેખાવ અને થીમ', stPlain: 'સાદી', stPlainS: 'સાફ અને સરળ', stColor: 'રંગીન', stColorS: 'તમારો રંગ', stMotion: '3D મોશન', stMotionS: 'ચાલતી લહેરો', colorT: 'રંગ પસંદ કરો', customColor: 'બીજો કોઈ રંગ', glassT: 'પારદર્શકતા', waveCountT: 'લહેરોમાં કેટલા રંગ રાખવા છે?', waveColorT: 'નંબર દબાવો, પછી તેનો રંગ પસંદ કરો',
+    language: 'ભાષા', name: 'તમારું નામ', namePh: 'નામ લખો', dark: 'ડાર્ક મોડ 🌙', apTitle: 'દેખાવ અને થીમ', stPlain: 'સાદી', stPlainS: 'સાફ અને સરળ', stColor: 'રંગીન', stColorS: 'તમારો રંગ', stMotion: '3D મોશન', stMotionS: 'ચાલતી લહેરો', colorT: 'રંગ પસંદ કરો', customColor: 'બીજો કોઈ રંગ', glassT: 'પારદર્શકતા', acctSub: 'તમારું એકાઉન્ટ સંભાળો', editProf: 'પ્રોફાઇલ બદલો', privT: 'એકાઉન્ટ પ્રાઇવસી', doneT: 'થઈ ગયું', waveCountT: 'લહેરોમાં કેટલા રંગ રાખવા છે?', waveColorT: 'નંબર દબાવો, પછી તેનો રંગ પસંદ કરો',
     notif: 'સૂચનાઓ 🔔', saveHist: 'મૂડ ઇતિહાસ સાચવો', deleteAll: 'મારો બધો ડેટા કાઢી નાખો',
     settingsNote: 'આ બધું ફક્ત તમારા ફોનમાં સચવાય છે.', confirmDelete: 'બધો ડેટા કાઢી નાખવો છે?',
     help1: 'જો તમને ખૂબ દુઃખ, ચિંતા કે એકલતા લાગતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો.',
@@ -919,7 +942,7 @@ var T = {
     menuHistory: '🕘 मूड इतिहास', menuSettings: '⚙️ सेटिंग्स', menuHelp: '🆘 मदद और हेल्पलाइन',
     menuPrivacy: '🔒 गोपनीयता', menuAbout: 'ℹ️ ऐप के बारे में',
     historySub: 'आपके पिछले मूड', none: 'अभी कुछ नहीं', clearHist: 'इतिहास साफ़ करें',
-    language: 'भाषा', name: 'आपका नाम', namePh: 'नाम लिखें', dark: 'डार्क मोड 🌙', apTitle: 'रूप और थीम', stPlain: 'सादी', stPlainS: 'साफ़ और सरल', stColor: 'रंगीन', stColorS: 'आपका रंग', stMotion: '3D मोशन', stMotionS: 'चलती लहरें', colorT: 'रंग चुनें', customColor: 'कोई और रंग', glassT: 'पारदर्शिता', waveCountT: 'लहरों में कितने रंग रखने हैं?', waveColorT: 'नंबर दबाएँ, फिर उसका रंग चुनें',
+    language: 'भाषा', name: 'आपका नाम', namePh: 'नाम लिखें', dark: 'डार्क मोड 🌙', apTitle: 'रूप और थीम', stPlain: 'सादी', stPlainS: 'साफ़ और सरल', stColor: 'रंगीन', stColorS: 'आपका रंग', stMotion: '3D मोशन', stMotionS: 'चलती लहरें', colorT: 'रंग चुनें', customColor: 'कोई और रंग', glassT: 'पारदर्शिता', acctSub: 'अपना खाता संभालें', editProf: 'प्रोफ़ाइल बदलें', privT: 'खाता गोपनीयता', doneT: 'हो गया', waveCountT: 'लहरों में कितने रंग रखने हैं?', waveColorT: 'नंबर दबाएँ, फिर उसका रंग चुनें',
     notif: 'सूचनाएँ 🔔', saveHist: 'मूड इतिहास सहेजें', deleteAll: 'मेरा सारा डेटा हटाएँ',
     settingsNote: 'यह सब केवल आपके फ़ोन में सहेजा जाता है।', confirmDelete: 'सारा डेटा हटाना है?',
     help1: 'अगर आपको बहुत दुख, चिंता या अकेलापन लगे तो किसी करीबी से बात करें।',
@@ -1027,7 +1050,13 @@ function show(id) {
   if (id === 'videos' && !vCount) startVideos();
   if (id === 'chatlist') renderChatList();
   if (id === 'posts' && window.fbPosts) window.fbPosts();
+  if (id === 'settings') m3Me();
   window.scrollTo(0, 0);
+}
+function m3Me() {
+  var a = document.getElementById('topAvI'), b = document.getElementById('m3Av');
+  b.style.cssText = a.style.cssText; b.textContent = a.textContent || '👤';
+  document.getElementById('m3Name').textContent = loadSettings().name || window.__myName || 'My App';
 }
 var ICX = '<svg viewBox="0 0 24 24" class="ico"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', ICM = '<svg viewBox="0 0 24 24" class="ico"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
 function toggleFull() {
@@ -1247,8 +1276,8 @@ function applyTheme() {
   document.querySelectorAll('.slot').forEach(function (e) { var k = +e.getAttribute('data-i'); e.style.display = k < n ? '' : 'none'; e.style.background = waves[k]; e.classList.toggle('on', k === WSLOT); });
   document.getElementById('setWaveColor').value = waves[WSLOT];
   var g = Math.min(100, Math.max(0, +st.glass || 0)) / 100;
-  root.style.setProperty('--va', (.45 * (1 - g)).toFixed(3));
-  root.style.setProperty('--ga', (.95 - .3 * g).toFixed(3));
+  root.style.setProperty('--va', (.3 * (1 - g)).toFixed(3));
+  root.style.setProperty('--ga', (.93 - .36 * g).toFixed(3));
   document.querySelector('meta[name=theme-color]').content = style === 'plain' ? '#6d4aff' : v['--ac'];
   document.querySelectorAll('.sty').forEach(function (e) { e.classList.toggle('on', e.getAttribute('data-s') === style); });
   document.querySelectorAll('.sw').forEach(function (e) { e.classList.toggle('on', e.getAttribute('data-c') === (e.classList.contains('wsw') ? waves[WSLOT] : col)); });
@@ -1271,42 +1300,69 @@ function waveCount(st) { return Math.min(4, Math.max(1, Math.round(+st.waveN) ||
 function setWaveCount(n) { saveTheme({ waveN: n }); }
 function pickSlot(i) { WSLOT = i; applyTheme(); }
 function setWave(c) { var w = waveList(loadSettings()); w[WSLOT] = c.toLowerCase(); saveTheme({ waves: w }); }
-/* 7 ribbons share the chosen colours; with few colours, lighter and darker shades keep the layers apart */
+/* the chosen colours become one smooth loop of 64 steps, so one colour melts into the next */
 function wavePalette(c) {
-  var n = c.length, shade = n === 1 ? [0, .32, -.25, -.42, .16, .45, -.14] : n === 2 ? [0, 0, -.3, -.3, .22, .22, 0] : [0, 0, 0, 0, -.25, .2, -.15];
-  var list = shade.map(function (p, i) { return p ? mix(c[i % n], p > 0 ? '#ffffff' : '#000000', Math.abs(p)) : c[i % n]; });
-  var f = function (h) { return rgbOf(h).map(function (x) { return x / 255; }); };
-  return { c: new Float32Array([].concat.apply([], list.map(f))), lo: f(mix(c[0], '#ffffff', .4)), hi: f(mix(c[1 % n], '#ffffff', .5)) };
+  var n = c.length, out = new Float32Array(64 * 4), rgb = c.map(rgbOf);
+  for (var i = 0; i < 64; i++) {
+    var p = i * n / 64, a = Math.floor(p), f = p - a;
+    f = f * f * (3 - 2 * f);
+    for (var k = 0; k < 3; k++) out[i * 4 + k] = rgb[a % n][k] + (rgb[(a + 1) % n][k] - rgb[a % n][k]) * f;
+    out[i * 4 + 3] = 255;
+  }
+  return out;
 }
 
 /* 3D waves drawn with WebGL at half resolution, 30 fps, paused when the app is hidden */
 var WV = { gl: null, raf: 0, last: 0, u: null };
 var WAVE_FS = [
   'precision mediump float;',
-  'uniform vec2 r; uniform float t; uniform float dk;',
-  'uniform vec3 cs[7]; uniform vec3 lo; uniform vec3 hi;',
+  'uniform vec2 r; uniform float t; uniform float dk; uniform sampler2D pal;',
+  'vec3 P(float u){ return texture2D(pal, vec2(fract(u), .5)).rgb; }',
   'void main(){',
   '  vec2 uv = gl_FragCoord.xy / r;',
-  '  float x = uv.x * r.x / r.y;',
-  '  vec3 col = mix(lo, hi, uv.y);',
+  '  float asp = r.x / r.y, x = uv.x * asp, y = uv.y, px = 1.5 / r.y;',
+  '  float drift = t * .012;',
+  '  vec3 col = mix(P(drift + y * .35), vec3(1.), .52 - .2 * uv.x);',
   '  for (int i = 0; i < 7; i++) {',
-  '    float f = float(i), depth = f / 6.;',
-  '    float sp = .25 + .35 * depth;',
-  '    float y = 1.04 - f * .165',
-  '      + (.035 + .035 * depth) * sin(x * 5.2 + t * sp * 2. + f * 1.9)',
-  '      + .028 * sin(x * 10.5 - t * sp * 1.4 + f * 3.1)',
-  '      + .065 * sin(x * 2.6 - t * sp + f * 1.3)',
-  '      + .16 * (uv.x - .5) * sin(f * 2.4 + t * .15);',
-  '    float d = uv.y - y;',
-  '    vec3 c = cs[i];',
-  '    float a = smoothstep(.003, -.003, d) * exp(min(d, 0.) * 4.5);',
-  '    float fold = .5 + .5 * sin(x * 7. + d * 30. + t * sp + f);',
-  '    vec3 silk = mix(c, vec3(1.), clamp(exp(-abs(d) * 38.) * .62 + .2 * fold * fold, 0., 1.));',
-  '    col *= 1. - .16 * smoothstep(.07, 0., d) * step(0., d);',
-  '    col = mix(col, silk, a * .96);',
-  '    col += exp(-abs(d) * 230.) * .38;',
+  '    float f = float(i), z = f / 6.;',
+  '    float sp = .16 + .16 * z;',
+  '    float ph = f * 2.17;',
+  '    float mid = 1.02 - f * .175 + .13 * (uv.x - .5)',
+  '      + (.055 + .035 * z) * sin(x * 4.6 + ph + t * sp * 2.)',
+  '      + .032 * sin(x * 9.3 - ph * 1.7 - t * sp * 1.3);',
+  '    float tw = sin(x * 3.4 + ph * 1.3 - t * sp * 1.6);',
+  '    float w = (.05 + .075 * z) * (.3 + .7 * abs(tw)) + .012;',
+  '    float v = (y - mid) / w;',
+  '    float e = px / w;',
+  '    float sh = (y - mid + w + .035) / .05;',
+  '    col *= 1. - .3 * exp(-sh * sh) * (.4 + .6 * z) * step(v, -1.);',
+  '    float a = smoothstep(1. + e, 1. - e, abs(v));',
+  '    float cu = drift + f * .19 + uv.x * .32 + v * .05;',
+  '    vec3 base = P(cu);',
+  '    float k = clamp(v * .5 + .5, 0., 1.);',
+  '    k = mix(1. - k, k, smoothstep(-.6, .6, tw));',
+  '    vec3 silk = mix(base * .48, base, smoothstep(0., .5, k));',
+  '    silk = mix(silk, mix(P(cu + .09), vec3(1.), .62), smoothstep(.5, 1., k));',
+  '    float g = k - .72 - .08 * sin(x * 5. + ph);',
+  '    silk += exp(-g * g * 90.) * .34;',
+  '    float th = pow(.5 + .5 * sin(v * 13. + x * 3. + ph + t * sp), 12.);',
+  '    silk += th * .16 * k;',
+  '    col = mix(col, silk, a * (.8 + .18 * z));',
+  '    float e1 = (v - 1.) * w, e2 = (v + 1.) * w;',
+  '    col = mix(col, vec3(1.), clamp(exp(-e1 * e1 * 90000.) * .85 + exp(-e2 * e2 * 160000.) * .35, 0., 1.));',
+  '    col += mix(base, vec3(1.), .5) * exp(-e1 * e1 * 1400.) * .13;',
+  '    float e3 = y - mid - w - .022 - .012 * sin(x * 7. + ph + t * sp);',
+  '    col = mix(col, vec3(1.), exp(-e3 * e3 * 220000.) * .5);',
   '  }',
-  '  col = mix(col, col * vec3(.34,.32,.42), dk);',
+  '  vec2 q = vec2(x, y) * 7.;',
+  '  vec2 id = floor(q), o = fract(q) - .5;',
+  '  float h = fract(sin(dot(id, vec2(12.9898, 78.233))) * 43758.5453);',
+  '  if (h > .9) {',
+  '    float tk = .5 + .5 * sin(t * 1.3 + h * 90.);',
+  '    float star = exp(-dot(o, o) * 260.) + .6 * exp(-abs(o.x) * 60. - abs(o.y) * 12.) + .6 * exp(-abs(o.y) * 60. - abs(o.x) * 12.);',
+  '    col += star * tk * tk * .8;',
+  '  }',
+  '  col = mix(col, col * col * .6 + col * .08, dk);',
   '  gl_FragColor = vec4(col, 1.);',
   '}'].join('\n');
 function wavesInit() {
@@ -1326,7 +1382,13 @@ function wavesInit() {
   gl.enableVertexAttribArray(p);
   gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
   WV.gl = gl;
-  WV.u = { r: gl.getUniformLocation(pr, 'r'), t: gl.getUniformLocation(pr, 't'), dk: gl.getUniformLocation(pr, 'dk'), cs: gl.getUniformLocation(pr, 'cs[0]'), lo: gl.getUniformLocation(pr, 'lo'), hi: gl.getUniformLocation(pr, 'hi') };
+  WV.u = { r: gl.getUniformLocation(pr, 'r'), t: gl.getUniformLocation(pr, 't'), dk: gl.getUniformLocation(pr, 'dk') };
+  WV.shown = null;
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); wavesStop(); WV.gl = null; });
   cv.addEventListener('webglcontextrestored', function () { applyTheme(); });
   return true;
@@ -1334,15 +1396,18 @@ function wavesInit() {
 function wavesFrame(now) {
   WV.raf = requestAnimationFrame(wavesFrame);
   if (now - WV.last < 32) return;
+  var dt = Math.min(100, now - WV.last);
   WV.last = now;
   var gl = WV.gl, cv = gl.canvas, w = Math.round(cv.clientWidth / 2), h = Math.round(cv.clientHeight / 2);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
   gl.uniform2f(WV.u.r, w, h);
   gl.uniform1f(WV.u.t, (now / 1000) % 1000);
   gl.uniform1f(WV.u.dk, document.body.classList.contains('dark') ? 1 : 0);
-  gl.uniform3fv(WV.u.cs, WV.pal.c);
-  gl.uniform3fv(WV.u.lo, WV.pal.lo);
-  gl.uniform3fv(WV.u.hi, WV.pal.hi);
+  /* glide from the old colours to the new ones (about 2 seconds) */
+  if (!WV.shown) WV.shown = new Float32Array(WV.pal);
+  var m = 1 - Math.exp(-dt / 600);
+  for (var i = 0; i < 256; i++) WV.shown[i] += (WV.pal[i] - WV.shown[i]) * m;
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 64, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(WV.shown));
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 function wavesStart() { if (WV.raf || document.hidden) return; if (!WV.gl && !wavesInit()) return; WV.raf = requestAnimationFrame(wavesFrame); }
