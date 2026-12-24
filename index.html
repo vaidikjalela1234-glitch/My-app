@@ -324,7 +324,9 @@
   .sbox:focus { outline: none; border-color: var(--ac); }
   body.dark .sbox { background: #231f33; }
   .chatrow .chatgo { margin-left: auto; font-size: 13px; color: var(--ac); }
-  .bub.me { display: flex; align-items: flex-end; gap: 6px; }
+  .bub { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; column-gap: 6px; }
+  .bub > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .mtime { font-size: 11px; opacity: .7; white-space: nowrap; line-height: 1.6; }
   .tick { font-size: 12px; color: rgba(255,255,255,.75); white-space: nowrap; line-height: 1.6; }
   .tick.read { color: #4fc3f7; font-weight: 700; }
   .netbar { display: none; background: #fff3cd; color: #664d03; text-align: center; padding: 6px 10px; font-size: 13px; }
@@ -2332,7 +2334,7 @@ function subscribeMsgs() {
   if (unsubMsgs) unsubMsgs();
   unsubMsgs = onSnapshot(query(collection(db, 'chats', cur.id, 'messages'), orderBy('at')), { includeMetadataChanges: true },
     function (snap) {
-      serverMsgs = snap.docs.map(function (d) { return Object.assign({ id: d.id, pending: d.metadata.hasPendingWrites }, d.data()); });
+      serverMsgs = snap.docs.map(function (d) { return Object.assign({ id: d.id, pending: d.metadata.hasPendingWrites }, d.data({ serverTimestamps: 'estimate' })); });
       localMsgs = localMsgs.filter(function (l) { return !serverMsgs.some(function (m) { return m.id === l.id; }); });
       renderMsgs(); markSeen();
     },
@@ -2348,12 +2350,19 @@ function tickFor(m, chatDoc) {
   if (dlv >= at) return '<span class="tick">✓✓</span>';
   return '<span class="tick">✓</span>';
 }
+function msgTime(m) {
+  const ms = m.at ? tm(m.at) : m.t;
+  if (!ms) return '';
+  const d = new Date(ms), hm = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
+  const day = d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString('en-IN', d.getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }) + ', ';
+  return '<small class="mtime">' + day + hm + '</small>';
+}
 function renderMsgs() {
   if (!cur) return;
   const box = $('msgs'), chatDoc = chats.filter(function (c) { return c.id === cur.id; })[0];
   box.innerHTML = serverMsgs.concat(localMsgs).map(function (x) {
     const mine = me && x.from === me.uid;
-    return '<div class="bub ' + (mine ? 'me' : 'them') + '"><span>' + esc(x.text) + '</span>' + tickFor(x, chatDoc) + '</div>';
+    return '<div class="bub ' + (mine ? 'me' : 'them') + '"><span>' + esc(x.text) + '</span>' + msgTime(x) + tickFor(x, chatDoc) + '</div>';
   }).join('');
   box.scrollTop = box.scrollHeight;
   updateReqUi();
@@ -2386,7 +2395,7 @@ window.fbSend = function () {
   const first = !exist;
   const mcol = collection(db, 'chats', chatId, 'messages');
   const msgRef = first ? doc(mcol, 'request') : doc(mcol);
-  const entry = { id: msgRef.id, from: me.uid, text: text, local: true };
+  const entry = { id: msgRef.id, from: me.uid, text: text, local: true, t: Date.now() };
   localMsgs.push(entry); renderMsgs();
   const names = {}; names[me.uid] = myName(); names[otherUid] = otherName;
   const cdata = { members: [me.uid, otherUid].sort(), names: names, lastMessage: text.slice(0, 100), lastFrom: me.uid, lastAt: serverTimestamp() };
