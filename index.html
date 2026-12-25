@@ -243,6 +243,7 @@
   .pfwave { position: absolute; top: 0; left: 0; width: 100%; height: 220px; fill: var(--ac); pointer-events: none; }
   .pfwave .w1 { opacity: .14; } .pfwave .w2 { opacity: .85; } .pfwave .w3 { opacity: .25; }
   .pftop { display: flex; justify-content: space-between; }
+  #profile > .pftop { z-index: 3; }   /* stay above the header that overlaps them */
   .pfround { width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; color: #17123a; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(60,30,180,.2); cursor: pointer; }
   .pfround svg, .pfcam svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .pfhead { text-align: center; margin-top: -26px; position: relative; }
@@ -961,7 +962,7 @@
 <div id="profile" class="screen">
   <svg class="pfwave" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 0H400V150C350 120 330 40 250 30S110 90 0 40z"/><path class="w2" d="M400 0V95C360 90 345 35 285 0z"/><path class="w3" d="M0 0H120C90 60 30 80 0 160z"/></svg>
   <div class="pftop">
-    <button type="button" class="pfround" aria-label="back" onclick="show('posts')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="pfround" aria-label="back" onclick="if (history.state && history.state.d) history.back(); else show('home')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="pfround" id="pfGear" aria-label="settings" onclick="show('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10.3 3h3.4l.5 2.4 1.7 1 2.3-.8 1.7 3-1.8 1.6v2l1.8 1.6-1.7 3-2.3-.8-1.7 1-.5 2.4h-3.4l-.5-2.4-1.7-1-2.3.8-1.7-3 1.8-1.6v-2L4.1 8.6l1.7-3 2.3.8 1.7-1z"/></svg></button>
   </div>
   <div class="pfhead">
