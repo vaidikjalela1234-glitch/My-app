@@ -24,3 +24,11 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () { return caches.match(req).then(function (r) { return r || caches.match('./index.html'); }); })
   );
 });
+
+/* Tapping a notification brings the app back */
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    return list.length ? list[0].focus() : self.clients.openWindow('./');
+  }));
+});

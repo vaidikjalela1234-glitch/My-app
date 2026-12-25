@@ -658,6 +658,10 @@
     <button type="button" class="m3row" onclick="show('privacy')"><span>🔒</span><b data-i18n="privT"></b><i>›</i></button>
   </div>
   <div class="card">
+    <button type="button" class="btn" id="notiBtn" onclick="notiAsk()"></button>
+    <p class="note" data-i18n="notiNote"></p>
+  </div>
+  <div class="card">
     <div class="row"><span>🌐 <span data-i18n="language"></span></span>
       <select id="setLang" onchange="saveSettings()">
         <option value="en">English</option>
@@ -1237,6 +1241,11 @@ T.en.today = 'Today'; T.en.yesterday = 'Yesterday'; T.gu.today = 'આજે'; T.
   gu: ['AI ચેટ', 'આજે હું તમને શી મદદ કરું?', 'ભણવામાં મદદ કરો', 'મારા ફોટા માટે કૅપ્શન લખો', 'કોઈ નવો વિચાર આપો', 'મારે મનની વાત કહેવી છે'],
   hi: ['AI चैट', 'आज मैं आपकी क्या मदद करूँ?', 'पढ़ाई में मदद करें', 'मेरी फ़ोटो के लिए कैप्शन लिखें', 'कोई नया आइडिया दें', 'मुझे मन की बात कहनी है']
 });
+(function (x) { Object.keys(x).forEach(function (l) { 'notiAskT notiOn notiOff notiNote'.split(' ').forEach(function (n, i) { T[l][n] = x[l][i]; }); }); })({
+  en: ['🔔 Turn on notifications', '🔔 Notifications are on', '🔕 Notifications are blocked. Allow them in browser settings', 'Works while the app is running in the background, not after it is closed.'],
+  gu: ['🔔 નોટિફિકેશન ચાલુ કરો', '🔔 નોટિફિકેશન ચાલુ છે', '🔕 નોટિફિકેશન બંધ છે. બ્રાઉઝર સેટિંગ્સમાં મંજૂરી આપો', 'ઍપ પાછળ ચાલુ હોય ત્યારે કામ કરે છે, સાવ બંધ કર્યા પછી નહીં.'],
+  hi: ['🔔 नोटिफ़िकेशन चालू करें', '🔔 नोटिफ़िकेशन चालू हैं', '🔕 नोटिफ़िकेशन बंद हैं। ब्राउज़र सेटिंग में अनुमति दें', 'ऐप पीछे चालू हो तब काम करता है, पूरी तरह बंद करने पर नहीं।']
+});
 function t(k) { return T[L()][k]; }
 
 function loadHist() {
@@ -1297,7 +1306,16 @@ function show(id) {
   if (id === 'settings') m3Me();
   window.scrollTo(0, 0);
 }
+function notiLabel() {
+  var p = window.Notification ? Notification.permission : 'no';
+  document.getElementById('notiBtn').textContent = t(p === 'granted' ? 'notiOn' : p === 'default' ? 'notiAskT' : 'notiOff');
+}
+function notiAsk() {
+  if (!window.Notification || Notification.permission !== 'default') return notiLabel();
+  Notification.requestPermission().then(notiLabel);
+}
 function m3Me() {
+  notiLabel();
   var a = document.getElementById('topAvI'), b = document.getElementById('m3Av');
   b.style.cssText = a.style.cssText; b.textContent = a.style.backgroundImage ? '' : (a.textContent || '👤');
   document.getElementById('m3Name').textContent = loadSettings().name || window.__myName || 'My App';
@@ -1943,12 +1961,32 @@ window.fbReportSend = function () {
 /* ---- Chat list (live) ---- */
 function listenChats() {
   if (unsubChats) unsubChats();
+  notiSeen = null;
   unsubChats = onSnapshot(query(collection(db, 'chats'), where('members', 'array-contains', me.uid)), { includeMetadataChanges: true },
     function (snap) {
       chats = snap.docs.map(function (d) { return Object.assign({ id: d.id, pendingW: d.metadata.hasPendingWrites }, d.data()); });
-      renderChats(); ensureMsgSub(); renderMsgs(); markSeen();
+      renderChats(); ensureMsgSub(); renderMsgs(); markSeen(); notiCheck(!!(snap.metadata && snap.metadata.fromCache));
     },
     function (err) { console.log(err); });
+}
+/* ---- Phone notification bar, while the app is still running in the background (closed app needs a push server) ---- */
+let notiSeen = null;
+function notiShow(title, body, tag) {
+  if (!document.hidden || !window.Notification || Notification.permission !== 'granted' || !navigator.serviceWorker) return;
+  navigator.serviceWorker.ready.then(function (r) {
+    r.showNotification(title, { body: body, tag: tag, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', vibrate: [200, 100, 200] });
+  }).catch(function () {});
+}
+function notiCheck(fromCache) {
+  if (!notiSeen && fromCache) return;   // wait for the server's list, so old messages do not ring
+  const first = !notiSeen; if (first) notiSeen = {};
+  chats.forEach(function (c) {
+    if (c.pendingW || !c.lastAt || !c.lastMessage) return;
+    const la = tm(c.lastAt), oid = otherOf(c), old = notiSeen[c.id] || 0;
+    notiSeen[c.id] = Math.max(old, la);
+    if (first || la <= old || c.lastFrom === me.uid || blocked[oid]) return;
+    notiShow((c.names && c.names[oid]) || 'My App', c.lastMessage === '🚫' ? '🚫 ' + t('wasDeleted') : String(c.lastMessage), c.id);
+  });
 }
 function otherOf(c) { return c.members.filter(function (x) { return x !== me.uid; })[0]; }
 function chatRow(c, isReq) {
@@ -3100,6 +3138,7 @@ function listenCalls() {
       const c = { ref: ch.doc.ref, video: !!d.video, name: String(d.fromName || 'User'), offer: d.offer };
       call = c;
       callUi('incoming', t(c.video ? 'inVideo' : 'inAudio'));
+      notiShow(c.name, t(c.video ? 'inVideo' : 'inAudio'), 'call');
       try { if (navigator.vibrate) navigator.vibrate([500, 300, 500, 300, 500]); } catch (e) {}
       c.timer = setTimeout(function () { if (call === c) endCall('', true); }, 45000);
     });
