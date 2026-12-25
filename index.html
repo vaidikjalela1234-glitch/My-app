@@ -23,11 +23,29 @@
   p.sub { color: #5b5780; margin-bottom: 14px; }
   .card { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
 
-  .aibox { display: flex; gap: 8px; align-items: flex-end; }
-  .aibox textarea { flex: 1; height: 56px; padding: 12px; border-radius: 14px; border: 2px solid var(--ac-line); font-size: 16px; font-family: inherit; resize: none; background: #fff; color: inherit; }
-  .aibox textarea:focus { outline: none; border-color: var(--ac); }
-  .send { width: 52px; height: 52px; border: 0; border-radius: 14px; background: var(--ac); color: #fff; font-size: 22px; cursor: pointer; }
-  #aiReply { display: none; margin-top: 10px; }
+  #aichat.active { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: 0; }
+  body.inai { overflow: hidden; }
+  body.inai #nav, body.inai .topbar { display: none; }
+  #aichat { background: #fff; }
+  .aihd { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #eee; }
+  .aihd b { flex: 1; text-align: center; font-size: 17px; }
+  .aiib { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 22px; cursor: pointer; }
+  #aiLog { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .aiempty { margin: auto 0; text-align: center; }
+  .aiempty img { width: 72px; height: 72px; object-fit: cover; object-position: 20% 50%; border-radius: 50%; }
+  .aiempty h2 { margin: 10px 0 16px; font-size: 21px; }
+  .aichips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .aichips button { border: 1px solid var(--ac-line); background: transparent; color: inherit; border-radius: 14px; padding: 12px 10px; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+  .aime, .aibot { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+  .aime { align-self: flex-end; max-width: 85%; background: var(--ac-soft); padding: 10px 14px; border-radius: 18px 18px 4px 18px; }
+  .aibot { display: flex; gap: 8px; align-items: flex-start; }
+  .aibot img { width: 28px; height: 28px; object-fit: cover; object-position: 20% 50%; border-radius: 50%; flex: none; }
+  .aifoot { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .aipill { display: flex; align-items: flex-end; gap: 8px; border: 1px solid var(--ac-line); border-radius: 26px; padding: 6px 6px 6px 16px; }
+  .aipill textarea { flex: 1; border: 0; outline: none; background: transparent; color: inherit; font: inherit; font-size: 16px; resize: none; height: 40px; max-height: 120px; padding: 9px 0; }
+  .aipill button { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--ac); color: #fff; font-size: 18px; cursor: pointer; }
+  .aipill button:disabled { opacity: .4; }
+  .aifoot .note { text-align: center; margin: 6px 0 0; font-size: 11px; }
 
   .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .mood { background: #fff; border: 2px solid transparent; border-radius: 16px; padding: 12px 2px; font-size: 32px; text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
@@ -119,7 +137,7 @@
   body.dark .xsearch { background: #2c2745; }
   .sec i { width: 4px; height: 22px; border-radius: 2px; background: var(--ac); }
   .sec b { font-size: 21px; }
-  body.fullfeed .hero2, body.fullfeed #aiWrap, body.fullfeed #storyRail { display: none !important; }
+  body.fullfeed .hero2, body.fullfeed #storyRail { display: none !important; }
   body:not(.dark) { background: #fff; }
   body:not(.dark) .card { background: var(--ac-wash); box-shadow: none; }
   body:not(.dark) .topbar { box-shadow: 0 1px 0 #eee; }
@@ -212,7 +230,10 @@
   .row input[type=checkbox] { width: 22px; height: 22px; }
 
   body.dark { background: #15131f; color: #eceaff; }
-  body.dark .card, body.dark .topbar, body.dark #menu, body.dark #sheet, body.dark .mood, body.dark .aibox textarea { background: #231f33; color: #eceaff; }
+  body.dark #aichat { background: #15131f; }
+  body.dark .aihd { border-color: #2c2745; }
+  body.dark .aime { background: #3a3358; }
+  body.dark .card, body.dark .topbar, body.dark #menu, body.dark #sheet, body.dark .mood { background: #231f33; color: #eceaff; }
   body.dark .mood.more, body.dark #sheet .close { background: #3a3358; color: #eceaff; }
   body.dark p.sub, body.dark .mood small, body.dark .allgrid div small, body.dark .note { color: #b8b3d9; }
   body.dark #menu div, body.dark .row { border-color: #3a3358; }
@@ -483,7 +504,7 @@
   /* ---------- રંગીન થીમ ---------- */
   body.th-color:not(.dark) { background: linear-gradient(180deg, var(--bg1), var(--bg2)) fixed; }
   body.th-color:not(.dark) .card { background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.07); }
-  body.th-color:not(.dark) .card .card, body.th-color:not(.dark) #aiReply { background: var(--ac-wash); }
+  body.th-color:not(.dark) .card .card { background: var(--ac-wash); }
   body.th-color:not(.dark) .topbar, body.th-color:not(.dark) #nav { background: var(--bar); }
   body.th-color.dark { background: var(--dbg); }
   body.th-color.dark .card, body.th-color.dark .topbar, body.th-color.dark #menu, body.th-color.dark #sheet, body.th-color.dark .mood, body.th-color.dark .aibox textarea, body.th-color.dark .sbox, body.th-color.dark #nav, body.th-color.dark .chatrow, body.th-color.dark .convhead, body.th-color.dark .composer, body.th-color.dark .bub.them .btxt, body.th-color.dark .bl-row, body.th-color.dark #convMenu, body.th-color.dark #storyRail, body.th-color.dark .dangerbtn, body.th-color.dark #langMenu { background: var(--dsurf); }
@@ -566,6 +587,22 @@
 </div>
 
 <!-- Home -->
+<div id="aichat" class="screen">
+  <div class="aihd">
+    <button class="aiib" aria-label="Back" onclick="if (history.state && history.state.d) history.back(); else show('home')">←</button>
+    <b data-i18n="aiName"></b>
+    <button class="aiib" aria-label="New chat" onclick="aiNew()">✎</button>
+  </div>
+  <div id="aiLog"></div>
+  <div class="aifoot">
+    <div class="aipill">
+      <textarea id="aiText" rows="1" data-i18n-ph="aiPh" oninput="aiGrow()"></textarea>
+      <button id="aiBtn" aria-label="Send" onclick="aiSend()" disabled>➤</button>
+    </div>
+    <p class="note" data-i18n="aiNote"></p>
+  </div>
+</div>
+
 <div id="home" class="screen active">
   <div class="hero2">
     <div class="heroCard">
@@ -573,19 +610,10 @@
       <div class="ht">
         <b id="hello"></b>
         <p data-i18n="heroSub"></p>
-        <button class="heroBtn" onclick="toggleAi()"><span data-i18n="heroBtn"></span></button>
+        <button class="heroBtn" onclick="openAi()"><span data-i18n="heroBtn"></span></button>
       </div>
     </div>
     <button id="moodBtn" class="moodcard" aria-label="mood" onclick="document.getElementById('sheetBg').style.display='block'"><span class="ml" data-i18n="moodLbl"></span><span class="mi">🙂</span><span class="mt">⌄</span></button>
-  </div>
-  <div class="card" id="aiWrap" style="display:none">
-    <b data-i18n="aiTitle"></b>
-    <div class="aibox" style="margin-top:8px">
-      <textarea id="aiText" data-i18n-ph="aiPh"></textarea>
-      <button class="send" onclick="aiSend()">➤</button>
-    </div>
-    <div class="card" id="aiReply"></div>
-    <p class="note" data-i18n="aiNote"></p>
   </div>
   <div class="sec"><i></i><b data-i18n="storiesT"></b><button class="seeall" id="maxBtn" aria-label="full screen" onclick="toggleFull()"><svg viewBox="0 0 24 24" class="ico"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div class="homewrap">
@@ -1050,7 +1078,7 @@ var T = {
     navHome: 'Home', navChat: 'Chat', chatDemoNote: 'Demo chats. Chatting with real users will work after login is added.', typeMsg: 'Type a message...', sayHi: 'Say hi 👋',
     hello: 'Hey there! 👋', helloName: 'Hey {n}! 👋',
     aiTitle: '🤖 Ask AI or write your problem',
-    aiPh: 'Type your question or what is on your mind...',
+    aiPh: 'Ask anything...',
     aiNote: 'What you write stays private. If you feel very sad or anxious, talk to someone close to you. Tele-MANAS helpline: 14416.',
     feelToday: 'How are you feeling today?', other: 'More', back: '← Back',
     feedFor: '{m} feed', feedYour: 'Your feed', feedSub: 'Picked for your mood',
@@ -1070,7 +1098,7 @@ var T = {
     about1: 'My App, an app that adapts to your mood. Version 0.3 (test)',
     editProfile: 'Edit profile', navProfile: 'Profile', moodLbl: 'Your mood', shareHint: 'Share a photo post...', commentsTitle: 'Comments', myStory: 'My story', addStory: 'Add story', menuSaved: '🔖 Saved posts', savedTitle: 'Saved posts', noSaved: 'You have not saved any posts.', storyTitle: 'New story', addPost: 'Add post', linkCopied: 'App link copied.', navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
     pickMood: 'Pick your mood',
-    aiReply: 'AI is not connected yet. We will connect it in the next step. You wrote: '
+    aiReply: 'Real AI is not connected yet, so I cannot answer this. If something feels heavy, please talk to someone close to you, or call Tele-MANAS on 14416.'
   },
   gu: {
     ageTitle: 'તમારી ઉંમર ચકાસો', ageText: 'આ એપ દરેક ઉંમરના લોકો વાપરી શકે છે. તમારી જન્મતારીખ લખો, જેથી તમને સાચા જૂથમાં મૂકી શકાય. અમે તે સાચવતા નથી, ફક્ત તમે 18+ છો કે 18 થી નાના તેટલું જ સાચવીએ છીએ. 18 થી નાના લોકો ફક્ત 18 થી નાના લોકો સાથે જ ચેટ કરી શકે છે, અને પુખ્ત ફક્ત પુખ્ત સાથે.', ageBtn: 'આગળ વધો', ageNo: 'માફ કરજો, આ એપ ફક્ત 13 વર્ષ કે તેથી વધુ ઉંમરના લોકો માટે છે.', block: '🚫 બ્લોક કરો', report: '🚩 રિપોર્ટ કરો', blockConfirm: 'આ વ્યક્તિને બ્લોક કરવી છે? તે તમને સંદેશ મોકલી શકશે નહીં. તમે તેને સંદેશ મોકલી શકશો અને ગમે ત્યારે અનબ્લોક કરી શકશો.', blockBar: 'તમે આ વ્યક્તિને બ્લોક કરી છે. તે તમને સંદેશ મોકલી શકશે નહીં. તમે તેને સંદેશ મોકલી શકો છો.', unblockOpt: '✅ અનબ્લોક કરો', blockedMsg: '', reportTitle: 'આ વ્યક્તિનો રિપોર્ટ કરો', rSpam: 'સ્પામ', rAbuse: 'ગાળો કે હેરાનગતિ', rFake: 'નકલી એકાઉન્ટ', rInapp: 'અયોગ્ય સામગ્રી', rOther: 'અન્ય', rInclude: 'રિપોર્ટ સાથે છેલ્લા સંદેશ મોકલો', submit: 'મોકલો', cancel: 'રદ કરો', reportThanks: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', alsoBlock: 'આ વ્યક્તિને બ્લોક પણ કરવી છે?', blockedUsers: '🚫 બ્લોક કરેલા લોકો', noBlocked: 'તમે કોઈને બ્લોક કર્યા નથી.', unblock: 'અનબ્લોક', sendFail: 'સંદેશ મોકલી શકાયો નહીં.', pickReason: 'કૃપા કરીને કારણ પસંદ કરો.', badDate: 'કૃપા કરીને સાચી જન્મતારીખ લખો.',
@@ -1081,7 +1109,7 @@ var T = {
     navHome: 'હોમ', navChat: 'ચેટ', chatDemoNote: 'આ ડેમો ચેટ છે. લૉગિન ઉમેર્યા પછી સાચા યુઝર્સ સાથે વાત થઈ શકશે.', typeMsg: 'સંદેશ લખો...', sayHi: 'હાય કહો 👋',
     hello: 'નમસ્તે! 👋', helloName: 'નમસ્તે {n}! 👋',
     aiTitle: '🤖 AI ને પૂછો અથવા તમારી સમસ્યા લખો',
-    aiPh: 'પ્રશ્ન કે મનની સમસ્યા અહીં સીધી લખો...',
+    aiPh: 'કંઈ પણ પૂછો...',
     aiNote: 'તમારું લખાણ ખાનગી રહેશે. ખૂબ દુઃખ કે ચિંતા થતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો. Tele-MANAS હેલ્પલાઇન: 14416.',
     feelToday: 'આજે તમને કેવું લાગે છે?', other: 'અન્ય', back: '← પાછા',
     feedFor: '{m} માટે ફીડ', feedYour: 'તમારી ફીડ', feedSub: 'તમારા મૂડ પ્રમાણે પસંદ કરેલું',
@@ -1101,7 +1129,7 @@ var T = {
     about1: 'My App, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.3 (ટેસ્ટ)',
     editProfile: 'પ્રોફાઇલ બદલો', navProfile: 'પ્રોફાઇલ', moodLbl: 'તમારો મૂડ', shareHint: 'ફોટો પોસ્ટ શેર કરો...', commentsTitle: 'કૉમેન્ટ', myStory: 'મારી સ્ટોરી', addStory: 'સ્ટોરી ઉમેરો', menuSaved: '🔖 સાચવેલી પોસ્ટ', savedTitle: 'સાચવેલી પોસ્ટ', noSaved: 'તમે કોઈ પોસ્ટ સાચવી નથી.', storyTitle: 'નવી સ્ટોરી', addPost: 'પોસ્ટ ઉમેરો', linkCopied: 'એપની લિંક કૉપી થઈ.', navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
     pickMood: 'તમારો મૂડ પસંદ કરો',
-    aiReply: 'AI જોડાણ હજી બાકી છે. આગળના પગલામાં આપણે તેને જોડીશું. તમે લખ્યું: '
+    aiReply: 'સાચું AI હજી જોડાયેલું નથી, એટલે હું આનો જવાબ આપી શકતો નથી. મન પર ભાર લાગતો હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો અથવા Tele-MANAS 14416 પર ફોન કરો.'
   },
   hi: {
     ageTitle: 'अपनी उम्र की पुष्टि करें', ageText: 'इस ऐप को हर उम्र के लोग इस्तेमाल कर सकते हैं। अपनी जन्मतिथि लिखें, ताकि आपको सही समूह में रखा जा सके। हम इसे सहेजते नहीं, सिर्फ़ यह सहेजते हैं कि आप 18+ हैं या 18 से कम। 18 से कम उम्र के लोग सिर्फ़ 18 से कम उम्र वालों से चैट कर सकते हैं, और वयस्क सिर्फ़ वयस्कों से।', ageBtn: 'आगे बढ़ें', ageNo: 'क्षमा करें, यह ऐप सिर्फ़ 13 वर्ष या उससे अधिक उम्र के लोगों के लिए है।', block: '🚫 ब्लॉक करें', report: '🚩 रिपोर्ट करें', blockConfirm: 'इस व्यक्ति को ब्लॉक करें? वह आपको संदेश नहीं भेज पाएगा। आप उसे संदेश भेज सकेंगे और कभी भी अनब्लॉक कर सकेंगे।', blockBar: 'आपने इस व्यक्ति को ब्लॉक किया है। वह आपको संदेश नहीं भेज सकता। आप उसे संदेश भेज सकते हैं।', unblockOpt: '✅ अनब्लॉक करें', blockedMsg: '', reportTitle: 'इस व्यक्ति की रिपोर्ट करें', rSpam: 'स्पैम', rAbuse: 'गाली-गलौज या परेशान करना', rFake: 'नकली अकाउंट', rInapp: 'अनुचित सामग्री', rOther: 'अन्य', rInclude: 'रिपोर्ट के साथ आख़िरी संदेश भेजें', submit: 'भेजें', cancel: 'रद्द करें', reportThanks: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', alsoBlock: 'क्या इस व्यक्ति को ब्लॉक भी करना है?', blockedUsers: '🚫 ब्लॉक किए गए लोग', noBlocked: 'आपने किसी को ब्लॉक नहीं किया है।', unblock: 'अनब्लॉक', sendFail: 'संदेश भेजा नहीं जा सका।', pickReason: 'कृपया कारण चुनें।', badDate: 'कृपया सही जन्मतिथि लिखें।',
@@ -1112,7 +1140,7 @@ var T = {
     navHome: 'होम', navChat: 'चैट', chatDemoNote: 'यह डेमो चैट है। लॉगिन जुड़ने के बाद असली यूज़र्स से बात हो सकेगी।', typeMsg: 'संदेश लिखें...', sayHi: 'हाय कहें 👋',
     hello: 'नमस्ते! 👋', helloName: 'नमस्ते {n}! 👋',
     aiTitle: '🤖 AI से पूछें या अपनी समस्या लिखें',
-    aiPh: 'अपना सवाल या मन की बात यहाँ सीधे लिखें...',
+    aiPh: 'कुछ भी पूछें...',
     aiNote: 'आपका लिखा हुआ निजी रहेगा। बहुत दुख या चिंता हो तो किसी करीबी से बात करें। Tele-MANAS हेल्पलाइन: 14416.',
     feelToday: 'आज आप कैसा महसूस कर रहे हैं?', other: 'और', back: '← वापस',
     feedFor: '{m} के लिए फ़ीड', feedYour: 'आपकी फ़ीड', feedSub: 'आपके मूड के अनुसार चुनी गई',
@@ -1132,7 +1160,7 @@ var T = {
     about1: 'My App, आपके मूड के अनुसार चलने वाला ऐप। वर्ज़न 0.3 (टेस्ट)',
     editProfile: 'प्रोफ़ाइल बदलें', navProfile: 'प्रोफ़ाइल', moodLbl: 'आपका मूड', shareHint: 'फ़ोटો पोस्ट शेयर करें...', commentsTitle: 'कमेंट', myStory: 'मेरी स्टोरी', addStory: 'स्टोरी जोड़ें', menuSaved: '🔖 सहेजी गई पोस्ट', savedTitle: 'सहेजी गई पोस्ट', noSaved: 'आपने कोई पोस्ट नहीं सहेजी।', storyTitle: 'नई स्टोरी', addPost: 'पोस्ट जोड़ें', linkCopied: 'ऐप का लिंक कॉपी हुआ।', navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
     pickMood: 'अपना मूड चुनें',
-    aiReply: 'AI अभी जुड़ा नहीं है। अगले चरण में हम इसे जोड़ेंगे। आपने लिखा: '
+    aiReply: 'असली AI अभी जुड़ा नहीं है, इसलिए मैं इसका जवाब नहीं दे सकता। मन भारी लगे तो किसी करीबी से बात करें या Tele-MANAS 14416 पर कॉल करें।'
   }
 };
 
@@ -1204,6 +1232,11 @@ function L() { var l = loadSettings().lang; return T[l] ? l : 'en'; }
 (function (x) { Object.keys(x).forEach(function (l) { 'addCap copyMsg delMe delAll delAllQ wasDeleted'.split(' ').forEach(function (n, i) { T[l][n] = x[l][i]; }); }); })({"en": ["Add a caption...", "Copy", "Delete for me", "Delete for everyone", "Delete this message for everyone?", "This message was deleted"], "gu": ["કૅપ્શન લખો...", "કૉપી કરો", "મારા માટે ડિલીટ", "બધા માટે ડિલીટ", "આ મેસેજ બધા માટે ડિલીટ કરવો છે?", "આ મેસેજ ડિલીટ કર્યો છે"], "hi": ["कैप्शन लिखें...", "कॉपी करें", "मेरे लिए हटाएँ", "सबके लिए हटाएँ", "यह मैसेज सबके लिए हटाएँ?", "यह मैसेज हटा दिया गया"]});
 T.en.msgPh = 'Message'; T.gu.msgPh = 'મેસેજ'; T.hi.msgPh = 'मैसेज';
 T.en.today = 'Today'; T.en.yesterday = 'Yesterday'; T.gu.today = 'આજે'; T.gu.yesterday = 'ગઈકાલે'; T.hi.today = 'आज'; T.hi.yesterday = 'कल';
+(function (x) { Object.keys(x).forEach(function (l) { 'aiName aiHi aiS1 aiS2 aiS3 aiS4'.split(' ').forEach(function (n, i) { T[l][n] = x[l][i]; }); }); })({
+  en: ['AI Chat', 'How can I help you today?', 'Help me study', 'Write a caption for my photo', 'Give me a new idea', 'I want to share a worry'],
+  gu: ['AI ચેટ', 'આજે હું તમને શી મદદ કરું?', 'ભણવામાં મદદ કરો', 'મારા ફોટા માટે કૅપ્શન લખો', 'કોઈ નવો વિચાર આપો', 'મારે મનની વાત કહેવી છે'],
+  hi: ['AI चैट', 'आज मैं आपकी क्या मदद करूँ?', 'पढ़ाई में मदद करें', 'मेरी फ़ोटो के लिए कैप्शन लिखें', 'कोई नया आइडिया दें', 'मुझे मन की बात कहनी है']
+});
 function t(k) { return T[L()][k]; }
 
 function loadHist() {
@@ -1252,6 +1285,7 @@ function show(id) {
   for (var i = 0; i < s.length; i++) s[i].classList.remove('active');
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('inconv', id === 'conv');
+  document.body.classList.toggle('inai', id === 'aichat');
   document.body.classList.toggle('onprofile', id === 'profile');
   document.body.classList.toggle('inreels', id === 'reels');
   document.body.classList.toggle('onhome', id === 'home');
@@ -1690,17 +1724,39 @@ function deleteAll() {
   try { localStorage.clear(); } catch (e) {}
   applyAll(); show('home');
 }
-function toggleAi() {
-  var w = document.getElementById('aiWrap'), open = w.style.display === 'none';
-  w.style.display = open ? 'block' : 'none';
-  if (open) document.getElementById('aiText').focus();
+/* ---- Full page AI chat (no real AI connected yet: it must say so, never invent answers) ---- */
+var aiMsgs = [];
+function openAi() { show('aichat'); aiDraw(); }
+function aiNew() { aiMsgs = []; document.getElementById('aiText').value = ''; aiGrow(); aiDraw(); }
+function aiGrow() {
+  var x = document.getElementById('aiText');
+  x.style.height = '40px'; x.style.height = Math.min(x.scrollHeight, 120) + 'px';
+  document.getElementById('aiBtn').disabled = !x.value.trim();
+}
+function aiEl(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function aiDraw() {
+  var log = document.getElementById('aiLog'); log.textContent = '';
+  if (!aiMsgs.length) {
+    var box = aiEl('div', 'aiempty'), img = aiEl('img'), chips = aiEl('div', 'aichips');
+    img.src = 'icons/robot.png'; img.alt = '';
+    ['aiS1', 'aiS2', 'aiS3', 'aiS4'].forEach(function (k) {
+      var c = aiEl('button', '', t(k)); c.onclick = function () { document.getElementById('aiText').value = t(k); aiSend(); }; chips.appendChild(c);
+    });
+    box.appendChild(img); box.appendChild(aiEl('h2', '', t('aiHi'))); box.appendChild(chips); log.appendChild(box);
+    return;
+  }
+  aiMsgs.forEach(function (m) {
+    if (m.me) { log.appendChild(aiEl('div', 'aime', m.text)); return; }
+    var row = aiEl('div', 'aibot'), img = aiEl('img'); img.src = 'icons/robot.png'; img.alt = '';
+    row.appendChild(img); row.appendChild(aiEl('div', '', t('aiReply'))); log.appendChild(row);
+  });
+  log.scrollTop = log.scrollHeight;
 }
 function aiSend() {
-  var v = document.getElementById('aiText').value.trim();
+  var x = document.getElementById('aiText'), v = x.value.trim();
   if (!v) return;
-  var r = document.getElementById('aiReply');
-  r.style.display = 'block';
-  r.textContent = t('aiReply') + v;
+  aiMsgs.push({ me: true, text: v }, { me: false });
+  x.value = ''; aiGrow(); aiDraw();
 }
 
 applyAll();
