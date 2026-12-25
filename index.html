@@ -289,6 +289,7 @@
   .pfbh button { border: 0; background: none; color: var(--ac); font-weight: bold; font-size: 13px; cursor: pointer; }
   .pftabs { display: flex; gap: 6px; margin-bottom: 8px; }
   .pftabs button { flex: 1; min-width: 0; border: 1px solid var(--ac-line); border-radius: 16px; padding: 9px 2px; font-size: 13px; font-weight: bold; background: var(--ac-soft); color: var(--ac-ink); cursor: pointer; }
+  .pftabs #pfPlus { font-size: 26px; line-height: 1; padding: 4px 2px; }
   .pftabs button.on { background: var(--ac); color: #fff; }
   #pfGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
   #pfGrid button { position: relative; aspect-ratio: 1 / 1.05; border: 0; border-radius: 12px; background: #17123a center / cover no-repeat; color: #fff; cursor: pointer; overflow: hidden; padding: 0; }
@@ -1036,7 +1037,7 @@
     <div class="pftabs">
       <button type="button" data-tab="posts" onclick="fbPfTab('posts')">🖼️ <span data-i18n="tabPosts"></span></button>
       <button type="button" data-tab="reels" onclick="fbPfTab('reels')">🎬 <span data-i18n="tabReels"></span></button>
-      <button type="button" data-tab="ideas" onclick="fbPfTab('ideas')">💡 <span data-i18n="tabIdeas"></span></button>
+      <button type="button" id="pfPlus" aria-label="new post" onclick="fbNewPostOpen()">+</button>
     </div>
     <div id="pfGrid"></div>
     <div id="pfPosts" style="display:none"></div>
@@ -2525,6 +2526,7 @@ async function openProfile(uid) {
   $('pfOther').style.display = own ? 'none' : 'block';
   $('pfChange').style.display = own ? '' : 'none';
   $('pfNew').style.display = own ? 'block' : 'none';
+  $('pfPlus').style.display = own ? '' : 'none';
   if (own) { $('pfName').value = name; $('pfBio').value = (u && u.bio) || ''; }
   else { $('pfChat').onclick = function () { openChat(uid, name); }; }
   const run = ++PF.run;
