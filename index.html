@@ -122,6 +122,7 @@
   .sec { display: flex; align-items: center; gap: 8px; margin: 16px 0 10px; }
   .allgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .xsearch { display: flex; align-items: center; gap: 10px; background: var(--ac-field); border-radius: 16px; padding: 13px 14px; color: #8a86a8; cursor: pointer; margin: 6px 0 14px; }
+  .exsbox { cursor: text; margin-top: 12px; } .exsbox input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: inherit; font: inherit; font-size: 16px; }
   .xsearch span { flex: 1; font-size: 15px; } .xsearch .ico { width: 22px; height: 22px; } .xsearch .fl { color: var(--ac); }
   .xgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .xt { border: 0; border-radius: 22px; padding: 14px 6px; color: var(--ac-head); display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,.14); }
@@ -763,6 +764,8 @@
   <div id="exL" style="display:none"><div class="card" style="text-align:center;padding:30px 16px"><div style="font-size:54px">📡</div><b data-i18n="exLive"></b><p class="note" data-i18n="soon"></p></div></div>
   <div id="exH">
     <div class="xgrid"><button class="xt" id="xtL" style="background:linear-gradient(160deg,#ffe3e8,#fdd0da)" onclick="exTab('L')"><span class="xe"><svg viewBox="0 0 64 64" class="xi"><circle cx="32" cy="32" r="7" fill="#ff3b4e"/><path d="M20 20a17 17 0 000 24M44 20a17 17 0 010 24M12 12a29 29 0 000 40M52 12a29 29 0 010 40" stroke="#ff3b4e" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span><b data-i18n="exLive"></b></button><button class="xt" id="xtM" style="background:linear-gradient(160deg,#ece3ff,#d9cbff)" onclick="exTab('M')"><span class="xe"><svg viewBox="0 0 64 64" class="xi"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cff"/><stop offset="1" stop-color="#5a2de0"/></linearGradient></defs><path d="M24 8l30-6v40a10 10 0 11-6-9V16l-18 4v30a10 10 0 11-6-9z" fill="url(#gm)"/></svg></span><b data-i18n="exMusic"></b></button><button class="xt" id="xtG" style="background:linear-gradient(160deg,#dcf7ec,#c3efdd)" onclick="exTab('G')"><span class="xe"><svg viewBox="0 0 64 64" class="xi"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cd137"/><stop offset="1" stop-color="#1e9d2e"/></linearGradient></defs><path d="M16 18h32c8 0 12 8 14 20 1 8-3 12-8 10-4-1-6-6-10-6H20c-4 0-6 5-10 6-5 2-9-2-8-10 2-12 6-20 14-20z" fill="url(#gg)"/><path d="M18 28v10M13 33h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="43" cy="29" r="2.5" fill="#fff"/><circle cx="49" cy="34" r="2.5" fill="#fff"/><circle cx="43" cy="39" r="2.5" fill="#fff"/><circle cx="37" cy="34" r="2.5" fill="#fff"/></svg></span><b data-i18n="exGames"></b></button></div>
+    <label class="xsearch exsbox"><span style="flex:none">🔎</span><input type="search" id="exQ" data-i18n-ph="exSearch" oninput="exFind()" autocomplete="off"></label>
+    <div id="exRes"></div>
   </div>
   <div id="exV">
     <p class="note" data-i18n="vidDemo" style="margin-bottom:10px"></p>
@@ -1246,6 +1249,9 @@ T.en.today = 'Today'; T.en.yesterday = 'Yesterday'; T.gu.today = 'આજે'; T.
   gu: ['🔔 નોટિફિકેશન ચાલુ કરો', '🔔 નોટિફિકેશન ચાલુ છે', '🔕 નોટિફિકેશન બંધ છે. બ્રાઉઝર સેટિંગ્સમાં મંજૂરી આપો', 'ઍપ પાછળ ચાલુ હોય ત્યારે કામ કરે છે, સાવ બંધ કર્યા પછી નહીં.'],
   hi: ['🔔 नोटिफ़िकेशन चालू करें', '🔔 नोटिफ़िकेशन चालू हैं', '🔕 नोटिफ़िकेशन बंद हैं। ब्राउज़र सेटिंग में अनुमति दें', 'ऐप पीछे चालू हो तब काम करता है, पूरी तरह बंद करने पर नहीं।']
 });
+T.en.exSearch = 'Search games, music, videos'; T.en.exNone = 'Nothing found';
+T.gu.exSearch = 'ગેમ, સંગીત, વીડિયો શોધો'; T.gu.exNone = 'કંઈ મળ્યું નહીં';
+T.hi.exSearch = 'गेम, संगीत, वीडियो खोजें'; T.hi.exNone = 'कुछ नहीं मिला';
 function t(k) { return T[L()][k]; }
 
 function loadHist() {
@@ -3156,8 +3162,32 @@ window.fbRender();
 <script>
 /* ---- Explore: tabs, games, relaxing sounds (all offline, no copyright) ---- */
 var curEx = 'V';
+/* Search on the Explore page: games, sounds and videos by name (any app language) */
+function exFind() {
+  var q = gEl('exQ').value.trim().toLowerCase(), res = gEl('exRes');
+  res.textContent = '';
+  gEl('exV').style.display = q ? 'none' : 'block';
+  if (!q) return;
+  var add = function (label, go) {
+    var d = document.createElement('div'); d.className = 'card'; d.style.cursor = 'pointer'; d.textContent = label; d.onclick = go; res.appendChild(d);
+  };
+  var has = function (k) { return Object.keys(T).some(function (l) { return String(T[l][k]).toLowerCase().indexOf(q) >= 0; }); };
+  [['ttt', 'gTtt', '❌⭕'], ['mem', 'gMem', '🧠'], ['g2048', 'g2048', '🔢']].forEach(function (g) {
+    if (has(g[1]) || has('exGames')) add(g[2] + ' ' + t(g[1]), function () { exTab('G'); gOpen(g[0]); });
+  });
+  [['rain', 'mRain'], ['waves', 'mWaves'], ['pad', 'mPad'], ['focus', 'mFocus']].forEach(function (m) {
+    if (has(m[1]) || has('exMusic')) add('🎵 ' + t(m[1]), function () { exTab('M'); if (AU.playing !== m[0]) musicPlay(m[0]); });
+  });
+  if (has('exLive')) add('📡 ' + t('exLive'), function () { exTab('L'); });
+  for (var i = 0, n = 0; i < 200 && n < 10; i++) {
+    var v = makeVid(i);
+    if (v.title.toLowerCase().indexOf(q) >= 0) { n++; (function (idx, title) { add('▶️ ' + title, function () { openVideo(idx); }); })(i, v.title); }
+  }
+  if (!res.children.length) add(t('exNone'), null);
+}
 function exTab(x) {
   if (x === 'H') x = 'V';
+  gEl('exQ').value = ''; gEl('exRes').textContent = '';
   curEx = x;
   ['V', 'M', 'G', 'L'].forEach(function (k) { document.getElementById('ex' + k).style.display = k === x ? 'block' : 'none'; });
   document.getElementById('exH').style.display = x === 'V' ? 'block' : 'none';
