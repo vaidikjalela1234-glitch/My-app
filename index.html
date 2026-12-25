@@ -3389,5 +3389,49 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
 </script>
+<script>
+/* ---- Phone back button: go back one step instead of leaving the app ---- */
+(function () {
+  var screens = ['home'], realShow = window.show;
+  window.show = function (id) {
+    var i = screens.lastIndexOf(id);
+    if (i >= 0) screens.length = i + 1; else screens.push(id);
+    realShow(id);
+  };
+  var $id = function (x) { return document.getElementById(x); };
+  var open = function (x) { var e = $id(x); return !!e && getComputedStyle(e).display !== 'none'; };
+  var hide = function (x) { return function () { $id(x).style.display = 'none'; }; };
+  /* things that open on top of a screen, the topmost first */
+  var layers = [
+    ['imgView', hide('imgView')], ['preview', function () { window.fbPrevClose(); }], ['delBg', hide('delBg')], ['repBg', hide('repBg')], ['sheetBg', hide('sheetBg')],
+    ['svCom', function () { window.fbComClose(); }], ['storyView', function () { window.fbStoryClose(); }],
+    ['menu', hide('menu')], ['langMenu', hide('langMenu')], ['convMenu', hide('convMenu')], ['attSheet', hide('attSheet')], ['emoBox', hide('emoBox')]
+  ];
+  function shown() {
+    return layers.filter(function (l) { return open(l[0]) && ((l[0] !== 'svCom' && l[0] !== 'attSheet' && l[0] !== 'emoBox' && l[0] !== 'convMenu') || open(l[0] === 'svCom' ? 'storyView' : 'conv')); });
+  }
+  function inGame() { return document.body.classList.contains('ingame'); }
+  function inSub() { return $id('videos').classList.contains('active') && curEx !== 'V'; }
+  function depth() { return (history.state && history.state.d) || 0; }
+  /* keep one history entry for every step we can go back */
+  function sync() {
+    var want = screens.length - 1 + shown().length + (inGame() ? 1 : 0) + (inSub() ? 1 : 0);
+    for (var d = depth(); d < want; ) history.pushState({ d: ++d }, '');
+  }
+  ['click', 'change', 'contextmenu', 'touchend'].forEach(function (ev) {
+    document.addEventListener(ev, function () { setTimeout(sync, 0); }, true);
+  });
+  window.addEventListener('popstate', function () {
+    if ($id('callScr') && open('callScr')) { history.pushState({ d: depth() + 1 }, ''); return; }   /* back never cuts a call */
+    var top = shown()[0];
+    if (top) top[1]();
+    else if (inGame()) gClose();
+    else if (inSub()) exTab('V');
+    else if (screens.length > 1) { screens.pop(); realShow(screens[screens.length - 1]); }
+    else { if (depth() >= 0) history.back(); return; }   /* already on the first page: leave as usual */
+    setTimeout(sync, 0);
+  });
+})();
+</script>
 </body>
 </html>
