@@ -1861,6 +1861,8 @@ Object.assign(T.en, { authLogin: 'Log in', authCreate: 'Create account', authToN
 Object.assign(T.gu, { authLogin: 'લોગિન', authCreate: 'એકાઉન્ટ બનાવો', authToNew: 'નવા છો? એકાઉન્ટ બનાવો', authToLogin: 'એકાઉન્ટ છે? લોગિન કરો', authName: 'યુઝરનેમ (તમારું નામ)', authPass: 'પાસવર્ડ (ઓછામાં ઓછા 6 અક્ષર)', authShow: 'પાસવર્ડ બતાવો', authKeep: 'પાસવર્ડ યાદ રાખજો. ભૂલી જશો તો પાછો નહીં મળે.', authFill: 'બધાં ખાનાં ભરો.', authShort: 'પાસવર્ડ ઓછામાં ઓછા 6 અક્ષરનો રાખો.', authWrong: 'નેકનેમ કે પાસવર્ડ ખોટો છે.', authOff: 'પાસવર્ડ લોગિન હજી ચાલુ કર્યું નથી.', authWait: 'ઘણા પ્રયત્ન થયા. થોડી વાર રાહ જુઓ.', authSetPass: 'નેકનેમ + પાસવર્ડથી લોગિન', authSetBtn: 'પાસવર્ડ મૂકો', authAsk: 'નવો પાસવર્ડ (ઓછામાં ઓછા 6 અક્ષર):', authDone: 'થઈ ગયું. હવે કોઈ પણ ફોનમાં નેકનેમ અને આ પાસવર્ડથી લોગિન કરી શકશો.', authLocked: 'આ નેકનેમ તમારું લોગિન ID છે, એટલે બદલી શકાશે નહીં.', authRelog: 'લોગઆઉટ કરી Google થી ફરી સાઇન ઇન કરો, પછી પાસવર્ડ મૂકો.' });
 Object.assign(T.hi, { authLogin: 'लॉगिन', authCreate: 'अकाउंट बनाएँ', authToNew: 'नए हैं? अकाउंट बनाएँ', authToLogin: 'अकाउंट है? लॉगिन करें', authName: 'यूज़रनेम (आपका नाम)', authPass: 'पासवर्ड (कम से कम 6 अक्षर)', authShow: 'पासवर्ड दिखाएँ', authKeep: 'पासवर्ड याद रखें। भूलने पर वापस नहीं मिलेगा।', authFill: 'सभी खाने भरें।', authShort: 'पासवर्ड कम से कम 6 अक्षर का रखें।', authWrong: 'निकनेम या पासवर्ड गलत है।', authOff: 'पासवर्ड लॉगिन अभी चालू नहीं है।', authWait: 'बहुत बार कोशिश हुई। थोड़ी देर रुकें।', authSetPass: 'निकनेम + पासवर्ड से लॉगिन', authSetBtn: 'पासवर्ड रखें', authAsk: 'नया पासवर्ड (कम से कम 6 अक्षर):', authDone: 'हो गया। अब किसी भी फोन में निकनेम और इस पासवर्ड से लॉगिन कर सकते हैं।', authLocked: 'यह निकनेम आपका लॉगिन ID है, इसलिए बदला नहीं जा सकता।', authRelog: 'लॉगआउट करके Google से फिर साइन इन करें, फिर पासवर्ड रखें।' });
 
+T.en.folBackT = 'Follows you'; T.gu.folBackT = 'તમને ફોલો કરે છે'; T.hi.folBackT = 'आपको फ़ॉलो करते हैं';
+
 applyAll();
 </script>
 
@@ -2678,21 +2680,54 @@ async function openFollowList(uid, tab) {
   const box = $('flBox'); box.innerHTML = ''; show('followlist');
   const list = tab === 'followers' ? await fList('target', uid, 'accepted') : tab === 'following' ? await fList('follower', uid, 'accepted') : await fList('target', uid, 'pending');
   if (FL.uid !== uid || FL.tab !== tab) return;
-  if (!list.length) { box.innerHTML = '<p class="note">' + esc(t('folNone')) + '</p>'; return; }
-  list.forEach(function (f) {
-    const other = tab === 'following' ? f.target : f.follower;
-    if (blocked[other]) return;
+  /* requests tab (the bell) also lists followers you have not followed back yet, like Instagram */
+  let extra = [];
+  if (own && tab === 'req') {
+    const x = await Promise.all([fList('target', uid, 'accepted'), fList('follower', uid, 'accepted'), fList('follower', uid, 'pending')]);
+    if (FL.uid !== uid || FL.tab !== tab) return;
+    const sent = {}; x[1].concat(x[2]).forEach(function (f) { sent[f.target] = 1; });
+    extra = x[0].filter(function (f) { return !sent[f.follower] && !blocked[f.follower]; });
+  }
+  const done = function () { openFollowList(uid, tab); updateBell(); };
+  const addRow = function (other) {
     const r = document.createElement('div'); r.className = 'frowp';
     r.innerHTML = '<div class="avatar"></div><div class="nm"></div>';
     const av = r.querySelector('.avatar'), nm = r.querySelector('.nm'); nm.textContent = 'User'; setAv(av, 'User', null);
     getUser(other).then(function (u) { if (uname(u)) nm.textContent = uname(u); setAv(av, uname(u) || 'User', u); });
     nm.onclick = function () { openUserPosts(other); };
-    const done = function () { openFollowList(uid, tab); updateBell(); };
-    if (own && tab === 'req') { r.appendChild(fbtn(t('reqAccept'), 'pri', function () { fAccept(other).then(done); })); r.appendChild(fbtn(t('reqDecline'), '', function () { fDrop(other, me.uid).then(done); })); }
-    else if (own && tab === 'followers') r.appendChild(fbtn(t('folRemove'), '', function () { if (confirm(t('folRemQ'))) fDrop(other, me.uid).then(done); }));
-    else if (own && tab === 'following') r.appendChild(fbtn(t('folIng'), '', function () { if (confirm(t('folUnQ'))) fDrop(me.uid, other).then(done); }));
     box.appendChild(r);
+    return r;
+  };
+  /* Follow back / Requested / Following button for one row */
+  const backBtn = function (r, other) { const h = document.createElement('span'); r.appendChild(h); findFollowBtn(other, h); };
+  list.forEach(function (f) {
+    const other = tab === 'following' ? f.target : f.follower;
+    if (blocked[other]) return;
+    const r = addRow(other);
+    if (own && tab === 'req') {
+      const yes = fbtn(t('reqAccept'), 'pri', function () {
+        yes.disabled = true;
+        fAccept(other).then(async function () {
+          if (await fGet(other, me.uid) !== 'accepted') { yes.disabled = false; return; }
+          yes.remove(); no.remove(); backBtn(r, other); updateBell();
+        });
+      });
+      const no = fbtn(t('reqDecline'), '', function () { fDrop(other, me.uid).then(done); });
+      r.appendChild(yes); r.appendChild(no);
+    }
+    else if (own && tab === 'followers') {
+      backBtn(r, other);
+      const rm = fbtn('✕', '', function () { if (confirm(t('folRemQ'))) fDrop(other, me.uid).then(done); });
+      rm.setAttribute('aria-label', t('folRemove')); r.appendChild(rm);
+    }
+    else if (own && tab === 'following') r.appendChild(fbtn(t('folIng'), '', function () { if (confirm(t('folUnQ'))) fDrop(me.uid, other).then(done); }));
+    else if (other !== me.uid) backBtn(r, other);
   });
+  if (extra.length) {
+    const h = document.createElement('p'); h.className = 'note'; h.textContent = t('folBackT'); box.appendChild(h);
+    extra.forEach(function (f) { backBtn(addRow(f.follower), f.follower); });
+  }
+  if (!box.children.length) box.innerHTML = '<p class="note">' + esc(t('folNone')) + '</p>';
 }
 window.openUserPosts = openUserPosts;
 window.fbAllStories = function () {
