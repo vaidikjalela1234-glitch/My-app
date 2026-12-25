@@ -559,6 +559,13 @@
   body.th-motion:not(.dark) p.sub, body.th-motion:not(.dark) .note, body.th-motion:not(.dark) #nav button { color: #3d376b; }
   body.th-motion:not(.dark) #nav button.on { color: var(--ac); }
   body.th-motion.dark h1, body.th-motion.dark h2, body.th-motion.dark p.sub, body.th-motion.dark .sec b, body.th-motion.dark .back, body.th-motion.dark .note { text-shadow: 0 0 6px #000; }
+  #authBg { position: fixed; inset: 0; z-index: 100; overflow-y: auto; display: flex; padding: 20px; background: linear-gradient(160deg, #17123a, #4b2a86); }
+  #authBg.off { display: none; }
+  .authBox { width: 100%; max-width: 360px; margin: auto; background: #fff; }
+  body.dark .authBox { background: #231f33; }
+  .authBox h1 { text-align: center; margin: 4px 0 12px; }
+  .authBox .sbox { margin-top: 8px; }
+  .authLink { display: block; width: 100%; margin-top: 12px; border: 0; background: none; color: var(--ac); font-size: 15px; font-weight: bold; cursor: pointer; }
 </style>
 </head>
 <body class="onhome">
@@ -723,6 +730,7 @@
   <button type="button" class="btn m3done" onclick="show('home')">✓ <span data-i18n="doneT"></span></button>
   <div class="card">
     <div class="row"><span id="acctTxt"></span><button class="chip" id="acctBtn" onclick="fbToggleAuth()"></button></div>
+    <div class="row" id="setPassRow" style="display:none"><span data-i18n="authSetPass"></span><button class="chip" data-i18n="authSetBtn" onclick="fbSetPassword()"></button></div>
     <div class="row"><span data-i18n="name"></span><input type="text" id="setName" data-i18n-ph="namePh" oninput="saveSettings()"></div>
     <div class="row"><span data-i18n="notif"></span><input type="checkbox" id="setNotif" onchange="saveSettings()"></div>
     <div class="row"><span data-i18n="saveHist"></span><input type="checkbox" id="setSaveHist" onchange="saveSettings()"></div>
@@ -1064,6 +1072,37 @@
   <h1 data-i18n="blockedUsers"></h1>
   <div id="blockedList"></div>
 </div>
+
+<!-- Login / new account: shown until someone is signed in -->
+<div id="authBg">
+  <form class="card authBox" novalidate onsubmit="event.preventDefault(); if (window.fbAuthSubmit) fbAuthSubmit()">
+    <h1 id="authTitle" data-i18n="authLogin">Log in</h1>
+    <input type="text" id="auNick" class="sbox" maxlength="21" autocapitalize="off" autocomplete="username" spellcheck="false" data-i18n-ph="nickLbl" oninput="nickClean(this)">
+    <input type="text" id="auName" class="sbox" maxlength="40" autocomplete="name" data-i18n-ph="authName" style="display:none">
+    <input type="password" id="auPass" class="sbox" autocomplete="current-password" data-i18n-ph="authPass">
+    <label class="note" style="display:block;margin-top:8px"><input type="checkbox" onchange="document.getElementById('auPass').type = this.checked ? 'text' : 'password'"> <span data-i18n="authShow"></span></label>
+    <p class="note" id="authHint" data-i18n="authKeep" style="display:none"></p>
+    <div class="note" id="authMsg" role="alert" style="min-height:20px;color:#c0264b"></div>
+    <button type="submit" class="btn" id="authBtn" data-i18n="authLogin">Log in</button>
+    <button type="button" class="authLink" id="authSwitch" data-i18n="authToNew" onclick="authMode()">Create new account</button>
+    <button type="button" class="btn" style="background:var(--ac-soft);color:var(--ac-ink)" data-i18n="signIn" onclick="if (window.fbToggleAuth) fbToggleAuth()"></button>
+  </form>
+</div>
+<script>
+var authNew = false;
+function authMode() {
+  authNew = !authNew;
+  var g = function (i) { return document.getElementById(i); };
+  g('auName').style.display = g('authHint').style.display = authNew ? 'block' : 'none';
+  g('auPass').autocomplete = authNew ? 'new-password' : 'current-password';
+  [['authTitle', authNew ? 'authCreate' : 'authLogin'], ['authBtn', authNew ? 'authCreate' : 'authLogin'], ['authSwitch', authNew ? 'authToLogin' : 'authToNew']].forEach(function (x) {
+    g(x[0]).setAttribute('data-i18n', x[1]); g(x[0]).textContent = t(x[1]);
+  });
+  g('authMsg').textContent = '';
+}
+/* someone already signed in on this phone: do not flash the login page */
+try { if (localStorage.getItem('signedIn')) document.getElementById('authBg').classList.add('off'); } catch (e) {}
+</script>
 
 <!-- Choose a unique nickname -->
 <div id="nickBg">
@@ -1817,12 +1856,16 @@ function aiSend() {
   x.value = ''; aiGrow(); aiDraw();
 }
 
+Object.assign(T.en, { authLogin: 'Log in', authCreate: 'Create account', authToNew: 'New here? Create account', authToLogin: 'Already have an account? Log in', authName: 'Username (your name)', authPass: 'Password (at least 6 characters)', authShow: 'Show password', authKeep: 'Remember your password. It cannot be recovered if you forget it.', authFill: 'Please fill in every box.', authShort: 'Password needs at least 6 characters.', authWrong: 'Wrong nickname or password.', authOff: 'Password login is not switched on yet.', authWait: 'Too many tries. Please wait a while.', authSetPass: 'Login with nickname + password', authSetBtn: 'Set password', authAsk: 'New password (at least 6 characters):', authDone: 'Done. You can now log in on any phone with your nickname and this password.', authLocked: 'This nickname is your login ID, so it cannot be changed.', authRelog: 'Please log out, sign in with Google again, then set the password.' });
+Object.assign(T.gu, { authLogin: 'લોગિન', authCreate: 'એકાઉન્ટ બનાવો', authToNew: 'નવા છો? એકાઉન્ટ બનાવો', authToLogin: 'એકાઉન્ટ છે? લોગિન કરો', authName: 'યુઝરનેમ (તમારું નામ)', authPass: 'પાસવર્ડ (ઓછામાં ઓછા 6 અક્ષર)', authShow: 'પાસવર્ડ બતાવો', authKeep: 'પાસવર્ડ યાદ રાખજો. ભૂલી જશો તો પાછો નહીં મળે.', authFill: 'બધાં ખાનાં ભરો.', authShort: 'પાસવર્ડ ઓછામાં ઓછા 6 અક્ષરનો રાખો.', authWrong: 'નેકનેમ કે પાસવર્ડ ખોટો છે.', authOff: 'પાસવર્ડ લોગિન હજી ચાલુ કર્યું નથી.', authWait: 'ઘણા પ્રયત્ન થયા. થોડી વાર રાહ જુઓ.', authSetPass: 'નેકનેમ + પાસવર્ડથી લોગિન', authSetBtn: 'પાસવર્ડ મૂકો', authAsk: 'નવો પાસવર્ડ (ઓછામાં ઓછા 6 અક્ષર):', authDone: 'થઈ ગયું. હવે કોઈ પણ ફોનમાં નેકનેમ અને આ પાસવર્ડથી લોગિન કરી શકશો.', authLocked: 'આ નેકનેમ તમારું લોગિન ID છે, એટલે બદલી શકાશે નહીં.', authRelog: 'લોગઆઉટ કરી Google થી ફરી સાઇન ઇન કરો, પછી પાસવર્ડ મૂકો.' });
+Object.assign(T.hi, { authLogin: 'लॉगिन', authCreate: 'अकाउंट बनाएँ', authToNew: 'नए हैं? अकाउंट बनाएँ', authToLogin: 'अकाउंट है? लॉगिन करें', authName: 'यूज़रनेम (आपका नाम)', authPass: 'पासवर्ड (कम से कम 6 अक्षर)', authShow: 'पासवर्ड दिखाएँ', authKeep: 'पासवर्ड याद रखें। भूलने पर वापस नहीं मिलेगा।', authFill: 'सभी खाने भरें।', authShort: 'पासवर्ड कम से कम 6 अक्षर का रखें।', authWrong: 'निकनेम या पासवर्ड गलत है।', authOff: 'पासवर्ड लॉगिन अभी चालू नहीं है।', authWait: 'बहुत बार कोशिश हुई। थोड़ी देर रुकें।', authSetPass: 'निकनेम + पासवर्ड से लॉगिन', authSetBtn: 'पासवर्ड रखें', authAsk: 'नया पासवर्ड (कम से कम 6 अक्षर):', authDone: 'हो गया। अब किसी भी फोन में निकनेम और इस पासवर्ड से लॉगिन कर सकते हैं।', authLocked: 'यह निकनेम आपका लॉगिन ID है, इसलिए बदला नहीं जा सकता।', authRelog: 'लॉगआउट करके Google से फिर साइन इन करें, फिर पासवर्ड रखें।' });
+
 applyAll();
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, deleteUser, EmailAuthProvider, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, arrayUnion, arrayRemove, collection, query, where, orderBy, limit, getDocs, onSnapshot, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1866,7 +1909,73 @@ window.fbToggleAuth = async function () {
   catch (e) { alert(t('signErr') + ' (' + (e.code || e.message) + ')'); }
 };
 
+/* Firebase needs an email, so each nickname gets a made-up address that is never shown or mailed */
+const NICK_DOMAIN = '@users.my-app-e9a18.firebaseapp.com';
+const nickEmail = (n) => n + NICK_DOMAIN;
+const hasPassword = () => !!me && me.providerData.some(function (p) { return p.providerId === 'password'; });
+let signingUp = false;
+function authError(e) {
+  const c = e.code || '';
+  return c === 'auth/email-already-in-use' ? t('nickTaken')
+    : /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c) ? t('authWrong')
+    : c === 'auth/operation-not-allowed' ? t('authOff')
+    : c === 'auth/weak-password' ? t('authShort')
+    : c === 'auth/too-many-requests' ? t('authWait')
+    : c === 'auth/network-request-failed' ? t('nickNet')
+    : t('signErr') + ' (' + (c || e.message) + ')';
+}
+window.fbAuthSubmit = async function () {
+  nickClean($('auNick'));
+  const nick = $('auNick').value, pass = $('auPass').value, name = $('auName').value.trim().slice(0, 40), out = $('authMsg'), btn = $('authBtn');
+  const isNew = authNew;
+  if (!nick || !pass || (isNew && !name)) { out.textContent = t('authFill'); return; }
+  if (!NICK.test(nick)) { out.textContent = t('nickBad'); return; }
+  if (pass.length < 6) { out.textContent = t('authShort'); return; }
+  if (btn.disabled) return;
+  btn.disabled = true; out.textContent = '…';
+  try {
+    if (!isNew) await signInWithEmailAndPassword(auth, nickEmail(nick), pass);
+    else {
+      signingUp = true;
+      const u = (await createUserWithEmailAndPassword(auth, nickEmail(nick), pass)).user;
+      await updateProfile(u, { displayName: name });
+      await setDoc(doc(db, 'users', u.uid), { uid: u.uid, name: name, nameLower: name.toLowerCase(), photo: '' }, { merge: true });
+      const err = await claimNick(nick);
+      if (err === 'nickTaken') {   /* held by an older Google account */
+        await deleteDoc(doc(db, 'users', u.uid)); await deleteUser(u);
+        signingUp = false; out.textContent = t(err); btn.disabled = false; return;
+      }
+      if (err) await setDoc(doc(db, 'users', u.uid), { username: nick }, { merge: true }).catch(function () {});
+      signingUp = false; loadMe(u);
+    }
+    out.textContent = '';
+  } catch (e) {
+    console.log(e); out.textContent = authError(e);
+    if (signingUp) { signingUp = false; if (auth.currentUser) loadMe(auth.currentUser); }
+  }
+  btn.disabled = false;
+};
+window.fbSetPassword = async function () {
+  if (!me || hasPassword()) return;
+  if (!myProfile.username) { askNick(); return; }
+  const pass = prompt(t('authAsk'));
+  if (pass === null) return;
+  if (pass.length < 6) { alert(t('authShort')); return; }
+  try {
+    await linkWithCredential(me, EmailAuthProvider.credential(nickEmail(myProfile.username), pass));
+    window.fbRender(); alert(t('authDone'));
+  } catch (e) { console.log(e); alert(e.code === 'auth/requires-recent-login' ? t('authRelog') : authError(e)); }
+};
+
 onAuthStateChanged(auth, function (u) {
+  $('authBg').classList.toggle('off', !!u);
+  try { if (u) localStorage.setItem('signedIn', '1'); else localStorage.removeItem('signedIn'); } catch (e) {}
+  if (u) { $('auPass').value = ''; if (!signingUp) $('authMsg').textContent = ''; }
+  if (u && signingUp) return;   /* fbAuthSubmit loads the profile once it is saved */
+  loadMe(u);
+});
+
+function loadMe(u) {
   me = u; adultOk = undefined; myAdult = false; myProfile = {};
   $('nickBg').style.display = 'none';
   if (u) {
@@ -1879,7 +1988,10 @@ onAuthStateChanged(auth, function (u) {
       myProfile = Object.assign({}, dd, base);
       myAdult = dd.adult === true;
       adultOk = !AGE_RULES || dd.ageOk === true || dd.adult === true;
-      window.fbRender(); askNick();
+      window.__myName = myName(); if (window.setHello) setHello();
+      window.fbRender();
+      /* sign-up was cut off before the nickname was saved: save the login nickname now */
+      if (!myProfile.username && hasPassword() && u.email.endsWith(NICK_DOMAIN)) claimNick(u.email.slice(0, -NICK_DOMAIN.length)); else askNick();
     }).catch(function () { /* offline: do not block; the server still checks */ });
     listenBlocked(); listenChats(); listenSaved();
   } else {
@@ -1887,13 +1999,16 @@ onAuthStateChanged(auth, function (u) {
     [unsubChats, unsubMsgs, unsubBlocked].forEach(function (f) { if (f) f(); });
     unsubChats = unsubMsgs = unsubBlocked = null;
     chats = []; blocked = {}; cur = null; serverMsgs = []; localMsgs = [];
+    window.__myName = ''; if (window.setHello) setHello();
+    if (window.show) show('home');
   }
   window.fbRender();
-});
+}
 
 window.fbRender = function () {
   const needAge = !!me && adultOk === false;
-  $('acctTxt').textContent = me ? t('signedAs') + ' ' + (me.displayName || '') : t('notSignedIn');
+  $('acctTxt').textContent = me ? t('signedAs') + ' ' + myName() : t('notSignedIn');
+  $('setPassRow').style.display = (me && !hasPassword()) ? '' : 'none';
   $('acctBtn').textContent = me ? t('signOut') : t('signIn');
   $('chatLogin').style.display = me ? 'none' : 'block';
   $('ageCard').style.display = needAge ? 'block' : 'none';
@@ -2166,6 +2281,7 @@ async function claimNick(n) {
   if (!NICK.test(n)) return 'nickBad';
   const old = myProfile.username || '';
   if (n === old) return '';
+  if (old && hasPassword()) return 'authLocked';
   try {
     const sn = await getDoc(doc(db, 'usernames', n));
     if (sn.exists() && sn.data().uid !== me.uid) return 'nickTaken';
