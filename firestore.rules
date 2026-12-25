@@ -13,9 +13,34 @@ service cloud.firestore {
       return members[0] == request.auth.uid ? members[1] : members[0];
     }
 
+    // a nickname may only change together with its usernames/ entry, and the old one is freed
+    function nickOk(uid) {
+      let old = resource == null ? '' : resource.data.get('username', '');
+      let nu = request.resource.data.get('username', '');
+      return nu == old
+             || (nu != ''
+                 && getAfter(/databases/$(database)/documents/usernames/$(nu)).data.uid == uid
+                 && (old == '' || !existsAfter(/databases/$(database)/documents/usernames/$(old))));
+    }
+
+    // unique nickname: one document per name, so two people can never hold the same one
+    match /usernames/{nick} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && nick.matches('[a-z0-9_][a-z0-9_.]{1,18}[a-z0-9_]')
+                    && !nick.matches('.*[.][.].*')
+                    && request.resource.data.keys().hasOnly(['uid'])
+                    && request.resource.data.uid == request.auth.uid
+                    && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username == nick;
+      allow delete: if request.auth != null
+                    && resource.data.uid == request.auth.uid
+                    && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('username', '') != nick;
+    }
+
     match /users/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid
+                    && nickOk(uid)
                     && request.resource.data.get('name', '').size() <= 60
                     && request.resource.data.get('bio', '').size() <= 300
                     && request.resource.data.get('photo', '').size() <= 1000
