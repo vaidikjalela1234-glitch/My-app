@@ -3433,5 +3433,16 @@ if ('serviceWorker' in navigator) {
   });
 })();
 </script>
+<script>
+/* ---- A tap anywhere outside an open menu only closes the menu ---- */
+window.addEventListener('click', function (ev) {
+  var menus = Array.prototype.slice.call(document.querySelectorAll('#menu, #langMenu, #convMenu, #attSheet, .pmenu')).filter(function (m) {
+    return getComputedStyle(m).display !== 'none' && m.getClientRects().length;
+  });
+  if (!menus.length || menus.some(function (m) { return m.contains(ev.target); })) return;
+  menus.forEach(function (m) { m.style.display = 'none'; });
+  ev.preventDefault(); ev.stopPropagation();
+}, true);
+</script>
 </body>
 </html>
