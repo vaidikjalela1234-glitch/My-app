@@ -1,3 +1,3 @@
-# My App
+# Linkai
 
 Mood-based social app (test version).
