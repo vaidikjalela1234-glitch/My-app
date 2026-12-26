@@ -735,6 +735,7 @@
   <div class="card">
     <div class="row"><span id="acctTxt"></span><button class="chip" id="acctBtn" onclick="fbToggleAuth()"></button></div>
     <div class="row" id="setPassRow" style="display:none"><span data-i18n="authSetPass"></span><button class="chip" data-i18n="authSetBtn" onclick="fbSetPassword()"></button></div>
+    <div class="row" id="adminRow" style="display:none"><span data-i18n="adTitle"></span><button class="chip" data-i18n="adOpen" onclick="fbAdmin()"></button></div>
     <div class="row"><span data-i18n="name"></span><input type="text" id="setName" data-i18n-ph="namePh" oninput="saveSettings()"></div>
     <div class="row"><span data-i18n="notif"></span><input type="checkbox" id="setNotif" onchange="saveSettings()"></div>
     <div class="row"><span data-i18n="saveHist"></span><input type="checkbox" id="setSaveHist" onchange="saveSettings()"></div>
@@ -992,6 +993,14 @@
   <button class="back" data-i18n="back" onclick="flBack()"></button>
   <div class="chips" id="flTabs"></div>
   <div id="flBox"></div>
+</div>
+
+<!-- Admin: only the app owner sees the way in; the Firestore rules do the real check -->
+<div id="admin" class="screen">
+  <button class="back" data-i18n="back" onclick="show('settings')"></button>
+  <h1 data-i18n="adTitle"></h1>
+  <div class="chips" id="adTabs"></div>
+  <div id="adBox"></div>
 </div>
 
 <!-- Find people to follow -->
@@ -1866,6 +1875,10 @@ Object.assign(T.hi, { authLogin: 'लॉगिन', authCreate: 'अकाउं
 
 T.en.folBackT = 'Follows you'; T.gu.folBackT = 'તમને ફોલો કરે છે'; T.hi.folBackT = 'आपको फ़ॉलो करते हैं';
 
+Object.assign(T.en, { adTitle: 'Admin', adOpen: 'Open', adReports: 'Reports', adPosts: 'Posts', adStories: 'Stories', adNone: 'Nothing here.', adRules: 'Could not load. Publish the new firestore.rules in Firebase first.', adDel: 'Delete', adDelQ: 'Delete this for everyone? It cannot be undone.', adDone: 'Close report', adBy: 'Reported by', adAgainst: 'Against', adGone: 'This post is already removed.' });
+Object.assign(T.gu, { adTitle: 'એડમિન', adOpen: 'ખોલો', adReports: 'રિપોર્ટ', adPosts: 'પોસ્ટ', adStories: 'સ્ટોરી', adNone: 'અહીં કંઈ નથી.', adRules: 'લોડ ન થયું. પહેલાં Firebase માં નવી firestore.rules Publish કરો.', adDel: 'કાઢો', adDelQ: 'આ બધા માટે કાઢી નાખવું છે? પાછું નહીં આવે.', adDone: 'રિપોર્ટ બંધ કરો', adBy: 'રિપોર્ટ કરનાર', adAgainst: 'કોની સામે', adGone: 'આ પોસ્ટ પહેલેથી કાઢેલી છે.' });
+Object.assign(T.hi, { adTitle: 'एडमिन', adOpen: 'खोलें', adReports: 'रिपोर्ट', adPosts: 'पोस्ट', adStories: 'स्टोरी', adNone: 'यहाँ कुछ नहीं है।', adRules: 'लोड नहीं हुआ। पहले Firebase में नई firestore.rules Publish करें।', adDel: 'हटाएँ', adDelQ: 'इसे सबके लिए हटाना है? वापस नहीं आएगा।', adDone: 'रिपोर्ट बंद करें', adBy: 'रिपोर्ट करने वाला', adAgainst: 'किसके खिलाफ़', adGone: 'यह पोस्ट पहले ही हटाई जा चुकी है।' });
+
 applyAll();
 </script>
 
@@ -2014,6 +2027,7 @@ function loadMe(u) {
 window.fbRender = function () {
   const needAge = !!me && adultOk === false;
   $('acctTxt').textContent = me ? t('signedAs') + ' ' + myName() : t('notSignedIn');
+  $('adminRow').style.display = (me && me.uid === ADMIN_UID) ? '' : 'none';
   $('setPassRow').style.display = (me && !hasPassword()) ? '' : 'none';
   $('acctBtn').textContent = me ? t('signOut') : t('signIn');
   $('chatLogin').style.display = me ? 'none' : 'block';
@@ -2733,6 +2747,63 @@ async function openFollowList(uid, tab) {
   if (!box.children.length) box.innerHTML = '<p class="note">' + esc(t('folNone')) + '</p>';
 }
 window.openUserPosts = openUserPosts;
+
+/* ---- Admin: reports, and removing bad posts and stories ---- */
+const ADMIN_UID = 'FFShbHqxVXaZiuQlh64uy237eAh1';
+let adRun = 0;
+function adEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function adName(el, label, uid) {
+  el.textContent = label + ': …';
+  getUser(uid).then(function (u) { el.textContent = label + ': ' + (uname(u) || uid); });
+  el.style.cursor = 'pointer'; el.onclick = function () { openUserPosts(uid); };
+}
+/* one post or story with its delete button */
+function adItem(card, col, id, data) {
+  if (String(data.img || '').startsWith('data:image/')) { const im = adEl('img'); im.src = data.img; im.alt = ''; im.style.cssText = 'width:100%;border-radius:12px;margin:8px 0'; card.appendChild(im); }
+  if (data.caption) card.appendChild(adEl('p', '', data.caption));
+  const b = adEl('button', 'btn dangerbtn', t('adDel'));
+  b.onclick = async function () {
+    if (!confirm(t('adDelQ'))) return;
+    b.disabled = true;
+    try { await deleteDoc(doc(db, col, id)); feed = feed.filter(function (p) { return p.id !== id; }); stories = stories.filter(function (p) { return p.id !== id; }); feedUid = null; window.fbRender(); window.fbAdmin(); }
+    catch (e) { b.disabled = false; alert(t(e.code === 'permission-denied' ? 'adRules' : 'loadFail')); }
+  };
+  card.appendChild(b);
+}
+window.fbAdmin = async function (tab) {
+  if (!me || me.uid !== ADMIN_UID) return;
+  tab = tab || window.adTab || 'reports'; window.adTab = tab;
+  const run = ++adRun, tabs = $('adTabs'), box = $('adBox');
+  tabs.innerHTML = ''; box.innerHTML = ''; show('admin');
+  [['reports', 'adReports'], ['posts', 'adPosts'], ['stories', 'adStories']].forEach(function (x) {
+    const b = adEl('button', 'chip' + (x[0] === tab ? ' on' : ''), t(x[1])); b.onclick = function () { window.fbAdmin(x[0]); }; tabs.appendChild(b);
+  });
+  let docs;
+  try { docs = (await getDocs(query(collection(db, tab), orderBy('at', 'desc'), limit(50)))).docs; }
+  catch (e) { console.log(e); if (run === adRun) box.appendChild(adEl('p', 'note', t(e.code === 'permission-denied' ? 'adRules' : 'loadFail'))); return; }
+  if (run !== adRun) return;
+  if (!docs.length) { box.appendChild(adEl('p', 'note', t('adNone'))); return; }
+  docs.forEach(function (d) {
+    const o = d.data(), card = adEl('div', 'card'), who = adEl('b');
+    who.style.display = 'block'; card.appendChild(who); box.appendChild(card);
+    if (tab !== 'reports') { adName(who, t(tab === 'posts' ? 'adPosts' : 'adStories'), o.uid); adItem(card, tab, d.id, o); return; }
+    adName(who, t('adAgainst'), o.reportedUid);
+    const by = adEl('div', 'note'); card.appendChild(by); adName(by, t('adBy'), o.reporter);
+    card.appendChild(adEl('div', 'note', String(o.reason || '') + (o.at ? ' · ' + o.at.toDate().toLocaleString() : '')));
+    (o.messages || []).forEach(function (m) { card.appendChild(adEl('div', '', (m.by === 'reporter' ? t('adBy') : t('adAgainst')) + ': ' + m.text)); });
+    const item = adEl('div'); card.appendChild(item);
+    if (o.postId) (async function () {
+      for (const col of ['posts', 'stories']) {
+        const sn = await getDoc(doc(db, col, o.postId));
+        if (sn.exists()) { adItem(item, col, o.postId, sn.data()); return; }
+      }
+      item.appendChild(adEl('p', 'note', t('adGone')));
+    })().catch(function (e) { console.log(e); });
+    const close = adEl('button', 'btn', t('adDone'));
+    close.onclick = function () { deleteDoc(doc(db, 'reports', d.id)).then(function () { card.remove(); }).catch(function () { alert(t('adRules')); }); };
+    card.appendChild(close);
+  });
+};
 window.fbAllStories = function () {
   show('allstories'); const box = $('allList'); box.innerHTML = ''; const seen = {};
   stories.forEach(function (x) {

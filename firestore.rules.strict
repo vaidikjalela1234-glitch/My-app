@@ -10,6 +10,10 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(a)).data.get('adult', false)
           == get(/databases/$(database)/documents/users/$(b)).data.get('adult', false);
     }
+    // the app owner: may read reports and remove bad posts, stories and comments
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'FFShbHqxVXaZiuQlh64uy237eAh1';
+    }
     function isBlockedBy(owner, uid) {
       return exists(/databases/$(database)/documents/users/$(owner)/blocked/$(uid));
     }
@@ -87,7 +91,8 @@ service cloud.firestore {
                     && request.resource.data.reporter == request.auth.uid
                     && request.resource.data.reason is string
                     && request.resource.data.reason.size() <= 100;
-      allow read, update, delete: if false;
+      allow read, delete: if isAdmin();
+      allow update: if false;
     }
 
     match /chats/{chatId} {
@@ -220,7 +225,7 @@ service cloud.firestore {
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likedBy'])
                     && request.resource.data.get('likedBy', []).toSet().difference(resource.data.get('likedBy', []).toSet()).hasOnly([request.auth.uid])
                     && resource.data.get('likedBy', []).toSet().difference(request.resource.data.get('likedBy', []).toSet()).hasOnly([request.auth.uid]);
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
 
       match /comments/{cid} {
         allow read: if request.auth != null;
@@ -230,7 +235,7 @@ service cloud.firestore {
                       && request.resource.data.text.size() > 0
                       && request.resource.data.text.size() <= 500
                       && request.resource.data.at == request.time;
-        allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+        allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
       }
     }
 
@@ -249,7 +254,7 @@ service cloud.firestore {
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likedBy'])
                     && request.resource.data.get('likedBy', []).toSet().difference(resource.data.get('likedBy', []).toSet()).hasOnly([request.auth.uid])
                     && resource.data.get('likedBy', []).toSet().difference(request.resource.data.get('likedBy', []).toSet()).hasOnly([request.auth.uid]);
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
 
       match /comments/{cid} {
         allow read: if request.auth != null;
@@ -259,7 +264,7 @@ service cloud.firestore {
                       && request.resource.data.text.size() > 0
                       && request.resource.data.text.size() <= 500
                       && request.resource.data.at == request.time;
-        allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+        allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
       }
     }
   }
