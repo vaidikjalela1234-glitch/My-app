@@ -761,7 +761,7 @@
   <h1 data-i18n="menuPrivacy"></h1>
   <div class="card" data-i18n="priv1"></div>
   <div class="card" data-i18n="priv2"></div>
-  <p class="note" data-i18n="privNote"></p>
+  <p class="note"><a href="privacy.html" style="color:var(--ac)">Privacy Policy</a></p>
 </div>
 
 <!-- About -->
@@ -1099,6 +1099,7 @@
     <button type="submit" class="btn" id="authBtn" data-i18n="authLogin">Log in</button>
     <button type="button" class="authLink" id="authSwitch" data-i18n="authToNew" onclick="authMode()">Create new account</button>
     <button type="button" class="btn" style="background:var(--ac-soft);color:var(--ac-ink)" data-i18n="signIn" onclick="if (window.fbToggleAuth) fbToggleAuth()"></button>
+    <p class="note" style="text-align:center;margin-top:10px"><a href="privacy.html" style="color:var(--ac)">Privacy Policy</a></p>
   </form>
 </div>
 <script>
@@ -1175,13 +1176,13 @@ var T = {
     historySub: 'Your latest moods', none: 'Nothing yet', clearHist: 'Clear history',
     language: 'Language', name: 'Your name', namePh: 'Enter name', dark: 'Dark mode 🌙', apTitle: 'Appearance & theme', stPlain: 'Simple', stPlainS: 'Clean', stColor: 'Colourful', stColorS: 'Your colour', stMotion: '3D Motion', stMotionS: 'Moving waves', colorT: 'Choose your colour', customColor: 'Any other colour', glassT: 'Transparency', acctSub: 'Manage your account', editProf: 'Edit profile', privT: 'Account privacy', doneT: 'Done', waveCountT: 'How many colours in the waves?', waveColorT: 'Tap a number, then pick its colour',
     notif: 'Notifications 🔔', saveHist: 'Save mood history', deleteAll: 'Delete all my data',
-    settingsNote: 'Everything is stored only on your phone.', confirmDelete: 'Delete all data?',
+    settingsNote: 'These settings are saved on this phone.', confirmDelete: 'Delete all data?',
     help1: 'If you feel very sad, anxious or lonely, talk to someone close to you.',
     help2: 'India mental health helpline Tele-MANAS: 14416',
     help3: 'In an emergency, call 112.',
     helpNote: 'Please re-check these numbers before launch.',
-    priv1: 'Your problems stay private and are not used for ads.',
-    priv2: 'You can delete your data any time from Settings.',
+    priv1: 'Your mood history stays on this phone. Profile, posts, stories and chats are saved on our servers (Google Firebase).',
+    priv2: 'Settings can clear the data on this phone. To delete your account, email vibequro.app@gmail.com.',
     privNote: 'This is a test version. The full privacy policy will be added before launch.',
     about1: 'Vibequro, an app that adapts to your mood. Version 0.3 (test)',
     editProfile: 'Edit profile', navProfile: 'Profile', moodLbl: 'Your mood', shareHint: 'Share a photo post...', commentsTitle: 'Comments', myStory: 'My story', addStory: 'Add story', menuSaved: '🔖 Saved posts', savedTitle: 'Saved posts', noSaved: 'You have not saved any posts.', storyTitle: 'New story', addPost: 'Add post', linkCopied: 'App link copied.', navPosts: 'Posts', menuProfile: '👤 My profile', postLoginMsg: 'Sign in to see and share photo posts.', newPost: '➕ New post', refresh: '🔄 Refresh', noPosts: 'No posts yet. Be the first to post!', newPostTitle: 'New post', choosePhoto: '📷 Choose a photo', captionPh: 'Write a caption...', postBtn: 'Post', needPhoto: 'Please choose a photo first.', postFail: 'Could not post.', commentsBtn: '💬', commentPh: 'Write a comment...', sendBtn: 'Send', deletePost: '🗑', delPostQ: 'Delete this post?', reportPost: '🚩', reportPostQ: 'Report this post?', postReported: 'Thank you. Your report was sent.', pfName: 'Name', pfBio: 'About you', pfSave: 'Save', pfSaved: 'Saved ✓', pfChange: 'Change photo', pfPosts: 'Posts', pfChat: '💬 Chat', justNow: 'just now', loadFail: 'Could not load. Check your internet.', imgFail: 'Could not read this photo.', delComment: 'delete',
@@ -1206,13 +1207,13 @@ var T = {
     historySub: 'તમારા છેલ્લા મૂડ', none: 'હજી કંઈ નથી', clearHist: 'ઇતિહાસ સાફ કરો',
     language: 'ભાષા', name: 'તમારું નામ', namePh: 'નામ લખો', dark: 'ડાર્ક મોડ 🌙', apTitle: 'દેખાવ અને થીમ', stPlain: 'સાદી', stPlainS: 'સાફ અને સરળ', stColor: 'રંગીન', stColorS: 'તમારો રંગ', stMotion: '3D મોશન', stMotionS: 'ચાલતી લહેરો', colorT: 'રંગ પસંદ કરો', customColor: 'બીજો કોઈ રંગ', glassT: 'પારદર્શકતા', acctSub: 'તમારું એકાઉન્ટ સંભાળો', editProf: 'પ્રોફાઇલ બદલો', privT: 'એકાઉન્ટ પ્રાઇવસી', doneT: 'થઈ ગયું', waveCountT: 'લહેરોમાં કેટલા રંગ રાખવા છે?', waveColorT: 'નંબર દબાવો, પછી તેનો રંગ પસંદ કરો',
     notif: 'સૂચનાઓ 🔔', saveHist: 'મૂડ ઇતિહાસ સાચવો', deleteAll: 'મારો બધો ડેટા કાઢી નાખો',
-    settingsNote: 'આ બધું ફક્ત તમારા ફોનમાં સચવાય છે.', confirmDelete: 'બધો ડેટા કાઢી નાખવો છે?',
+    settingsNote: 'આ સેટિંગ્સ આ ફોનમાં સચવાય છે.', confirmDelete: 'બધો ડેટા કાઢી નાખવો છે?',
     help1: 'જો તમને ખૂબ દુઃખ, ચિંતા કે એકલતા લાગતી હોય તો કોઈ નજીકના વ્યક્તિ સાથે વાત કરો.',
     help2: 'ભારતમાં Tele-MANAS માનસિક સ્વાસ્થ્ય હેલ્પલાઇન: 14416',
     help3: 'તાત્કાલિક જોખમ હોય તો ઇમરજન્સી નંબર 112 પર ફોન કરો.',
     helpNote: 'આ નંબરો લોન્ચ પહેલાં ફરી ચકાસવા.',
-    priv1: 'તમારી સમસ્યાઓ ખાનગી રહેશે અને જાહેરાતો માટે વપરાશે નહીં.',
-    priv2: 'તમે ગમે ત્યારે તમારો ડેટા સેટિંગ્સમાંથી કાઢી શકો છો.',
+    priv1: 'તમારો મૂડ ઇતિહાસ આ ફોનમાં જ રહે છે. પ્રોફાઇલ, પોસ્ટ, સ્ટોરી અને ચેટ અમારા સર્વર (Google Firebase) પર સચવાય છે.',
+    priv2: 'સેટિંગ્સથી આ ફોનનો ડેટા કાઢી શકાય છે. એકાઉન્ટ કાઢવા vibequro.app@gmail.com પર ઇમેઇલ કરો.',
     privNote: 'આ ટેસ્ટ વર્ઝન છે. પૂરી ગોપનીયતા નીતિ લોન્ચ પહેલાં ઉમેરાશે.',
     about1: 'Vibequro, તમારા મૂડ પ્રમાણે ચાલતી એપ. વર્ઝન 0.3 (ટેસ્ટ)',
     editProfile: 'પ્રોફાઇલ બદલો', navProfile: 'પ્રોફાઇલ', moodLbl: 'તમારો મૂડ', shareHint: 'ફોટો પોસ્ટ શેર કરો...', commentsTitle: 'કૉમેન્ટ', myStory: 'મારી સ્ટોરી', addStory: 'સ્ટોરી ઉમેરો', menuSaved: '🔖 સાચવેલી પોસ્ટ', savedTitle: 'સાચવેલી પોસ્ટ', noSaved: 'તમે કોઈ પોસ્ટ સાચવી નથી.', storyTitle: 'નવી સ્ટોરી', addPost: 'પોસ્ટ ઉમેરો', linkCopied: 'એપની લિંક કૉપી થઈ.', navPosts: 'પોસ્ટ', menuProfile: '👤 મારી પ્રોફાઇલ', postLoginMsg: 'ફોટો પોસ્ટ જોવા અને મૂકવા સાઇન ઇન કરો.', newPost: '➕ નવી પોસ્ટ', refresh: '🔄 તાજું કરો', noPosts: 'હજી કોઈ પોસ્ટ નથી. પહેલી પોસ્ટ તમે મૂકો!', newPostTitle: 'નવી પોસ્ટ', choosePhoto: '📷 ફોટો પસંદ કરો', captionPh: 'કૅપ્શન લખો...', postBtn: 'પોસ્ટ કરો', needPhoto: 'પહેલાં ફોટો પસંદ કરો.', postFail: 'પોસ્ટ થઈ શકી નહીં.', commentsBtn: '💬', commentPh: 'કૉમેન્ટ લખો...', sendBtn: 'મોકલો', deletePost: '🗑', delPostQ: 'આ પોસ્ટ કાઢી નાખવી છે?', reportPost: '🚩', reportPostQ: 'આ પોસ્ટનો રિપોર્ટ કરવો છે?', postReported: 'આભાર. તમારો રિપોર્ટ મોકલાઈ ગયો.', pfName: 'નામ', pfBio: 'તમારા વિશે', pfSave: 'સાચવો', pfSaved: 'સચવાયું ✓', pfChange: 'ફોટો બદલો', pfPosts: 'પોસ્ટ', pfChat: '💬 ચેટ', justNow: 'હમણાં જ', loadFail: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો.', imgFail: 'આ ફોટો વાંચી શકાયો નહીં.', delComment: 'કાઢો',
@@ -1237,13 +1238,13 @@ var T = {
     historySub: 'आपके पिछले मूड', none: 'अभी कुछ नहीं', clearHist: 'इतिहास साफ़ करें',
     language: 'भाषा', name: 'आपका नाम', namePh: 'नाम लिखें', dark: 'डार्क मोड 🌙', apTitle: 'रूप और थीम', stPlain: 'सादी', stPlainS: 'साफ़ और सरल', stColor: 'रंगीन', stColorS: 'आपका रंग', stMotion: '3D मोशन', stMotionS: 'चलती लहरें', colorT: 'रंग चुनें', customColor: 'कोई और रंग', glassT: 'पारदर्शिता', acctSub: 'अपना खाता संभालें', editProf: 'प्रोफ़ाइल बदलें', privT: 'खाता गोपनीयता', doneT: 'हो गया', waveCountT: 'लहरों में कितने रंग रखने हैं?', waveColorT: 'नंबर दबाएँ, फिर उसका रंग चुनें',
     notif: 'सूचनाएँ 🔔', saveHist: 'मूड इतिहास सहेजें', deleteAll: 'मेरा सारा डेटा हटाएँ',
-    settingsNote: 'यह सब केवल आपके फ़ोन में सहेजा जाता है।', confirmDelete: 'सारा डेटा हटाना है?',
+    settingsNote: 'ये सेटिंग्स इसी फ़ोन में सहेजी जाती हैं।', confirmDelete: 'सारा डेटा हटाना है?',
     help1: 'अगर आपको बहुत दुख, चिंता या अकेलापन लगे तो किसी करीबी से बात करें।',
     help2: 'भारत में Tele-MANAS मानसिक स्वास्थ्य हेल्पलाइन: 14416',
     help3: 'आपात स्थिति में 112 पर कॉल करें।',
     helpNote: 'लॉन्च से पहले इन नंबरों को दोबारा जाँच लें।',
-    priv1: 'आपकी समस्याएँ निजी रहेंगी और विज्ञापनों के लिए इस्तेमाल नहीं होंगी।',
-    priv2: 'आप कभी भी सेटिंग्स से अपना डेटा हटा सकते हैं।',
+    priv1: 'आपका मूड इतिहास इसी फ़ोन में रहता है। प्रोफ़ाइल, पोस्ट, स्टोरी और चैट हमारे सर्वर (Google Firebase) पर सहेजे जाते हैं।',
+    priv2: 'सेटिंग्स से इस फ़ोन का डेटा हटा सकते हैं। अकाउंट हटाने के लिए vibequro.app@gmail.com पर ईमेल करें।',
     privNote: 'यह टेस्ट वर्ज़न है। पूरी गोपनीयता नीति लॉन्च से पहले जोड़ी जाएगी।',
     about1: 'Vibequro, आपके मूड के अनुसार चलने वाला ऐप। वर्ज़न 0.3 (टेस्ट)',
     editProfile: 'प्रोफ़ाइल बदलें', navProfile: 'प्रोफ़ाइल', moodLbl: 'आपका मूड', shareHint: 'फ़ोटો पोस्ट शेयर करें...', commentsTitle: 'कमेंट', myStory: 'मेरी स्टोरी', addStory: 'स्टोरी जोड़ें', menuSaved: '🔖 सहेजी गई पोस्ट', savedTitle: 'सहेजी गई पोस्ट', noSaved: 'आपने कोई पोस्ट नहीं सहेजी।', storyTitle: 'नई स्टोरी', addPost: 'पोस्ट जोड़ें', linkCopied: 'ऐप का लिंक कॉपी हुआ।', navPosts: 'पोस्ट', menuProfile: '👤 मेरी प्रोफ़ाइल', postLoginMsg: 'फ़ोटो पोस्ट देखने और डालने के लिए साइन इन करें।', newPost: '➕ नई पोस्ट', refresh: '🔄 ताज़ा करें', noPosts: 'अभी कोई पोस्ट नहीं। पहली पोस्ट आप डालें!', newPostTitle: 'नई पोस्ट', choosePhoto: '📷 फ़ोटो चुनें', captionPh: 'कैप्शन लिखें...', postBtn: 'पोस्ट करें', needPhoto: 'पहले फ़ोटो चुनें।', postFail: 'पोस्ट नहीं हो सकी।', commentsBtn: '💬', commentPh: 'कमेंट लिखें...', sendBtn: 'भेजें', deletePost: '🗑', delPostQ: 'यह पोस्ट हटानी है?', reportPost: '🚩', reportPostQ: 'इस पोस्ट की रिपोर्ट करें?', postReported: 'धन्यवाद। आपकी रिपोर्ट भेज दी गई।', pfName: 'नाम', pfBio: 'आपके बारे में', pfSave: 'सहेजें', pfSaved: 'सहेजा गया ✓', pfChange: 'फ़ोटो बदलें', pfPosts: 'पोस्ट', pfChat: '💬 चैट', justNow: 'अभी', loadFail: 'लोड नहीं हो सका। इंटरनेट जाँचें।', imgFail: 'यह फ़ोटो पढ़ा नहीं जा सका।', delComment: 'हटाएँ',
